@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de adviento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#4a0a1c; --bg2:#2b0612; --red:#c8102e; --wine:#7a1230; --blush:#fbe9ec; --cream:#fff6f2;
+  --gold:#e3b95b; --gold2:#a9782a; --ink:#3a0b17; --text:#fff3ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));color:var(--text);font-family:Figtree,system-ui,sans-serif;
+  background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:22px 22px}
+.screen{position:relative;max-width:440px;margin:0 auto;padding:28px 18px 48px}
+[hidden]{display:none!important}
+
+/* Intro */
+#intro{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+#intro small{color:var(--gold);font-weight:700;letter-spacing:.04em}
+#intro h1{font:600 clamp(26px,7vw,34px)/1.15 Fraunces,serif;margin:0 0 18px}
+.gift{all:unset;cursor:pointer;display:block;width:200px;height:190px;position:relative;margin-bottom:14px;animation:bob 2.6s ease-in-out infinite}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:16px}
+.gift .box{position:absolute;left:10px;right:10px;bottom:0;height:120px;background:var(--red);border-radius:14px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.14)}
+.gift .lid{position:absolute;left:0;right:0;bottom:104px;height:34px;background:#d9183a;border-radius:10px;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.gift .band{position:absolute;left:50%;width:30px;margin-left:-15px;bottom:0;height:138px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
+.gift .bow{position:absolute;left:50%;bottom:132px;width:90px;height:50px;margin-left:-45px;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:42px;height:42px;border:12px solid var(--gold);border-radius:50% 50% 50% 8%}
+.gift .bow::before{left:0}.gift .bow::after{right:0;transform:scaleX(-1)}
+.gift .tag{position:absolute;right:-18px;bottom:30px;background:var(--cream);color:var(--ink);font:700 14px Figtree;padding:6px 12px 6px 18px;border-radius:6px 10px 10px 6px}
+.gift.open .lid,.gift.open .bow{transform:translateY(-60px) rotate(-8deg);opacity:0;transition:transform .8s,opacity .8s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#intro p{margin:0;color:#e9b9c2;font-size:14px}
+
+/* Calendario */
+header{text-align:center;margin-bottom:22px}
+header .para{font-size:12px;color:var(--gold);font-weight:700}
+header h2{font:800 40px/1.1 Figtree;margin:4px 0 10px}
+header p{margin:0 auto 10px;max-width:30ch;color:#f3cdd4;line-height:1.45}
+header .firma{font:italic 500 21px Fraunces,serif;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:78px;grid-auto-flow:dense;gap:9px}
+.door{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;border-radius:10px;
+  font:800 26px Figtree;color:var(--cream);background:var(--red);transition:transform .15s,filter .15s}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.door:active{transform:scale(.97)}
+.door.c1{background:var(--red)} .door.c2{background:var(--wine)} .door.c3{background:var(--blush);color:var(--red)}
+.door.w2{grid-column:span 2}.door.h2{grid-row:span 2}
+.door.locked{filter:saturate(.7) brightness(.82)}
+.door.done{background:rgba(255,255,255,.09);color:#e9b9c2;border:1.5px dashed rgba(255,255,255,.28)}
+.door.done::after{content:"♥";position:absolute;right:9px;bottom:6px;font-size:13px;color:var(--gold)}
+.door.today{outline:3px solid var(--cream);outline-offset:2px}
+.door.today::before{content:"Hoy";position:absolute;top:6px;right:7px;font:800 10px Figtree;background:var(--cream);color:var(--red);padding:2px 6px;border-radius:99px}
+.door.gran{background:linear-gradient(135deg,#f6dc8f,var(--gold) 45%,var(--gold2));color:#fff;font-size:64px;text-shadow:0 2px 0 rgba(0,0,0,.18);flex-direction:column}
+.door.gran span{position:absolute;top:10px;left:10px;font:800 11px Figtree;color:var(--ink);background:rgba(255,255,255,.6);padding:3px 7px;border-radius:5px;text-shadow:none}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Mensaje */
+dialog{border:0;padding:0;background:transparent;max-width:min(400px,92vw);width:100%;color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(25,3,10,.78)}
+.card{background:var(--cream);border-radius:20px;padding:24px 22px 22px;border:2px solid var(--gold);animation:pop .35s cubic-bezier(.3,1.3,.5,1);max-height:88vh;max-height:88dvh;overflow-y:auto}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.card .n{font:800 56px/1 Figtree;color:var(--red)}
+.card .n small{font:700 16px Figtree;color:var(--wine);margin-left:6px}
+.card p{font:600 19px/1.5 Fraunces,serif;margin:14px 0 0;white-space:pre-line}
+.card img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:16px}
+.card button{all:unset;cursor:pointer;display:block;margin:20px auto 0;background:var(--red);color:#fff;font:700 15px Figtree;padding:11px 26px;border-radius:99px}
+.card button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card .kick{font:700 13px Figtree;color:var(--wine);margin-top:6px}
+.card p.pie{font-size:16px;margin-top:12px}
+.card p.sig{font:italic 500 19px Fraunces,serif;color:var(--gold2);text-align:right}
+.card .ph{margin-top:16px;height:180px;border:2px dashed var(--wine);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--wine);font-weight:700}
+.card .song{margin-top:16px;padding:16px;border-radius:14px;background:var(--wine);color:var(--cream);display:flex;flex-direction:column;gap:2px}
+.card .song b{font:700 20px Figtree}.card .song span{color:var(--gold)}
+.card a.play{display:block;width:fit-content;margin:16px auto 0;background:var(--gold);color:var(--ink);font:800 15px Figtree;padding:11px 24px;border-radius:99px;text-decoration:none}
+.card a.play:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="screen" id="intro">
+  <small>Un regalo para ti</small>
+  <h1 id="introh"></h1>
+  <button class="gift" id="gift" aria-label="Abrir el regalo"><div class="box"></div><div class="band"></div><div class="lid"></div><div class="bow"></div><div class="tag" id="tagn"></div></button>
+  <p>Toca el lazo para abrirlo</p>
+</main>
+
+<main class="screen" id="cal" hidden>
+  <header>
+    <div class="para">Para</div>
+    <h2 id="nombre"></h2>
+    <p>24 días, 24 cosas que quería decirte. Te quiero.</p>
+    <div class="firma" id="firma"></div>
+  </header>
+  <div class="grid" id="grid"></div>
+</main>
+
+<dialog id="dlg"><div class="card" id="card"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+const DEFAULT_MSG = "Aquí va tu sorpresa de hoy ♥";
+
+/* Orden y tamaño de las puertas: [número, ancho, alto, color] */
+const LAYOUT = [[1,2,1,1],[7,1,1,3],[15,1,1,2],[24,2,2,0],[22,1,1,3],[10,1,1,1],[13,1,1,3],[4,1,1,3],[9,2,1,1],[20,1,1,2],
+ [18,1,1,2],[2,1,1,3],[11,2,1,1],[5,1,1,2],[16,1,1,3],[23,1,1,1],[3,1,1,2],[8,1,1,3],[12,1,1,1],[6,1,1,3],[14,1,1,2],[17,1,1,1],[19,1,1,3],[21,1,1,2]];
+
+const $ = s => document.querySelector(s);
+let opened = new Set();
+try { opened = new Set(JSON.parse(localStorage.getItem("adviento-"+CONFIG.year)||"[]")); } catch(e){}
+const save = () => { try{ localStorage.setItem("adviento-"+CONFIG.year, JSON.stringify([...opened])); }catch(e){} };
+
+$("#nombre").textContent = CONFIG.para;
+$("#firma").textContent = "Con cariño, " + CONFIG.de;
+document.title = "24 puertas para " + CONFIG.para;
+$("#tagn").textContent = CONFIG.para;
+$("#introh").innerHTML = CONFIG.de + " te ha<br>preparado algo";
+
+const now = new Date();
+const isDec = now.getFullYear()===CONFIG.year && now.getMonth()===11;
+const dateOk = n => (now.getFullYear()>CONFIG.year) || (isDec && now.getDate()>=n);
+const unlocked = n => CONFIG.demo || (dateOk(n) && !!CONFIG.puertas[n]);
+const isToday = n => isDec && now.getDate()===n;
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2200); }
+
+function render(){
+  const g = $("#grid"); g.innerHTML = "";
+  LAYOUT.forEach(([n,w,h,c])=>{
+    const b = document.createElement("button");
+    b.className = "door" + (c?" c"+c:" gran") + (w>1?" w2":"") + (h>1?" h2":"") + (!unlocked(n)?" locked":"") + (opened.has(n)?" done":"") + (isToday(n)?" today":"");
+    b.innerHTML = c ? n : "<span>El gran día</span>"+n;
+    b.setAttribute("aria-label", "Puerta "+n+(unlocked(n)?"":" (bloqueada)"));
+    b.onclick = () => {
+      if(!unlocked(n)){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); toast(dateOk(n) ? "Esta sorpresa aún no está lista" : "Esta puerta se abre el "+n+" de diciembre"); return; }
+      openDoor(n);
+    };
+    g.appendChild(b);
+  });
+}
+
+function openDoor(n){
+  const d = CONFIG.puertas[n] || {};
+  const card = $("#card"); card.innerHTML = "";
+  const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
+  const t = d.tipo || "carta";
+  const kick = document.createElement("div"); kick.className = "kick";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti"}[t] || "";
+  card.append(num, kick);
+  const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
+  if(t==="imagen"){
+    if(d.foto){ const im=document.createElement("img"); im.src=d.foto; im.alt=d.msg||("Imagen del día "+n); card.append(im); }
+    else { const ph=document.createElement("div"); ph.className="ph"; ph.textContent="Aquí va tu imagen"; card.append(ph); }
+    if(d.msg) card.append(txt("pie", d.msg));
+  } else if(t==="cancion"){
+    const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
+    s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";
+    card.append(s);
+    if(d.msg) card.append(txt("pie", d.msg));
+    if(d.audio){ const au=document.createElement("audio"); au.controls=true; au.src=d.audio; au.style.cssText="width:100%;margin-top:14px"; card.append(au); }
+    if(d.link){ const a=document.createElement("a"); a.href=d.link; a.target="_blank"; a.rel="noopener"; a.className="play"; a.textContent="Escuchar canción"; card.append(a); }
+  } else {
+    card.append(txt("carta", d.msg||DEFAULT_MSG));
+    if(d.foto){ const im=document.createElement("img"); im.src=d.foto; im.alt="Imagen del día "+n; card.append(im); }
+    if(d.firma!==false) card.append(txt("sig", "Con cariño, "+CONFIG.de));
+  }
+  const x = document.createElement("button"); x.textContent="Cerrar"; x.onclick=()=>$("#dlg").close(); card.append(x);
+  $("#dlg").showModal();
+  opened.add(n); save(); render();
+}
+$("#dlg").addEventListener("click",e=>{ if(e.target.id==="dlg") e.target.close(); });
+
+$("#gift").onclick = () => {
+  $("#gift").classList.add("open");
+  setTimeout(()=>{ $("#intro").hidden=true; $("#cal").hidden=false; render(); window.scrollTo(0,0); }, 800);
+};
+</script>
+</body>
+</html>

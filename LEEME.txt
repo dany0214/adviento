@@ -1,0 +1,25 @@
+CALENDARIO DE ADVIENTO - guía rápida
+
+Archivos
+  index.html   -> el diseño (no hace falta tocarlo)
+  config.js    -> AQUÍ pones nombres, cartas, fotos y canciones
+  fotos/       -> tus imágenes (dia2.jpg, etc.)
+  musica/      -> tus mp3 (opcional)
+
+Cada día
+  1. Abre config.js y descomenta/agrega la puerta del día.
+  2. Pon la foto en fotos/ o el mp3 en musica/ si hace falta.
+  3. Guarda y sube:
+       git add .
+       git commit -m "puerta 5"
+       git push
+  4. En 1-2 minutos GitHub Pages lo actualiza. La persona solo recarga el mismo link.
+
+Publicar la primera vez (GitHub Pages)
+  - Crea un repositorio en GitHub y sube esta carpeta (git init, git add ., git commit, git remote add origin ..., git push).
+  - En GitHub: Settings > Pages > Source: "Deploy from a branch" > main / (root).
+  - Te da un link tipo https://TUUSUARIO.github.io/NOMBRE-REPO/
+
+Probar en local: extensión Live Server de VS Code > clic derecho en index.html > Open with Live Server.
+Tip: pon demo:true en config.js para probar todas las puertas, y devuélvelo a false.
+Nota: los nombres de archivos distinguen mayúsculas (Foto.JPG no es foto.jpg).
