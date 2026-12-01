@@ -23,8 +23,10 @@ Eso sí, como sé que eres un desesperado, nada más vas a poder abrir una diari
 
 Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
 
-    // ---- IMAGEN (guarda la foto en la carpeta fotos/) ----
-    // 2: { tipo: "imagen", foto: "fotos/dia2.jpg", msg: "Pie de foto (opcional)" },
+    2: { tipo: "carta",
+    video: "videos/dia2.mp4",
+    firma: false,
+    msg: `¡Holaaa, pololo! De las cosas que más amo en esta vida es ser tu novia; me haces ser la niña más feliz de este mundo y siempre me ha encantado estar contigo. Hoy hice un mini video de los más pololos, un poquito de nuestra historia que obviamente no está a la altura de todo lo que hemos vivido.✨❤️` },
 
     // ---- CANCIÓN (link de Spotify/YouTube y/o mp3 en la carpeta musica/) ----
     // 3: { tipo: "cancion", titulo: "Nombre", artista: "Artista",
