@@ -148,7 +148,7 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 <dialog id="dlg"><div class="card" id="card"></div></dialog>
 <div id="toast" role="status"></div>
 
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 const DEFAULT_MSG = "Aquí va tu sorpresa de hoy ♥";
 
