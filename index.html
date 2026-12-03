@@ -79,6 +79,48 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .card .song b{font:700 20px Figtree}.card .song span{color:var(--gold)}
 .card a.play{display:block;width:fit-content;margin:16px auto 0;background:var(--gold);color:var(--ink);font:800 15px Figtree;padding:11px 24px;border-radius:99px;text-decoration:none}
 .card a.play:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* Casete grande */
+.tape{position:relative;cursor:pointer;margin-top:16px;aspect-ratio:1.6/1;border-radius:14px;overflow:hidden;background:#222 center 30%/cover no-repeat;box-shadow:0 8px 20px rgba(0,0,0,.35);border:3px solid #111;-webkit-tap-highlight-color:transparent}
+.tape:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tape:active{transform:scale(.99)}
+.tape::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.5))}
+.tape .lab{position:absolute;left:8%;right:8%;top:7%;height:26%;background:var(--cream);border-radius:6px;display:flex;align-items:center;justify-content:center;font:italic 600 16px Fraunces,serif;color:var(--ink);padding:0 10px;text-align:center;border-bottom:4px solid var(--red)}
+.tape .win{position:absolute;left:24%;right:24%;bottom:8%;height:28%;background:rgba(15,8,10,.85);border-radius:40px;border:2px solid #000;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.reel{display:block;width:36px;height:36px;border-radius:50%;background:#e9e2dc;position:relative}
+.reel::before{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed #444}
+.reel::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#222}
+.tape.play .reel,.trk.on .reel{animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Mini casetes (una por canción) */
+.tracks{margin-top:18px;display:flex;flex-direction:column;gap:22px}
+.card p.sub{font:italic 600 17px Fraunces,serif;color:var(--wine);text-align:center;margin:24px 0 0}
+.mainsong{margin-top:14px;text-align:center}
+.mainsong b{display:block;font:700 17px Figtree;color:var(--ink)}
+.mainsong span{display:block;font:italic 600 14px Fraunces,serif;color:var(--wine)}
+.trk .mini{position:relative;cursor:pointer;aspect-ratio:1.75/1;border-radius:12px;background-color:var(--wine);background-position:center;background-size:cover;background-repeat:no-repeat;border:3px solid #1a0a0e;box-shadow:0 6px 14px rgba(0,0,0,.3);overflow:hidden;outline:3px solid transparent;outline-offset:2px;transition:outline-color .2s;-webkit-tap-highlight-color:transparent}
+.tracks .trk:nth-child(3n+2) .mini{background-color:var(--red)}
+.tracks .trk:nth-child(3n+3) .mini{background-color:#2b2b33}
+.trk.on .mini{outline-color:var(--gold)}
+.trk .mini::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(circle 4px at 10px 10px,rgba(0,0,0,.45) 3.5px,transparent 4px),
+   radial-gradient(circle 4px at calc(100% - 10px) 10px,rgba(0,0,0,.45) 3.5px,transparent 4px),
+   radial-gradient(circle 4px at 10px calc(100% - 10px),rgba(0,0,0,.45) 3.5px,transparent 4px),
+   radial-gradient(circle 4px at calc(100% - 10px) calc(100% - 10px),rgba(0,0,0,.45) 3.5px,transparent 4px)}
+.mlab{position:absolute;left:9%;right:9%;top:10%;height:34%;background:rgba(255,246,242,.93);border-radius:5px;border-bottom:4px solid var(--gold);padding:3px 10px;display:flex;flex-direction:column;justify-content:center;color:var(--ink);min-width:0}
+.mlab b{display:block;font:700 14px/1.2 Figtree;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlab span{display:block;font:italic 600 12px Fraunces,serif;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mwin{position:absolute;left:22%;right:22%;bottom:9%;height:28%;background:rgba(15,8,10,.88);border-radius:40px;border:2px solid #000;display:flex;align-items:center;justify-content:space-between;padding:0 8%}
+.mwin .reel{width:24px;height:24px}
+.mwin .reel::before{inset:4px;border-width:2px}
+.mwin .reel::after{width:6px;height:6px;margin:-3px 0 0 -3px}
+.trk .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.card .trk a.go,.card .trk button.qrb{all:unset;cursor:pointer;background:var(--gold);color:var(--ink);font:800 13px Figtree;padding:8px 16px;border-radius:99px}
+.card .trk a.go:focus-visible,.card .trk button.qrb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card .trk img{display:block;width:150px;height:150px;object-fit:contain;margin:12px auto 0;background:#fff;padding:8px;border-radius:10px;border:1px solid #ddd}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -154,13 +196,55 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
   if(t==="imagen"){
     if(d.foto){ const im=document.createElement("img"); im.src=d.foto; im.alt=d.msg||("Imagen del día "+n); card.append(im); }
     else { const ph=document.createElement("div"); ph.className="ph"; ph.textContent="Aquí va tu imagen"; card.append(ph); }
     if(d.msg) card.append(txt("pie", d.msg));
+  } else if(t==="casete"){
+    const P=d.principal||null, songs=d.canciones||[];
+    const tape=document.createElement("div"); tape.className="tape"; tape.tabIndex=0; tape.setAttribute("role","button"); tape.setAttribute("aria-label","Tocar el casete");
+    if(d.foto) tape.style.backgroundImage='url("'+d.foto+'")';
+    tape.innerHTML='<div class="lab"></div><div class="win"><i class="reel"></i><i class="reel"></i></div>';
+    tape.querySelector(".lab").textContent=d.titulo||"Mixtape";
+    card.append(tape);
+    card.append(txt("pie","Toca el casete para escuchar un pedacito 🎧"));
+    if(d.msg) card.append(txt("pie", d.msg));
+    const au=document.createElement("audio"); au.preload="none"; au.style.display="none"; card.append(au);
+    const rows=[]; let cur=null;
+    const setUI=on=>{ tape.classList.toggle("play",on&&cur==="main"); rows.forEach((r,i)=>r.classList.toggle("on",on&&cur===i)); };
+    const play=k=>{ const c=k==="main"?P:songs[k]; if(!c||!c.audio){ toast("Aún no hay fragmento de audio"); return; } cur=k; au.src=c.audio; au.play().catch(()=>{}); setUI(true); };
+    const toggle=k=>{ if(cur===k && !au.paused) au.pause(); else if(cur===k && au.paused && au.currentTime>0 && !au.ended) au.play().catch(()=>{}); else play(k); };
+    au.addEventListener("play",()=>setUI(true));
+    au.addEventListener("pause",()=>{ if(!au.ended) setUI(false); });
+    au.addEventListener("ended",()=>setUI(false));
+    const fill=(box,c,k)=>{
+      const a=document.createElement("div"); a.className="acts"; box.append(a);
+      if(c.audio){ const p=document.createElement("button"); p.className="qrb"; p.textContent="▶ Probar"; p.onclick=()=>toggle(k); a.append(p); }
+      if(c.link){ const l=document.createElement("a"); l.href=c.link; l.target="_blank"; l.rel="noopener"; l.className="go"; l.textContent="Escuchar completa"; a.append(l); }
+      if(c.qr){ const q=document.createElement("button"); q.className="qrb"; q.textContent="Ver QR"; const im=document.createElement("img"); im.src=c.qr; im.alt="QR de "+(c.titulo||"la canción"); im.hidden=true; q.onclick=()=>{ im.hidden=!im.hidden; }; a.append(q); box.append(im); }
+    };
+    tape.onclick=()=>toggle("main");
+    tape.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle("main"); } };
+    if(P){ const m=document.createElement("div"); m.className="trk mainsong"; m.innerHTML="<b></b><span></span>"; m.querySelector("b").textContent=P.titulo||"Canción"; m.querySelector("span").textContent=P.artista||""; fill(m,P,"main"); card.append(m); }
+    if(songs.length){
+      card.append(txt("sub", d.subtitulo||"Y estas también son para ti 🎶"));
+      const list=document.createElement("div"); list.className="tracks";
+      songs.forEach((c,i)=>{
+        const row=document.createElement("div"); row.className="trk";
+        row.innerHTML='<div class="mini"><div class="mlab"><b></b><span></span></div><div class="mwin"><i class="reel"></i><i class="reel"></i></div></div>';
+        const mini=row.querySelector(".mini");
+        if(c.foto) mini.style.backgroundImage='linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.4)),url("'+c.foto+'")';
+        row.querySelector("b").textContent=(i+1)+". "+(c.titulo||"Canción");
+        row.querySelector("span").textContent=c.artista||"";
+        mini.onclick=()=>toggle(i);
+        fill(row,c,i);
+        rows.push(row); list.append(row);
+      });
+      card.append(list);
+    }
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";
