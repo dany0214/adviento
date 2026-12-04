@@ -32,20 +32,20 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
 
     // ---- DÍA 3: casete grande (canción principal) + 3 mini casetes ----
     3: { tipo: "casete",
-         foto: "fotos/foto3.jpeg",                 // foto de ustedes para el casete grande
+         foto: "fotos/foto3.jpeg",   // foto de ustedes para el casete grande
          titulo: "Mixtape para mi Oso",
          msg: `¡Holaaa, mi amor! 🎶 Como sabes, a mí me encanta la música y también me encantas tú 🫶🏼, entonces el día de hoy va a ser de las dos cosas que más amo. Por eso te dejo cuatro canciones 🎧: algunas me recuerdan un momento contigo y otras, siempre que las escucho, me recuerdan a ti ❤️ (si tocas el casete 📼 se va a reproducir un cachito de la canción, o también le puedes picar en donde dice "probar", y detenerla es lo mismo 🎵).`,
 
          // Canción del casete grande (distinta a las otras tres)
          principal: { titulo: "Hasta Ese Dia", artista: "Lasso",
-                      audio: "musica/lasso.mp3",          // fragmento de 20-30 s
-                      link: "https://music.apple.com/mx/song/hasta-ese-d%C3%ADa/1531023295", },             // opcional: borra si no hay QR
+                      audio: "musica/lasso.mp3",
+                      link: "https://music.apple.com/mx/song/hasta-ese-d%C3%ADa/1531023295" },
 
          subtitulo: "Y estas tres también son para ti 🎶",
 
          // Los tres mini casetes, cada uno con su foto
          canciones: [
-           { titulo: "Quedate", artista: "isi Vives",
+           { titulo: "Quedate", artista: "Isi Vives",
              foto: "fotos/foto31.jpeg",
              audio: "musica/isi.mp3",
              link: "https://music.apple.com/mx/song/qu%C3%A9date/1875640453" },
@@ -59,13 +59,56 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
              link: "https://music.apple.com/mx/song/nadie-m%C3%A1s/1891538041" }
          ] },
 
-    // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
+    // ---- DÍA 4: trivia con premios (raspa y gana) ----
+    4: { tipo: "trivia",
+         msg: `¡Holaaa, pololo! Hoy toca jugar. Veamos cuánto me conoces… según cómo te vaya, te ganas un premio 🎁`,
+         preguntas: [
+           { q: "¿Cual es mi fruta favorita?",
+             opciones: ["La sandia", "Fresa", "Las uvas"],
+             correcta: 2,
+             ok: "¡Correcto! Qué buena memoria 😌",
+             mal: "Uy… esto me dolió un poquito 🙈" },
+           { q: "¿Cuál es mi comida favorita?",
+             opciones: ["Pasta", "Sushi", "Tacos"],
+             correcta: 0,
+             ok: "¡Bien! Ya sabes por dónde ir ❤️",
+             mal: "Mmm, vas a tener que estudiar más 😅" },
+           { q: "¿Qué instrumento me interesa aprender?",
+             opciones: ["Guitarra", "Ukulele", "Piano"],
+             correcta: 1},
+           { q: "¿Cuál es mi canción favorita?",
+             opciones: ["De Vez en Cuando", "EME", "Oreja"],
+             correcta: 0 },
+           { q: "¿Qué es lo que más me gusta de ti?",
+             opciones: ["Tu risa", "Tus abrazos", "Tus ojos"],
+             correcta: 0,
+             ok: "¡Exacto! Es que tienes risa de pillo pero en si es todo😏",
+             mal: "Era la primera, tramposo 😂" },
+           { q: "¿Cuál es mi snack favorito del oxxo ?",
+             opciones: ["Cafe", "Papas ", "te frío"],
+             correcta: 2 }
+         ],
+         // Se gana el premio más alto cuyo "min" (aciertos) alcances.
+         premios: [
+           { min: 0, emoji: "🤝", titulo: "Una apuesta perdonada",
+             texto: "Perdiste en la trivia, pero soy buena novia: te perdono una apuesta que hayas perdido conmigo." },
+           { min: 2, emoji: "🍦", titulo: "Un esquimo",
+             texto: "Vale por un esquimo, ¡el que tú elijas!" },
+           { min: 3, emoji: "🍨", titulo: "Un helado",
+             texto: "Vale por un helado, con el sabor que quieras." },
+           { min: 5, emoji: "🥤", titulo: "Una malteada de plaza san pedro",
+             texto: "Vale por una malteada. ¡Casi perfecto!" },
+           { min: 6, emoji: "🏆", titulo: "Un día de todo sí con una mateada de plaza san pedro",
+             texto: "Un día completo en el que te digo que sí a todo (dentro de lo razonable 😏). ¡Eres un experto en mí!" }
+         ] },
 
-    // 4: { tipo: "carta", msg: `Tu carta aquí` },
+    // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
 
     // 5: { tipo: "carta", foto: "fotos/dia5.jpg", msg: `Tu carta con foto` },
 
     // 6: { tipo: "imagen", foto: "fotos/dia6.jpg", msg: "Pie de foto (opcional)" },
+
+    // 7: { tipo: "carta", msg: `Tu carta aquí` },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
   }
