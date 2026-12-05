@@ -142,6 +142,23 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .scratch{position:relative;border-radius:16px;overflow:hidden;margin-top:12px}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
 
+/* Memorama */
+/* Memorama */
+.memo{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:104px;gap:9px;margin-top:12px}
+.card button.mc{all:unset;position:relative;display:block;box-sizing:border-box;cursor:pointer;width:100%;height:104px;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+.card button.mc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mc .in{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.mc .bk,.mc .ft{position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mc .bk{background:radial-gradient(circle at 30% 25%,var(--red),var(--wine));border:2px solid var(--gold);color:var(--gold);font-size:30px}
+.mc .ft{visibility:hidden;background-color:var(--blush);background-size:cover;background-position:center;border:3px solid #fff;font-size:34px}
+.mc.up .in{animation:flipx .5s ease-in-out}
+.mc.up .bk{animation:hidef 0s .25s forwards}
+.mc.up .ft{animation:showf 0s .25s forwards}
+.mc.ok .ft{border-color:#2e8b4a}
+@keyframes flipx{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0)}}
+@keyframes hidef{to{visibility:hidden}}
+@keyframes showf{to{visibility:visible}}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -217,7 +234,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
   if(t==="imagen"){
@@ -320,7 +337,7 @@ function openDoor(n){
           if(opts.dataset.done) return; opts.dataset.done="1";
           const ok=(k===q.correcta); if(ok) score++;
           b.classList.add(ok?"good":"bad");
-          if(!ok) opts.children[q.correcta].classList.add("good");
+          if(!ok && opts.children[q.correcta]) opts.children[q.correcta].classList.add("good");
           fb.textContent=ok?(q.ok||"¡Correcto! 🎉"):(q.mal||"Uy, no era 🙈");
           const nx=document.createElement("button"); nx.className="nxt";
           nx.textContent=(i+1<Q.length)?"Siguiente →":"Ver mi premio 🎁";
@@ -333,6 +350,58 @@ function openDoor(n){
     };
     let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
     if(saved!==null) result(+saved); else if(Q.length) ask();
+  } else if(t==="memorama"){
+    const P=d.parejas||[];
+    const key="adviento-memo-"+CONFIG.year+"-"+n;
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    const fin=moves=>{
+      box.innerHTML="";
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      r.querySelector("small").textContent=moves?("Lo lograste en "+moves+" intentos 🎉"):"¡Completado! 🎉";
+      r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Las encontraste todas! 💖";
+      r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
+      box.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent="↻ Jugar otra vez";
+      again.onclick=()=>start();
+      box.append(again);
+    };
+    const start=()=>{
+      box.innerHTML="";
+      const deck=[]; P.forEach((p,i)=>{ deck.push(i,i); });
+      for(let k=deck.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [deck[k],deck[j]]=[deck[j],deck[k]]; }
+      const info=document.createElement("p"); info.className="pie"; info.style.textAlign="center";
+      const board=document.createElement("div"); board.className="memo";
+      const cap=document.createElement("p"); cap.className="fb"; cap.style.textAlign="center";
+      box.append(info,board,cap);
+      let moves=0, found=0, first=null, lock=false;
+      const upd=()=>{ info.textContent="Parejas: "+found+" de "+P.length+" · Intentos: "+moves; };
+      upd();
+      deck.forEach(id=>{
+        const b=document.createElement("button"); b.className="mc"; b.setAttribute("aria-label","Carta boca abajo");
+        b.innerHTML='<span class="in"><span class="bk">♥</span><span class="ft"></span></span>';
+        const ft=b.querySelector(".ft"), p=P[id];
+        if(p.foto) ft.style.backgroundImage='url("'+p.foto+'")'; else ft.textContent=p.emoji||"💖";
+        b.onclick=()=>{
+          if(lock||b.classList.contains("up")) return;
+          b.classList.add("up");
+          if(!first){ first={b:b,id:id}; return; }
+          moves++; const a=first; first=null;
+          if(a.id===id){
+            a.b.classList.add("ok"); b.classList.add("ok"); found++;
+            cap.textContent=p.texto||"¡Pareja! 💖";
+            upd();
+              if(found===P.length){ try{ const best=+localStorage.getItem(key); if(!best||moves<best) localStorage.setItem(key,String(moves)); }catch(e){} setTimeout(()=>fin(moves),1300); }
+          } else {
+            upd(); lock=true;
+            setTimeout(()=>{ a.b.classList.remove("up"); b.classList.remove("up"); lock=false; },850);
+          }
+        };
+        board.append(b);
+      });
+    };
+    let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
+    if(saved!==null) fin(+saved); else if(P.length) start();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";

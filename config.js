@@ -6,7 +6,7 @@ const CONFIG = {
   para: "Oso",      // nombre de quien recibe el regalo
   de: "Tati",       // tu nombre
   year: 2026,
-  demo: false,      // true = abre todas las puertas (solo para probar)
+  demo: FinalizationRegistry,      // true = abre todas las puertas (solo para probar)
 
   puertas: {
 
@@ -102,9 +102,22 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
              texto: "Un día completo en el que te digo que sí a todo (dentro de lo razonable 😏). ¡Eres un experto en mí!" }
          ] },
 
-    // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
 
-    // 5: { tipo: "carta", foto: "fotos/dia5.jpg", msg: `Tu carta con foto` },
+        // ---- DÍA 5: memorama de fotos ----
+    5: { tipo: "memorama",
+         msg: `¡Holaaa, pololo! Hoy toca jugar al memorama de nosotros. Encuentra las parejas y ve descubriendo recuerdos 💖`,
+         parejas: [
+           { foto: "fotos/mem1.jpeg", texto: "Nuestra primera foto juntos 🥹" },
+           { foto: "fotos/mem2.jpeg", texto: "¿Y si sí? ⚽" },
+           { foto: "fotos/mem3.jpeg", texto: "Uno de mis días favoritos contigo ❤️" },
+           { foto: "fotos/mem4.jpeg", texto: "El mejor campista 🏕️ " },
+           { foto: "fotos/mem5.jpeg", texto: "Con nuestro mejor amigo pepe perico" },
+           { foto: "fotos/mem6.jpeg", texto: "El dia que tuvimos más creca de conctato fisico  💕" }
+         ],
+         final: {
+           titulo: "¡Las encontraste todas! 💖",
+           msg: ` Cada foto es un recuerdo que me hace muy feliz, y faltan muchos más por hacer juntos ❤️`
+         } },
 
     // 6: { tipo: "imagen", foto: "fotos/dia6.jpg", msg: "Pie de foto (opcional)" },
 
