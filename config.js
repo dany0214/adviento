@@ -125,7 +125,7 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
          msg: `¡Holaaa, pololo! Hoy toca armar un rompecabezas. Toca las piezas junto al hueco para deslizarlas y descubre qué foto es 🧩`,
          final: {
            titulo: "¡Lo armaste! 💖",
-           msg: `Escribe aquí tu mensaje: por qué elegiste esta foto, qué recuerdas de ese día o lo que quieras decirle ❤️`
+           msg: `Los más novios ❤️`
          } },
 
     // 6: { tipo: "imagen", foto: "fotos/dia6.jpg", msg: "Pie de foto (opcional)" },
