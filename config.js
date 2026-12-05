@@ -6,7 +6,7 @@ const CONFIG = {
   para: "Oso",      // nombre de quien recibe el regalo
   de: "Tati",       // tu nombre
   year: 2026,
-  demo: FinalizationRegistry,      // true = abre todas las puertas (solo para probar)
+  demo: false,      // true = abre todas las puertas (solo para probar)
 
   puertas: {
 
