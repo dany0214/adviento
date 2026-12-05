@@ -118,6 +118,15 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
            titulo: "¡Las encontraste todas! 💖",
            msg: ` Cada foto es un recuerdo que me hace muy feliz, y faltan muchos más por hacer juntos ❤️`
          } },
+            // ---- DÍA 6: rompecabezas de una foto ----
+    6: { tipo: "rompecabezas",
+         foto: "fotos/puzzle6.jpeg",
+         tam: 3,   // 3 = rompecabezas de 3x3 (8 piezas). Puedes usar 4 para uno más difícil (4x4)
+         msg: `¡Holaaa, pololo! Hoy toca armar un rompecabezas. Toca las piezas junto al hueco para deslizarlas y descubre qué foto es 🧩`,
+         final: {
+           titulo: "¡Lo armaste! 💖",
+           msg: `Escribe aquí tu mensaje: por qué elegiste esta foto, qué recuerdas de ese día o lo que quieras decirle ❤️`
+         } },
 
     // 6: { tipo: "imagen", foto: "fotos/dia6.jpg", msg: "Pie de foto (opcional)" },
 

@@ -143,7 +143,6 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
 
 /* Memorama */
-/* Memorama */
 .memo{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:104px;gap:9px;margin-top:12px}
 .card button.mc{all:unset;position:relative;display:block;box-sizing:border-box;cursor:pointer;width:100%;height:104px;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 .card button.mc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -158,6 +157,13 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 @keyframes flipx{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0)}}
 @keyframes hidef{to{visibility:hidden}}
 @keyframes showf{to{visibility:visible}}
+
+/* Rompecabezas */
+.pz{position:relative;width:100%;margin-top:12px;border-radius:12px;overflow:hidden;background:var(--blush);border:3px solid var(--wine)}
+.card button.pt{all:unset;position:absolute;display:block;box-sizing:border-box;cursor:pointer;background-color:var(--blush);background-repeat:no-repeat;background-origin:border-box;border:1px solid rgba(255,255,255,.9);transition:left .15s,top .15s;-webkit-tap-highlight-color:transparent}
+.card button.pt:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.pt i{position:absolute;left:6px;top:4px;font:800 14px Figtree;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.pzref{width:84px;height:84px;margin:8px auto 0;border-radius:10px;background-size:cover;background-position:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
@@ -234,7 +240,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
   if(t==="imagen"){
@@ -355,10 +361,14 @@ function openDoor(n){
     const key="adviento-memo-"+CONFIG.year+"-"+n;
     if(d.msg) card.append(txt("pie", d.msg));
     const box=document.createElement("div"); card.append(box);
-    const fin=moves=>{
+    const fin=(moves,best,revisit)=>{
       box.innerHTML="";
       const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
-      r.querySelector("small").textContent=moves?("Lo lograste en "+moves+" intentos 🎉"):"¡Completado! 🎉";
+      let s="¡Completado! 🎉";
+      if(revisit && moves) s="Tu mejor marca: "+moves+" intentos 🎉";
+      else if(moves && best && best<moves) s="Lo lograste en "+moves+" intentos · Mejor marca: "+best+" 🎉";
+      else if(moves) s="Lo lograste en "+moves+" intentos 🎉";
+      r.querySelector("small").textContent=s;
       r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Las encontraste todas! 💖";
       r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
       box.append(r);
@@ -391,7 +401,11 @@ function openDoor(n){
             a.b.classList.add("ok"); b.classList.add("ok"); found++;
             cap.textContent=p.texto||"¡Pareja! 💖";
             upd();
-              if(found===P.length){ try{ const best=+localStorage.getItem(key); if(!best||moves<best) localStorage.setItem(key,String(moves)); }catch(e){} setTimeout(()=>fin(moves),1300); }
+            if(found===P.length){
+              let best=moves;
+              try{ const prev=+localStorage.getItem(key); if(prev && prev<moves) best=prev; else localStorage.setItem(key,String(moves)); }catch(e){}
+              setTimeout(()=>fin(moves,best,false),1300);
+            }
           } else {
             upd(); lock=true;
             setTimeout(()=>{ a.b.classList.remove("up"); b.classList.remove("up"); lock=false; },850);
@@ -401,7 +415,82 @@ function openDoor(n){
       });
     };
     let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
-    if(saved!==null) fin(+saved); else if(P.length) start();
+    if(saved!==null) fin(+saved,+saved,true); else if(P.length) start();
+  } else if(t==="rompecabezas"){
+    const N=d.tam||3, T=N*N;
+    const key="adviento-puzzle-"+CONFIG.year+"-"+n;
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    const showFinal=(moves,best,revisit)=>{
+      box.innerHTML="";
+      if(d.foto){ const im=document.createElement("img"); im.src=d.foto; im.alt="Foto completa"; box.append(im); }
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      let s="¡Completado! 🎉";
+      if(revisit && moves) s="Tu mejor marca: "+moves+" movimientos 🎉";
+      else if(moves && best && best<moves) s="Lo lograste en "+moves+" movimientos · Mejor marca: "+best+" 🎉";
+      else if(moves) s="Lo lograste en "+moves+" movimientos 🎉";
+      r.querySelector("small").textContent=s;
+      r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Lo armaste! 💖";
+      r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
+      box.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent="↻ Armarlo otra vez";
+      again.onclick=()=>start();
+      box.append(again);
+    };
+    const start=()=>{
+      box.innerHTML="";
+      const info=document.createElement("p"); info.className="pie"; info.style.textAlign="center";
+      const wrap=document.createElement("div"); wrap.className="pz";
+      box.append(info,wrap);
+      if(d.foto){ const rf=document.createElement("div"); rf.className="pzref"; rf.style.backgroundImage='url("'+d.foto+'")'; rf.setAttribute("aria-label","Foto de referencia"); box.append(rf); }
+      const posOf=[]; for(let i=0;i<T;i++) posOf[i]=i;
+      const tiles=[]; let size=0, bg=null, iw=0, ih=0, moves=0, over=false;
+      const upd=()=>{ info.textContent="Movimientos: "+moves+" · Toca una pieza junto al hueco"; };
+      const solved=()=>posOf.every((p,i)=>p===i);
+      const calc=()=>{ if(!size||!iw||!ih){ bg=null; return; } const sc=Math.max(size/iw,size/ih); bg={w:iw*sc,h:ih*sc,x:(size-iw*sc)/2,y:(size-ih*sc)/2}; };
+      const place=id=>{
+        if(!size) return; const el=tiles[id], tl=size/N, p=posOf[id];
+        el.style.width=tl+"px"; el.style.height=tl+"px";
+        el.style.left=(p%N)*tl+"px"; el.style.top=Math.floor(p/N)*tl+"px";
+        if(bg){ const hr=Math.floor(id/N), hc=id%N;
+          el.style.backgroundImage='url("'+d.foto+'")';
+          el.style.backgroundSize=bg.w+"px "+bg.h+"px";
+          el.style.backgroundPosition=(bg.x-hc*tl)+"px "+(bg.y-hr*tl)+"px"; }
+      };
+      const layout=()=>{ calc(); wrap.style.height=size+"px"; tiles.forEach((_,id)=>place(id)); };
+      for(let id=0;id<T;id++){
+        const el=document.createElement("button"); el.className="pt"; el.setAttribute("aria-label","Pieza "+(id+1));
+        if(!d.foto || d.numeros) el.innerHTML="<i>"+(id+1)+"</i>";
+        if(id===T-1) el.style.display="none";
+        el.onclick=()=>move(id);
+        tiles[id]=el; wrap.append(el);
+      }
+      const move=id=>{
+        if(over||id===T-1) return;
+        const s=posOf[id], e=posOf[T-1];
+        if(Math.abs(Math.floor(s/N)-Math.floor(e/N))+Math.abs((s%N)-(e%N))!==1) return;
+        posOf[id]=e; posOf[T-1]=s; moves++; place(id); upd();
+        if(solved()){
+          over=true; tiles[T-1].style.display="block"; place(T-1);
+          let best=moves;
+          try{ const prev=+localStorage.getItem(key); if(prev && prev<moves) best=prev; else localStorage.setItem(key,String(moves)); }catch(e){}
+          setTimeout(()=>showFinal(moves,best,false),1200);
+        }
+      };
+      let prev=-1;
+      for(let k=0;k<T*40;k++){
+        const e=posOf[T-1], r=Math.floor(e/N), c=e%N, nb=[];
+        if(r>0) nb.push(e-N); if(r<N-1) nb.push(e+N); if(c>0) nb.push(e-1); if(c<N-1) nb.push(e+1);
+        const opts=nb.filter(x=>x!==prev), s=opts[Math.floor(Math.random()*opts.length)], id=posOf.indexOf(s);
+        posOf[id]=e; posOf[T-1]=s; prev=e;
+      }
+      if(solved()){ const e=posOf[T-1], s=(e%N>0)?e-1:e+1, id=posOf.indexOf(s); posOf[id]=e; posOf[T-1]=s; }
+      upd();
+      if(d.foto){ const im=new Image(); im.onload=()=>{ iw=im.naturalWidth; ih=im.naturalHeight; layout(); }; im.src=d.foto; }
+      new ResizeObserver(()=>{ const w=wrap.clientWidth; if(w&&w!==size){ size=w; layout(); } }).observe(wrap);
+    };
+    let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
+    if(saved!==null) showFinal(+saved,+saved,true); else start();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";
