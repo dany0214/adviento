@@ -128,6 +128,37 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
            msg: `Los más novios ❤️`
          } },
 
+          // ---- DÍA 7: mini escape room ----
+    7: { tipo: "escape",
+        msg: `¡Holaaa, pololo! Hoy estás encerrado en mi cuarto secreto 🔐 Para salir tienes que abrir 3 candados resolviendo mis acertijos.`,
+        acertijos: [
+          { q: `Primer candado 🔒\n¿Qué es lo que más me gustaría que hicieras por mí un viernes por la tarde?`,
+             respuesta: ["Respirar por mí", "respirar por mi", "respira por mí", "respira por mi", "respirar"],   // ← CAMBIA por la respuesta real
+            pista: "Es algo que siempre creo necesitar sin importar la situación o la decisión 😉",
+            ok: "¡Clic! Eso fue fácil 😏",
+            mal: "Mmm, no respiraste por mí en el acertijo 🐻" },
+
+          { q: `Candado 🔒\nTenías tantos apodos unos más nuevos, otros más viejos, pero ¿cuál es el más nuestro?`,
+            respuesta: ["Pobre pendejo", "pobre pendejo", "pendejo", "pobre"],   // ← CAMBIA por la respuesta real
+            pista: "Es un clásico, pero actualmente poco utilizado.",
+            ok: "¡Bien pensado! Candado abierto 🎉",
+            mal: "Pololo ya no lo uso, pero antes sí." },
+
+           { q: `Candado 🔒\nEs la frase que uso para ligarte cada vez que cambio de personaje y digo que así siempre te ligaba. ¿Cuál es?`,
+            respuesta: ["ay martin", "ay martín", "ay martin jajaja", "ay martín jajaja", "ah martin", "ah martín", "ah martin jajaja", "ah martín jajaja"],   // ← CAMBIA por la respuesta real  
+            pista: "Piensa en lo que te digo cuando entra otro personaje en escena y cambio mi voz 😉",
+            ok: "¡Clic! Te sabes el libreto completo, pololo 😂❤️",
+            mal: "Mmm… parece que se te olvidó el diálogo del personaje 😅" }
+         ],
+         final: {
+           titulo: "¡Escapaste! 💖",
+           msg: `Pero no te creas, pololo: aunque hayas escapado, yo siempre voy a estar contigo ❤️`,
+           // foto: "fotos/escape7.jpg",   // opcional: quita las // si quieres mostrar una foto
+         } },  
+         
+
+
+
     // 6: { tipo: "imagen", foto: "fotos/dia6.jpg", msg: "Pie de foto (opcional)" },
 
     // 7: { tipo: "carta", msg: `Tu carta aquí` },

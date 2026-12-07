@@ -165,6 +165,18 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .pt i{position:absolute;left:6px;top:4px;font:800 14px Figtree;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .pzref{width:84px;height:84px;margin:8px auto 0;border-radius:10px;background-size:cover;background-position:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
+/* Escape room */
+.locks{display:flex;justify-content:center;gap:16px;margin-top:14px}
+.lk{font-size:32px;line-height:1}
+.eh{font:700 13px Figtree;color:var(--wine);margin-top:16px}
+.card .ans{display:block;box-sizing:border-box;width:100%;margin:4px 0 0;padding:12px 14px;border:2px solid var(--wine);border-radius:12px;background:#fff;color:var(--ink);font:700 16px Figtree,sans-serif}
+.card .ans:focus{outline:3px solid var(--gold);outline-offset:2px}
+.card .ans.shk{animation:shake .4s}
+.card button.hintb{background:transparent;color:var(--wine);border:2px solid var(--wine);margin:12px auto 0;padding:8px 18px;font:700 14px Figtree}
+.card button.chest{display:block;text-align:center;cursor:pointer;margin:16px auto 0;padding:20px 14px;border-radius:16px;background:linear-gradient(135deg,#f6dc8f,var(--gold));color:var(--ink);font:700 15px Figtree;animation:bob 1.8s ease-in-out infinite}
+.chest .cf{display:block;font-size:64px;line-height:1.1}
+.chest small{display:block;margin-top:8px;font:800 14px Figtree}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -240,7 +252,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
   if(t==="imagen"){
@@ -491,6 +503,67 @@ function openDoor(n){
     };
     let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
     if(saved!==null) showFinal(+saved,+saved,true); else start();
+  } else if(t==="escape"){
+    const E=d.acertijos||[], key="adviento-escape-"+CONFIG.year+"-"+n;
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    let step=0, finished=false;
+    try{ const sv=localStorage.getItem(key); if(sv==="done"){ finished=true; step=E.length; } else if(sv!==null){ step=Math.min(+sv||0,E.length); } }catch(e){}
+    const save2=()=>{ try{ localStorage.setItem(key, finished?"done":String(step)); }catch(e){} };
+    const locks=()=>{ const row=document.createElement("div"); row.className="locks"; E.forEach((_,i)=>{ const s=document.createElement("span"); s.className="lk"; s.textContent=i<step?"🔓":"🔒"; row.append(s); }); return row; };
+    const puzzle=()=>{
+      const a=E[step]; let tries=0, busy=false;
+      const hd=document.createElement("div"); hd.className="eh"; hd.textContent="Candado "+(step+1)+" de "+E.length;
+      const q=document.createElement("p"); q.className="qq"; q.textContent=a.q;
+      const inp=document.createElement("input"); inp.type="text"; inp.className="ans"; inp.placeholder="Tu respuesta…"; inp.autocomplete="off"; inp.spellcheck=false;
+      inp.setAttribute("autocapitalize","none"); inp.setAttribute("autocorrect","off"); inp.setAttribute("aria-label","Tu respuesta");
+      const go=document.createElement("button"); go.className="nxt"; go.textContent="Abrir candado 🔑";
+      const fb=document.createElement("p"); fb.className="fb";
+      let hint=null, hb=null;
+      if(a.pista){
+        hint=document.createElement("p"); hint.className="fb"; hint.hidden=true; hint.textContent="💡 "+a.pista;
+        hb=document.createElement("button"); hb.className="hintb"; hb.textContent="💡 Ver pista";
+        hb.onclick=()=>{ hint.hidden=false; hb.hidden=true; };
+      }
+      const check=()=>{
+        if(busy) return; const v=norm(inp.value); if(!v) return;
+        const list=[].concat(a.respuesta);
+        if(list.some(r=>norm(r)===v)){
+          busy=true; inp.disabled=true;
+          const L=box.querySelector(".locks").children[step]; if(L) L.textContent="🔓";
+          fb.textContent=a.ok||"¡Clic! El candado se abrió 🔓";
+          step++; save2(); setTimeout(show,1200);
+        } else {
+          tries++; fb.textContent=a.mal||"Mmm, ese no es 🙈 Inténtalo otra vez";
+          inp.classList.remove("shk"); void inp.offsetWidth; inp.classList.add("shk");
+          if(hint && tries>=2){ hint.hidden=false; hb.hidden=true; }
+        }
+      };
+      go.onclick=check;
+      inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); check(); } };
+      box.append(hd,q,inp,go,fb);
+      if(hb) box.append(hb,hint);
+    };
+    const chest=()=>{
+      const c=document.createElement("button"); c.className="chest";
+      c.innerHTML='<span class="cf">🎁</span><small>¡Todos los candados abiertos! Toca el cofre</small>';
+      c.onclick=()=>{ finished=true; save2(); show(); };
+      box.append(c);
+    };
+    const fin=()=>{
+      if(d.final&&d.final.foto){ const im=document.createElement("img"); im.src=d.final.foto; im.alt="Sorpresa"; box.append(im); }
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      r.querySelector("small").textContent="¡Escapaste! 🎉";
+      r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Abriste el cofre! 💖";
+      r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
+      box.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent="↻ Volver a entrar";
+      again.onclick=()=>{ finished=false; step=0; save2(); show(); };
+      box.append(again);
+    };
+    const show=()=>{ box.innerHTML=""; box.append(locks()); if(finished) fin(); else if(step>=E.length) chest(); else puzzle(); };
+    show();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";
