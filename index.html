@@ -177,6 +177,15 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .chest .cf{display:block;font-size:64px;line-height:1.1}
 .chest small{display:block;margin-top:8px;font:800 14px Figtree}
 
+/* Aniversario: pastel */
+.vls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.card button.vl{all:unset;display:block;cursor:pointer;width:38px;text-align:center;-webkit-tap-highlight-color:transparent}
+.card button.vl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vl .fl{display:block;height:30px;font-size:24px;line-height:30px}
+.vl .cn{display:block;width:10px;height:34px;margin:0 auto;border-radius:3px;background:repeating-linear-gradient(45deg,var(--red) 0 6px,#fff 6px 12px)}
+.vl.out .fl{opacity:.6;font-size:18px}
+.cakee{text-align:center;font-size:96px;line-height:1;margin-top:-6px}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -252,7 +261,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
   if(t==="imagen"){
@@ -564,6 +573,78 @@ function openDoor(n){
     };
     const show=()=>{ box.innerHTML=""; box.append(locks()); if(finished) fin(); else if(step>=E.length) chest(); else puzzle(); };
     show();
+  } else if(t==="aniversario"){
+    const key="adviento-aniv-"+CONFIG.year+"-"+n;
+    if(d.msg) card.append(txt("pie", d.msg));
+    const st=new Date((d.desde||"2026-05-08")+"T00:00:00");
+    const calc=()=>{
+      const nw=new Date();
+      if(nw<st) return {m:0,dd:0,hh:0,mi:0,ss:0,tot:0};
+      let m=(nw.getFullYear()-st.getFullYear())*12+nw.getMonth()-st.getMonth();
+      let a=new Date(st.getFullYear(),st.getMonth()+m,st.getDate());
+      if(a>nw){ m--; a=new Date(st.getFullYear(),st.getMonth()+m,st.getDate()); }
+      const ms=nw-a;
+      return {m:m, dd:Math.floor(ms/864e5), hh:Math.floor(ms%864e5/36e5), mi:Math.floor(ms%36e5/6e4), ss:Math.floor(ms%6e4/1e3), tot:Math.floor((nw-st)/864e5)};
+    };
+    const cb=document.createElement("div"); cb.className="prize"; cb.style.marginTop="14px";
+    cb.innerHTML="<small>JUNTOS DESDE HACE</small><h3></h3><p></p><em></em>";
+    const c0=cb.querySelector("h3"), c1=cb.querySelector("p"), c2=cb.querySelector("em");
+    let iv=null;
+    const tick=()=>{
+      if(!cb.isConnected){ clearInterval(iv); return; }
+      const c=calc();
+      c0.textContent=c.m+(c.m===1?" mes":" meses");
+      c1.textContent=c.dd+" días · "+c.hh+" h · "+c.mi+" min · "+c.ss+" s";
+      c2.textContent="En total: "+c.tot+" días juntos 💖";
+    };
+    card.append(cb);
+    iv=setInterval(tick,1000); tick();
+    const H=d.hitos||[];
+    if(H.length){
+      const tot=calc().tot;
+      card.append(txt("pie", H.map(h=>(tot>=h.dias?"✅ ":"⏳ ")+h.dias+" días: "+(tot>=h.dias?h.texto:"faltan "+(h.dias-tot))).join("\n")));
+    }
+    card.append(txt("sub", d.tituloPastel||"Sopla las velas 🎂"));
+    const V=d.velas||[];
+    const pbox=document.createElement("div"); card.append(pbox);
+    const fin=()=>{
+      pbox.innerHTML="";
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      r.querySelector("small").textContent=(d.final&&d.final.chico)||"¡Feliz aniversario! 🎉";
+      r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Pide un deseo! ✨";
+      r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
+      pbox.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent="↻ Soplar otra vez";
+      again.onclick=()=>start();
+      pbox.append(again);
+    };
+    const start=()=>{
+      pbox.innerHTML="";
+      const info=document.createElement("p"); info.className="pie"; info.style.textAlign="center";
+      const row=document.createElement("div"); row.className="vls";
+      const cake=document.createElement("div"); cake.className="cakee"; cake.textContent="🎂";
+      const fb=document.createElement("p"); fb.className="fb"; fb.style.textAlign="center";
+      pbox.append(info,row,cake,fb);
+      let out=0;
+      const upd=()=>{ info.textContent="Velas apagadas: "+out+" de "+V.length; };
+      upd();
+      V.forEach((t0,i)=>{
+        const b=document.createElement("button"); b.className="vl"; b.setAttribute("aria-label","Vela "+(i+1));
+        b.innerHTML='<span class="fl">🔥</span><span class="cn"></span>';
+        b.onclick=()=>{
+          if(b.classList.contains("out")) return;
+          b.classList.add("out"); b.querySelector(".fl").textContent="💨";
+          out++; fb.textContent=t0; upd();
+          if(out===V.length){
+            try{ localStorage.setItem(key,"1"); }catch(e){}
+            setTimeout(()=>{ fb.textContent="✨ Pide un deseo… ✨"; setTimeout(fin,1800); },2600);
+          }
+        };
+        row.append(b);
+      });
+    };
+    let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
+    if(saved==="1") fin(); else if(V.length) start();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";

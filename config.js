@@ -36,14 +36,12 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
          titulo: "Mixtape para mi Oso",
          msg: `¡Holaaa, mi amor! 🎶 Como sabes, a mí me encanta la música y también me encantas tú 🫶🏼, entonces el día de hoy va a ser de las dos cosas que más amo. Por eso te dejo cuatro canciones 🎧: algunas me recuerdan un momento contigo y otras, siempre que las escucho, me recuerdan a ti ❤️ (si tocas el casete 📼 se va a reproducir un cachito de la canción, o también le puedes picar en donde dice "probar", y detenerla es lo mismo 🎵).`,
 
-         // Canción del casete grande (distinta a las otras tres)
          principal: { titulo: "Hasta Ese Dia", artista: "Lasso",
                       audio: "musica/lasso.mp3",
                       link: "https://music.apple.com/mx/song/hasta-ese-d%C3%ADa/1531023295" },
 
          subtitulo: "Y estas tres también son para ti 🎶",
 
-         // Los tres mini casetes, cada uno con su foto
          canciones: [
            { titulo: "Quedate", artista: "Isi Vives",
              foto: "fotos/foto31.jpeg",
@@ -60,35 +58,35 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
          ] },
 
     // ---- DÍA 4: trivia con premios (raspa y gana) ----
+    // OJO: "correcta" cuenta desde 0 → 0 = 1ª opción, 1 = 2ª opción, 2 = 3ª opción
     4: { tipo: "trivia",
          msg: `¡Holaaa, pololo! Hoy toca jugar. Veamos cuánto me conoces… según cómo te vaya, te ganas un premio 🎁`,
          preguntas: [
-           { q: "¿Cual es mi fruta favorita?",
-             opciones: ["La sandia", "Fresa", "Las uvas"],
-             correcta: 2,
+           { q: "¿Cuál es mi fruta favorita?",
+             opciones: ["La sandía", "Fresa", "Las uvas"],
+             correcta: 2,   // Las uvas
              ok: "¡Correcto! Qué buena memoria 😌",
              mal: "Uy… esto me dolió un poquito 🙈" },
            { q: "¿Cuál es mi comida favorita?",
              opciones: ["Pasta", "Sushi", "Tacos"],
-             correcta: 0,
+             correcta: 1,   // Sushi
              ok: "¡Bien! Ya sabes por dónde ir ❤️",
              mal: "Mmm, vas a tener que estudiar más 😅" },
            { q: "¿Qué instrumento me interesa aprender?",
              opciones: ["Guitarra", "Ukulele", "Piano"],
-             correcta: 1},
+             correcta: 2 }, // Piano
            { q: "¿Cuál es mi canción favorita?",
              opciones: ["De Vez en Cuando", "EME", "Oreja"],
-             correcta: 0 },
+             correcta: 1 }, // EME
            { q: "¿Qué es lo que más me gusta de ti?",
              opciones: ["Tu risa", "Tus abrazos", "Tus ojos"],
-             correcta: 0,
-             ok: "¡Exacto! Es que tienes risa de pillo pero en si es todo😏",
+             correcta: 0,   // Tu risa
+             ok: "¡Exacto! Es que tienes risa de pillo, pero en sí es todo 😏",
              mal: "Era la primera, tramposo 😂" },
-           { q: "¿Cuál es mi snack favorito del oxxo ?",
-             opciones: ["Cafe", "Papas ", "te frío"],
-             correcta: 2 }
+           { q: "¿Cuál es mi snack favorito del OXXO?",
+             opciones: ["Café", "Papas", "Té frío"],
+             correcta: 2 }  // Té frío
          ],
-         // Se gana el premio más alto cuyo "min" (aciertos) alcances.
          premios: [
            { min: 0, emoji: "🤝", titulo: "Una apuesta perdonada",
              texto: "Perdiste en la trivia, pero soy buena novia: te perdono una apuesta que hayas perdido conmigo." },
@@ -96,72 +94,102 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
              texto: "Vale por un esquimo, ¡el que tú elijas!" },
            { min: 3, emoji: "🍨", titulo: "Un helado",
              texto: "Vale por un helado, con el sabor que quieras." },
-           { min: 5, emoji: "🥤", titulo: "Una malteada de plaza san pedro",
+           { min: 5, emoji: "🥤", titulo: "Una malteada de Plaza San Pedro",
              texto: "Vale por una malteada. ¡Casi perfecto!" },
-           { min: 6, emoji: "🏆", titulo: "Un día de todo sí con una mateada de plaza san pedro",
+           { min: 6, emoji: "🏆", titulo: "Un día de todo sí con una malteada de Plaza San Pedro",
              texto: "Un día completo en el que te digo que sí a todo (dentro de lo razonable 😏). ¡Eres un experto en mí!" }
          ] },
 
-
-        // ---- DÍA 5: memorama de fotos ----
+    // ---- DÍA 5: memorama de fotos ----
     5: { tipo: "memorama",
          msg: `¡Holaaa, pololo! Hoy toca jugar al memorama de nosotros. Encuentra las parejas y ve descubriendo recuerdos 💖`,
          parejas: [
-           { foto: "fotos/mem1.jpeg", texto: "Nuestra primera foto juntos 🥹" },
-           { foto: "fotos/mem2.jpeg", texto: "¿Y si sí? ⚽" },
-           { foto: "fotos/mem3.jpeg", texto: "Uno de mis días favoritos contigo ❤️" },
-           { foto: "fotos/mem4.jpeg", texto: "El mejor campista 🏕️ " },
-           { foto: "fotos/mem5.jpeg", texto: "Con nuestro mejor amigo pepe perico" },
-           { foto: "fotos/mem6.jpeg", texto: "El dia que tuvimos más creca de conctato fisico  💕" }
+           { foto: "fotos/mem1.jpg", texto: "Nuestra primera foto juntos 🥹" },
+           { foto: "fotos/mem2.jpg", texto: "Aquí estabas con cara de sueño 😂" },
+           { foto: "fotos/mem3.jpg", texto: "Uno de mis días favoritos contigo ❤️" },
+           { foto: "fotos/mem4.jpg", texto: "Y aquí fuimos pololos de verdad 😏" },
+           { foto: "fotos/mem5.jpg", texto: "Esta salida estuvo buenísima 🎉" },
+           { foto: "fotos/mem6.jpg", texto: "Y la última, pero no menos importante 💕" }
          ],
          final: {
            titulo: "¡Las encontraste todas! 💖",
-           msg: ` Cada foto es un recuerdo que me hace muy feliz, y faltan muchos más por hacer juntos ❤️`
+           msg: `Escribe aquí tu mensaje final. Cada foto es un recuerdo que me hace muy feliz, y faltan muchos más por hacer juntos ❤️`
          } },
-            // ---- DÍA 6: rompecabezas de una foto ----
+
+    // ---- DÍA 6: rompecabezas de una foto ----
     6: { tipo: "rompecabezas",
-         foto: "fotos/puzzle6.jpeg",
-         tam: 3,   // 3 = rompecabezas de 3x3 (8 piezas). Puedes usar 4 para uno más difícil (4x4)
+         foto: "fotos/puzzle6.jpg",
+         tam: 3,   // 3 = rompecabezas de 3x3 (8 piezas). Usa 4 para uno más difícil
          msg: `¡Holaaa, pololo! Hoy toca armar un rompecabezas. Toca las piezas junto al hueco para deslizarlas y descubre qué foto es 🧩`,
          final: {
            titulo: "¡Lo armaste! 💖",
-           msg: `Los más novios ❤️`
+           msg: `Escribe aquí tu mensaje: por qué elegiste esta foto, qué recuerdas de ese día o lo que quieras decirle ❤️`
          } },
 
-          // ---- DÍA 7: mini escape room ----
+    // ---- DÍA 7: mini escape room ----
     7: { tipo: "escape",
-        msg: `¡Holaaa, pololo! Hoy estás encerrado en mi cuarto secreto 🔐 Para salir tienes que abrir 3 candados resolviendo mis acertijos.`,
-        acertijos: [
-          { q: `Primer candado 🔒\n¿Qué es lo que más me gustaría que hicieras por mí un viernes por la tarde?`,
-             respuesta: ["Respirar por mí", "respirar por mi", "respira por mí", "respira por mi", "respirar"],   // ← CAMBIA por la respuesta real
-            pista: "Es algo que siempre creo necesitar sin importar la situación o la decisión 😉",
-            ok: "¡Clic! Eso fue fácil 😏",
-            mal: "Mmm, no respiraste por mí en el acertijo 🐻" },
+         msg: `¡Holaaa, pololo! Hoy estás encerrado en mi cuarto secreto 🔐 Para salir tienes que abrir 3 candados resolviendo mis acertijos. Y al final, un cofre con tu sorpresa 🎁`,
+         acertijos: [
+           { q: `Primer candado 🔒\nHay un apodo que solo yo uso para ti. Es de un animal grande, peludo y muy abrazable. ¿Cuál es?`,
+             respuesta: ["oso", "el oso", "mi oso"],
+             pista: "Mira bien el nombre que aparece en tu regalo 😉",
+             ok: "¡Clic! Eso fue fácil 😏",
+             mal: "Mmm, no… piensa en algo peludo y abrazable 🐻" },
 
-          { q: `Candado 🔒\nTenías tantos apodos unos más nuevos, otros más viejos, pero ¿cuál es el más nuestro?`,
-            respuesta: ["Pobre pendejo", "pobre pendejo", "pendejo", "pobre"],   // ← CAMBIA por la respuesta real
-            pista: "Es un clásico, pero actualmente poco utilizado.",
-            ok: "¡Bien pensado! Candado abierto 🎉",
-            mal: "Pololo ya no lo uso, pero antes sí." },
+           { q: `Segundo candado 🔒\n¿En qué día y mes nos hicimos novios? Escríbelo como "8 de mayo".`,
+             respuesta: ["8 de mayo", "8/05", "08/05", "8-05", "0805"],   // ← CAMBIA por la fecha real
+             pista: "Es un día que no debería olvidar un buen novio 😌",
+             ok: "¡Bien! Todavía hay esperanza para ti 😂",
+             mal: "Uy… esto me dolió un poquito 🙈" },
 
-           { q: `Candado 🔒\nEs la frase que uso para ligarte cada vez que cambio de personaje y digo que así siempre te ligaba. ¿Cuál es?`,
-            respuesta: ["ay martin", "ay martín", "ay martin jajaja", "ay martín jajaja", "ah martin", "ah martín", "ah martin jajaja", "ah martín jajaja"],   // ← CAMBIA por la respuesta real  
-            pista: "Piensa en lo que te digo cuando entra otro personaje en escena y cambio mi voz 😉",
-            ok: "¡Clic! Te sabes el libreto completo, pololo 😂❤️",
-            mal: "Mmm… parece que se te olvidó el diálogo del personaje 😅" }
+           { q: `Tercer candado 🔒\nUn lugar, una primera cita y mucho nervio. ¿Dónde fue nuestra primera cita?`,
+             respuesta: ["el cafe", "cafe", "cafeteria"],              // ← CAMBIA por el lugar real
+             pista: "Ahí pedimos algo caliente y hablamos sin parar ☕",
+             ok: "¡Último candado abierto! 🎉",
+             mal: "Casi… pero no 🙈" }
          ],
          final: {
            titulo: "¡Escapaste! 💖",
-           msg: `Pero no te creas, pololo: aunque hayas escapado, yo siempre voy a estar contigo ❤️`,
+           msg: `Escribe aquí tu sorpresa: una carta, un plan, un vale por algo, lo que quieras ❤️`
            // foto: "fotos/escape7.jpg",   // opcional: quita las // si quieres mostrar una foto
-         } },  
-         
+         } },
 
+    // ---- DÍA 8: aniversario de 7 meses (contador + pastel) ----
+    8: { tipo: "aniversario",
+         desde: "2026-05-08",   // ← fecha en que se hicieron novios (año-mes-día)
+         msg: `¡Felices 7 meses, pololo! 🎉 Mira cuánto tiempo llevamos juntos, y después sopla las velas del pastel para descubrir lo que quiero decirte 🎂`,
+         hitos: [
+           { dias: 100, texto: "Nuestros primeros 100 días 😂" },
+           { dias: 200, texto: "200 días y cada vez te quiero más ❤️" },
+           { dias: 365, texto: "¡Un año juntos! Nos vemos ahí 🥹" }
+         ],
+         tituloPastel: "Sopla las velas 🎂",
+         velas: [
+           "Vela 1: Te amo, pololo ❤️",
+           "Vela 2: Deseo con todo mi corazón que esta oportunidad que me dio Dios de estar juntos sea para toda la vida 🥹",
+           "Vela 3: Deseo que todo lo que nos queda por vivir sea tan bonito como lo que hemos vivido hasta ahora 💖",
+           "Vela 4: Mi deseo es verte cumplir todos tus sueños y poder estar a tu lado para apoyarte en todo lo que hagas 🫶🏼",
+           "Vela 5: Deseo que sigamos creciendo juntos y que nuestra relación sea cada vez más bonita y fuerte 💕",
+           "Vela 6: Deseo que siempre nos elijamos, ya que amo ser tu novia, amo tus abrazos, tus besos, tus ocurrencias y hasta esas pequeñas cosas que tú no notas, pero que a mí me hacen enamorarme un poquito más de ti ❤️",
+           "Vela 7: Y deseo, cada día, mejorar y darte siempre la mejor versión de mí, porque te la mereces 💕"
+         ],
+         final: {
+           chico: "¡Feliz aniversario! 🎉",
+           titulo: "¡Pide un deseo! ✨",
+           msg: `Contigo el tiempo deja de correr y simplemente sucede. No importa el lugar ni lo que hacemos, solo cómo se siente estar.
+Me gusta pasar tiempo contigo porque todo se vuelve más ligero, más simple, más real. Porque contigo puedo hablar de todo o quedarme en silencio sin que nada falte.
+Hay algo en tu presencia que le da sentido a lo cotidiano, algo que convierte cualquier momento en un recuerdo que quiero volver a vivir.
+Me gusta pasar tiempo contigo no porque el mundo cambie cuando estás, sino porque, cuando estás, el mundo deja de pesar.
+Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤️`
+         } },
 
+    // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
 
-    // 6: { tipo: "imagen", foto: "fotos/dia6.jpg", msg: "Pie de foto (opcional)" },
+    // 9: { tipo: "carta", msg: `Tu carta aquí` },
 
-    // 7: { tipo: "carta", msg: `Tu carta aquí` },
+    // 10: { tipo: "carta", foto: "fotos/dia10.jpg", msg: `Tu carta con foto` },
+
+    // 11: { tipo: "imagen", foto: "fotos/dia11.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
   }
