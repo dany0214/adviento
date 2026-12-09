@@ -137,13 +137,13 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
              mal: "Mmm, no… piensa en algo peludo y abrazable 🐻" },
 
            { q: `Segundo candado 🔒\n¿En qué día y mes nos hicimos novios? Escríbelo como "8 de mayo".`,
-             respuesta: ["8 de mayo", "8/05", "08/05", "8-05", "0805"],   // ← CAMBIA por la fecha real
+             respuesta: ["8 de mayo", "8/05", "08/05", "8-05", "0805"],
              pista: "Es un día que no debería olvidar un buen novio 😌",
              ok: "¡Bien! Todavía hay esperanza para ti 😂",
              mal: "Uy… esto me dolió un poquito 🙈" },
 
            { q: `Tercer candado 🔒\nUn lugar, una primera cita y mucho nervio. ¿Dónde fue nuestra primera cita?`,
-             respuesta: ["el cafe", "cafe", "cafeteria"],              // ← CAMBIA por el lugar real
+             respuesta: ["el cafe", "cafe", "cafeteria"],
              pista: "Ahí pedimos algo caliente y hablamos sin parar ☕",
              ok: "¡Último candado abierto! 🎉",
              mal: "Casi… pero no 🙈" }
@@ -151,12 +151,11 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
          final: {
            titulo: "¡Escapaste! 💖",
            msg: `Escribe aquí tu sorpresa: una carta, un plan, un vale por algo, lo que quieras ❤️`
-           // foto: "fotos/escape7.jpg",   // opcional: quita las // si quieres mostrar una foto
          } },
 
     // ---- DÍA 8: aniversario de 7 meses (contador + pastel) ----
     8: { tipo: "aniversario",
-         desde: "2026-05-08",   // ← fecha en que se hicieron novios (año-mes-día)
+         desde: "2026-05-08",
          msg: `¡Felices 7 meses, pololo! 🎉 Mira cuánto tiempo llevamos juntos, y después sopla las velas del pastel para descubrir lo que quiero decirte 🎂`,
          hitos: [
            { dias: 100, texto: "Nuestros primeros 100 días 😂" },
@@ -183,13 +182,32 @@ Me gusta pasar tiempo contigo no porque el mundo cambie cuando estás, sino porq
 Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤️`
          } },
 
+    // ---- DÍA 9: ahorcado con muñeco de nieve (3 palabras seguidas) ----
+    9: { tipo: "ahorcado",
+         msg: `¡Holaaa, pololo! Hoy toca ahorcado invernal con nuestro muñeco de nieve ⛄ Vas a jugar las 3 palabras seguidas, una tras otra, sin reiniciar. ¡Cuida que no se derrita! ❄️`,
+         palabras: [
+           { p: "MALTEADA",
+             pista: "Bebida que me recuerda a ti🥤",
+             pista2: "Se pide con popote y no se comparte 😏" },
+           { p: "POLOLO",
+             pista: "Así te digo cuando estoy de buen humor 💕",
+             pista2: "Tiene seis letras y dos O" },
+           { p: "NAVIDAD",
+             pista: "La primera que pasamos juntos 🎄",
+             pista2: "Consumismo" }
+         ],
+         final: {
+           titulo: "¡Completaste las 3 palabras! ⛄💖",
+           msg: `Pololo que listo eres, me encanta que te diviertas con mis juegos y que te esfuerces por completarlos. ¡Eres el mejor! ❤️`
+         } },
+
     // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
 
-    // 9: { tipo: "carta", msg: `Tu carta aquí` },
+    // 10: { tipo: "carta", msg: `Tu carta aquí` },
 
-    // 10: { tipo: "carta", foto: "fotos/dia10.jpg", msg: `Tu carta con foto` },
+    // 11: { tipo: "carta", foto: "fotos/dia11.jpg", msg: `Tu carta con foto` },
 
-    // 11: { tipo: "imagen", foto: "fotos/dia11.jpg", msg: "Pie de foto (opcional)" },
+    // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
   }
