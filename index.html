@@ -219,6 +219,22 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .card button.kbk.no{background:#fde0e0;border-color:var(--red);color:var(--red);opacity:.55;box-shadow:none}
 .h-status{font:700 15px/1.35 Fraunces,serif;color:var(--wine);text-align:center;margin:12px 0 0;min-height:20px}
 
+/* Crucigrama */
+.cw{display:grid;--cs:26px;grid-auto-rows:var(--cs);gap:2px;justify-content:center;margin-top:12px}
+.card button.cwc{all:unset;position:relative;box-sizing:border-box;width:var(--cs);height:var(--cs);background:#fff;border:2px solid var(--wine);border-radius:4px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.card button.cwc:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.cwc.sel{background:#fff3c4;border-color:var(--gold2)}
+.cwc.fd{background:#d8f2dc;border-color:#2e8b4a}
+.cwc.fd.sel{background:#c9ecd0}
+.cwc i{position:absolute;top:0;left:2px;font-weight:800;font-size:8px;line-height:1;font-family:Figtree,sans-serif;font-style:normal;color:var(--wine)}
+.cwc b{display:block;font-family:Figtree,sans-serif;font-weight:800;font-size:calc(var(--cs)*.55);line-height:calc(var(--cs) - 4px);color:var(--ink)}
+.card p.ch{font:800 14px Figtree;color:var(--wine);margin:16px 0 4px}
+.card button.cl{all:unset;display:block;box-sizing:border-box;width:100%;margin:0 0 6px;padding:8px 10px;border-radius:8px;background:#fff;border:2px solid transparent;font:600 14px/1.3 Fraunces,serif;color:var(--ink);cursor:pointer}
+.card button.cl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cl.cur{border-color:var(--gold2)}
+.cl.ok{opacity:.55;text-decoration:line-through}
+.cl.ok::after{content:" ✅"}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -294,7 +310,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
 
@@ -853,6 +869,105 @@ function openDoor(n){
     };
     let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
     if(saved==="1") fin(); else if(C.length) start();
+  } else if(t==="crucigrama"){
+    const WD=(d.palabras||[]).map(w=>({p:String(w.p).toUpperCase(),f:w.f,c:w.c,d:w.d,pista:w.pista||"",alt:w.alt||[],ok:w.ok,mal:w.mal,done:false}));
+    const key="adviento-cruci-"+CONFIG.year+"-"+n;
+    const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    const fin=()=>{
+      box.innerHTML="";
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      r.querySelector("small").textContent="¡Crucigrama completo! 🎉";
+      r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Eres un experto! 🏁";
+      r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
+      box.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent="↻ Jugar otra vez";
+      again.onclick=()=>start();
+      box.append(again);
+    };
+    const start=()=>{
+      box.innerHTML="";
+      WD.forEach(w=>{ w.done=false; });
+      const starts=[...new Set(WD.map(w=>w.f+","+w.c))].map(k=>k.split(",").map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      const numOf={}; starts.forEach((k,i)=>{ numOf[k[0]+","+k[1]]=i+1; });
+      const map={}; let R=0, C=0;
+      WD.forEach((w,i)=>{
+        w.n=numOf[w.f+","+w.c]; w.cells=[];
+        for(let k=0;k<w.p.length;k++){
+          const r=w.f+(w.d==="v"?k:0), c=w.c+(w.d==="h"?k:0), id=r+","+c;
+          if(!map[id]) map[id]={r:r,c:c,ws:[],l:""};
+          map[id].ws.push(i); w.cells.push(id); R=Math.max(R,r+1); C=Math.max(C,c+1);
+        }
+      });
+      let cur=-1; const items=[];
+      const wrap=document.createElement("div"); wrap.className="cw"; wrap.style.gridTemplateColumns="repeat("+C+",var(--cs))";
+      const bar=document.createElement("div");
+      const hd=document.createElement("div"); hd.className="eh";
+      const cl=document.createElement("p"); cl.className="pie";
+      const pat=document.createElement("p"); pat.className="qq"; pat.style.letterSpacing="2px";
+      const inp=document.createElement("input"); inp.type="text"; inp.className="ans"; inp.placeholder="Escribe la palabra…"; inp.autocomplete="off"; inp.spellcheck=false;
+      inp.setAttribute("autocapitalize","none"); inp.setAttribute("autocorrect","off"); inp.setAttribute("aria-label","Tu respuesta");
+      const go=document.createElement("button"); go.className="nxt"; go.textContent="Probar 🔑";
+      const fb=document.createElement("p"); fb.className="fb";
+      bar.append(hd,cl,pat,inp,go,fb);
+      const sel=i=>{
+        cur=i; const w=WD[i];
+        Object.values(map).forEach(m=>m.el.classList.remove("sel"));
+        w.cells.forEach(id=>map[id].el.classList.add("sel"));
+        hd.textContent=w.n+" "+(w.d==="h"?"Horizontal ➡️":"Vertical ⬇️")+" · "+w.p.length+" letras";
+        cl.textContent=w.pista;
+        pat.textContent=w.cells.map(id=>map[id].l||"_").join(" ");
+        inp.value=""; inp.maxLength=w.p.length+2; inp.disabled=w.done; go.hidden=w.done;
+        fb.textContent=w.done?"✅ Esta ya está resuelta":"";
+        items.forEach((it,k)=>it.classList.toggle("cur",k===i));
+      };
+      for(let r=0;r<R;r++) for(let c=0;c<C;c++){
+        const id=r+","+c, m=map[id];
+        if(!m){ wrap.append(document.createElement("span")); continue; }
+        const b=document.createElement("button"); b.className="cwc"; b.setAttribute("aria-label","Casilla");
+        b.innerHTML="<i></i><b></b>";
+        if(numOf[id]) b.querySelector("i").textContent=numOf[id];
+        m.el=b;
+        b.onclick=()=>{ const open=m.ws.filter(x=>!WD[x].done), pool=open.length?open:m.ws, p=pool.indexOf(cur); sel(pool[(p+1)%pool.length]); };
+        wrap.append(b);
+      }
+      const lst=document.createElement("div");
+      [["Horizontales ➡️","h"],["Verticales ⬇️","v"]].forEach(([title,dir])=>{
+        const h=document.createElement("p"); h.className="ch"; h.textContent=title; lst.append(h);
+        WD.map((w,i)=>i).filter(i=>WD[i].d===dir).sort((a,b)=>WD[a].n-WD[b].n).forEach(i=>{
+          const b=document.createElement("button"); b.className="cl";
+          b.textContent=WD[i].n+". "+WD[i].pista+" ("+WD[i].p.length+")";
+          b.onclick=()=>sel(i); items[i]=b; lst.append(b);
+        });
+      });
+      const check=()=>{
+        if(cur<0){ fb.textContent="Toca una casilla o una pista primero 👆"; return; }
+        const w=WD[cur]; if(w.done) return;
+        const v=norm(inp.value); if(!v) return;
+        if(v===norm(w.p)||w.alt.some(a=>norm(a)===v)){
+          w.done=true;
+          w.cells.forEach((id,k)=>{ const m=map[id]; m.l=w.p[k]; m.el.querySelector("b").textContent=w.p[k]; m.el.classList.add("fd"); });
+          items[cur].classList.add("ok");
+          pat.textContent=w.p.split("").join(" ");
+          fb.textContent=w.ok||"¡Correcto! 🏎️🎉";
+          inp.disabled=true; go.hidden=true;
+          if(WD.every(x=>x.done)){ try{ localStorage.setItem(key,"1"); }catch(e){} setTimeout(fin,1500); }
+          else setTimeout(()=>{ for(let s=1;s<=WD.length;s++){ const i=(cur+s)%WD.length; if(!WD[i].done){ sel(i); return; } } },1000);
+        } else {
+          fb.textContent=w.mal||"Mmm, esa no es 🙈 Inténtalo otra vez";
+          inp.classList.remove("shk"); void inp.offsetWidth; inp.classList.add("shk");
+        }
+      };
+      go.onclick=check;
+      inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); check(); } };
+      box.append(wrap,bar,lst);
+      const fit=()=>{ const w=box.clientWidth; if(!w) return; wrap.style.setProperty("--cs",Math.max(18,Math.min(32,Math.floor((w-(C-1)*2)/C)))+"px"); };
+      new ResizeObserver(fit).observe(box); fit();
+      sel(0);
+    };
+    let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
+    if(saved==="1") fin(); else if(WD.length) start();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";

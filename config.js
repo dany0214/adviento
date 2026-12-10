@@ -203,7 +203,31 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
 
     // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
 
-    // 10: { tipo: "carta", msg: `Tu carta aquí` },
+    // ---- DÍA 10: crucigrama de Cars (nivel difícil) ----
+    10: { tipo: "crucigrama",
+         msg: `¡Holaaa, pololo! Hoy toca crucigrama de Cars, pero en modo difícil 🏎️🔥 Son 16 palabras y las pistas no regalan nada. Toca una pista, escribe la palabra y las letras se irán acomodando en el tablero. Ojo: las palabras se cruzan, así que unas te ayudan con otras. ¡Ka-chow! ⚡`,
+         palabras: [
+           { p: "RAMON",    f: 0,  c: 2,  d: "h", pista: "Pintor de carrocerías del pueblo, un Impala lowrider casado con la dueña del café", alt: ["RAMONE"] },
+           { p: "MACK",     f: 0,  c: 4,  d: "v", pista: "El camión que lleva a Rayo por la carretera, mientras él duerme en el remolque" },
+           { p: "RAYO",     f: 0,  c: 8,  d: "v", pista: "Novato estrella con el número 95, patrocinado por una crema para parachoques" },
+           { p: "REY",      f: 0,  c: 8,  d: "h", pista: "Apodo del campeón retirado #43, un Plymouth Superbird (El ___)" },
+           { p: "SARGENTO", f: 1,  c: 11, d: "v", pista: "Jeep militar que levanta la bandera cada mañana en su tienda de excedentes", alt: ["SARGE"] },
+           { p: "FLO",      f: 2,  c: 1,  d: "v", pista: "Dueña del café V8 y esposa de Ramón" },
+           { p: "KACHOW",   f: 3,  c: 4,  d: "h", pista: "La frase de Rayo: “¡Ka-…!” (escríbela junta)", alt: ["KACHAU"] },
+           { p: "WEATHERS", f: 3,  c: 9,  d: "v", pista: "Apellido del Rey: Strip ___" },
+           { p: "DOC",      f: 4,  c: 0,  d: "h", pista: "Apodo del viejo juez del pueblo, un Hudson Hornet de 1951 (abreviatura de doctor)" },
+           { p: "CARRERA",  f: 4,  c: 2,  d: "v", pista: "Apellido de Sally: Sally ___" },
+           { p: "FERRARI",  f: 5,  c: 6,  d: "v", pista: "La marca italiana de la que Luigi y Guido son fanáticos" },
+           { p: "MATE",     f: 5,  c: 8,  d: "h", pista: "La grúa que maneja de reversa y ama voltear tractores" },
+           { p: "PORSCHE",  f: 6,  c: 0,  d: "h", pista: "Marca del auto azul de Sally" },
+           { p: "PISTON",   f: 6,  c: 0,  d: "v", pista: "La copa más codiciada de las carreras: Copa ___" },
+           { p: "RADIADOR", f: 9,  c: 2,  d: "h", pista: "Nombre del pueblo de la Ruta 66: ___ Springs" },
+           { p: "GUIDO",    f: 11, c: 4,  d: "h", pista: "Montacargas italiano que cambia las cuatro llantas más rápido que nadie" }
+         ],
+         final: {
+           titulo: "¡Campeón de la Copa Pistón! 🏆",
+           msg: `Pololo eres un verdadero fanatico❤️`
+         } },
 
     // 11: { tipo: "carta", foto: "fotos/dia11.jpg", msg: `Tu carta con foto` },
 
