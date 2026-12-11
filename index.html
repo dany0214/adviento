@@ -195,7 +195,7 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .lc.on::after{content:"✔";position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(46,139,74,.6);color:#fff;font-size:34px}
 .card button.lc.shk{animation:shake .4s}
 
-/* Ahorcado: muñeco de nieve (diseño mejorado y ronda continua) */
+/* Ahorcado: muñeco de nieve */
 .h-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:8px 12px;border-radius:12px;background:#fff;border:1.5px solid rgba(122,18,48,.18)}
 .h-round{font:800 12px Figtree;color:var(--wine);letter-spacing:.02em}
 .h-dots{display:flex;gap:6px;align-items:center}
@@ -234,6 +234,35 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .cl.cur{border-color:var(--gold2)}
 .cl.ok{opacity:.55;text-decoration:line-through}
 .cl.ok::after{content:" ✅"}
+
+/* Wrapped estilo Spotify con soporte de fotos */
+.wr{position:relative;margin-top:14px;min-height:430px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px 26px;color:#fff;box-shadow:0 16px 32px rgba(35,4,14,.3),inset 0 1px 0 rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.22);animation:wfade .35s ease}
+.wr::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 85% 15%,rgba(255,255,255,.24),transparent 42%),
+  radial-gradient(circle at 15% 88%,rgba(255,255,255,.15),transparent 46%),
+  repeating-linear-gradient(-25deg,rgba(255,255,255,.04) 0 12px,transparent 12px 24px)}
+@keyframes wfade{from{opacity:.18;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.wp{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px;z-index:2}
+.wp i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.3);transition:background .25s}
+.wp i.on{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.55)}
+.wtop{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wbadge{font:800 10px/1 Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.22)}
+.wyear{font:800 11px/1 Figtree,sans-serif;letter-spacing:.06em;opacity:.85}
+.wphoto-wrap{position:relative;z-index:1;width:100%;max-width:240px;margin:2px auto 14px;padding:7px;border-radius:18px;background:rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.35)}
+.card .wphoto-wrap img{display:block;width:100%;height:205px;max-height:205px;object-fit:cover;border-radius:12px;margin:0}
+.wk{position:relative;z-index:1;font:800 13px/1.35 Figtree,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.92;max-width:28ch}
+.wd{position:relative;z-index:1;font-family:Figtree,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.025em;margin:10px 0 4px;word-break:break-word;text-shadow:0 4px 16px rgba(0,0,0,.2)}
+.wr.has-photo .wd{margin:6px 0 2px}
+.wu{position:relative;z-index:1;display:inline-block;font:700 14px/1.25 Figtree,sans-serif;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.18);margin-top:2px}
+.wt{position:relative;z-index:1;font:italic 600 16px/1.4 Fraunces,serif;margin-top:14px;max-width:27ch;white-space:pre-line;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.wr.has-photo .wt{margin-top:10px;font-size:15px}
+.card button.wz{all:unset;position:absolute;top:34px;bottom:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.card button.wz.l{left:0;width:35%}
+.card button.wz.r{right:0;width:65%}
+.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.card .wnav button{margin:0;flex:1;text-align:center;padding:10px 0}
+.card .wnav button.sec{background:#fff;color:var(--wine);border:2px solid var(--wine)}
+.card .wnav button:disabled{opacity:.4;cursor:default}
 
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
@@ -310,7 +339,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
 
@@ -968,6 +997,63 @@ function openDoor(n){
     };
     let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
     if(saved==="1") fin(); else if(WD.length) start();
+  } else if(t==="wrapped"){
+    const S=d.diapositivas||[];
+    const WC={vino:["#9b183d","#3a0514","#fff"],rojo:["#ef2d46","#8f0c20","#fff"],dorado:["#fbe59c","#d49b35","#3a0b17"],rosa:["#ff9ebb","#cf366c","#fff"],azul:["#4d82eb","#1b286b","#fff"],verde:["#34b368","#0d4f2e","#fff"],morado:["#9d62e6","#42187a","#fff"],naranja:["#ffa84c","#cf4813","#fff"]};
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    let i=0;
+    const fin=()=>{
+      box.innerHTML="";
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      r.querySelector("small").textContent="Fin de tu resumen 🎧";
+      r.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Gracias por ser mi 2026! 💖";
+      r.querySelector("p").textContent=(d.final&&d.final.msg)||"";
+      box.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent="↻ Verlo otra vez";
+      again.onclick=()=>{ i=0; show(); };
+      box.append(again);
+    };
+    const show=()=>{
+      box.innerHTML="";
+      const s=S[i], c=WC[s.color]||WC.vino;
+      const sl=document.createElement("div"); sl.className="wr"+(s.foto?" has-photo":"");
+      sl.style.background="linear-gradient(155deg,"+c[0]+","+c[1]+")";
+      sl.style.color=c[2];
+      const pr=document.createElement("div"); pr.className="wp";
+      S.forEach((_,j)=>{ const b=document.createElement("i"); if(j<=i) b.className="on"; pr.append(b); });
+      sl.append(pr);
+      const top=document.createElement("div"); top.className="wtop";
+      top.innerHTML='<span class="wbadge"></span><span class="wyear"></span>';
+      top.querySelector(".wbadge").textContent="WRAPPED "+CONFIG.year;
+      top.querySelector(".wyear").textContent=(i+1)+" / "+S.length;
+      sl.append(top);
+      if(s.foto){
+        const pw=document.createElement("div"); pw.className="wphoto-wrap";
+        const im=document.createElement("img"); im.src=s.foto; im.alt=s.arriba||"Recuerdo";
+        pw.append(im); sl.append(pw);
+      }
+      const add=(cls,tx)=>{ if(!tx) return null; const e=document.createElement("div"); e.className=cls; e.textContent=tx; sl.append(e); return e; };
+      add("wk",s.arriba);
+      const wd=add("wd",s.dato);
+      if(wd){
+        const L=String(s.dato).length;
+        wd.style.fontSize=s.foto
+          ?(L<=6?46:L<=10?36:28)+"px"
+          :(L<=4?88:L<=6?68:L<=9?48:L<=13?36:28)+"px";
+      }
+      add("wu",s.unidad); add("wt",s.texto);
+      const zl=document.createElement("button"); zl.className="wz l"; zl.setAttribute("aria-label","Anterior"); zl.onclick=prev;
+      const zr=document.createElement("button"); zr.className="wz r"; zr.setAttribute("aria-label","Siguiente"); zr.onclick=next;
+      sl.append(zl,zr);
+      const nav=document.createElement("div"); nav.className="wnav";
+      const b1=document.createElement("button"); b1.className="sec"; b1.textContent="← Atrás"; b1.disabled=(i===0); b1.onclick=prev;
+      const b2=document.createElement("button"); b2.textContent=(i<S.length-1)?"Siguiente →":"Terminar 🎁"; b2.onclick=next;
+      nav.append(b1,b2); box.append(sl,nav);
+    };
+    const next=()=>{ if(i<S.length-1){ i++; show(); } else fin(); };
+    const prev=()=>{ if(i>0){ i--; show(); } };
+    if(S.length) show();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";

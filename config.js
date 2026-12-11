@@ -201,8 +201,6 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
            msg: `Pololo que listo eres, me encanta que te diviertas con mis juegos y que te esfuerces por completarlos. ¡Eres el mejor! ❤️`
          } },
 
-    // ---- PLANTILLAS PARA LOS SIGUIENTES DÍAS (quita las // y cambia el número) ----
-
     // ---- DÍA 10: crucigrama de Cars (nivel difícil) ----
     10: { tipo: "crucigrama",
          msg: `¡Holaaa, pololo! Hoy toca crucigrama de Cars, pero en modo difícil 🏎️🔥 Son 16 palabras y las pistas no regalan nada. Toca una pista, escribe la palabra y las letras se irán acomodando en el tablero. Ojo: las palabras se cruzan, así que unas te ayudan con otras. ¡Ka-chow! ⚡`,
@@ -229,7 +227,64 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
            msg: `Pololo eres un verdadero fanatico❤️`
          } },
 
-    // 11: { tipo: "carta", foto: "fotos/dia11.jpg", msg: `Tu carta con foto` },
+    // ---- DÍA 11: Nuestro Wrapped 2026 (puedes poner "foto" en las láminas que quieras) ----
+11: { tipo: "wrapped",
+         msg: `¡Holaaa, pololo! Llegó el resumen de tu año 🎧 Toca la pantalla (o los botones) para ir pasando tus estadísticas de 2026. Todos los datos son 100% oficiales… según mi criterio 😏`,
+         diapositivas: [
+           { color: "vino",
+             foto: "fotos/mem3.jpeg", // ← pon aquí su foto o borra esta línea si no quieres foto en esta lámina
+             arriba: "Tu año, en resumen",
+             dato: "Nuestro Wrapped", unidad: "2026 🎧",
+             texto: "Prepárate: hay datos que no te van a gustar 🙈" },
+
+           { color: "rojo",
+             foto: "fotos/aves.jpeg",
+             arriba: "Tiempo siendo mi pololo",
+             dato: "200+", unidad: "días",
+             texto: "Y todavía no te cansas de mí. Milagro ❤️" },
+
+           { color: "azul",
+             arriba: "Las veces que me pediste mimos",
+             dato: "4,832", unidad: "mimos",
+             texto: "Y todavía los que faltan." },
+
+           { color: "naranja",
+             arriba: "Veces que dijiste “respeta, polola”",
+             dato: "213", unidad: "veces",
+             texto: "Pololo, yo soy súper respetuosa contigo." },
+
+           { color: "morado",
+             foto: "fotos/mem1.jpeg",
+             arriba: "Tu canción del año",
+             dato: "Nadie Más", unidad: "NSQK 🎶",
+             texto: "La primera que te dediqué. Y no será la última." },
+
+           { color: "verde",
+             arriba: "Tu sonido favorito (para mí)",
+             dato: "10/10", unidad: "tu risa de pillo",
+             texto: "La mejor del mundo, y no acepto reclamos 😆" },
+
+           { color: "rosa",
+             foto: "fotos/navi.jpeg",
+             arriba: "Abrazos entregados",
+             dato: "∞", unidad: "y contando",
+             texto: "Nunca son suficientes ❤️" },
+
+           { color: "vino",
+             arriba: "Tu mayor logro de 2026",
+             dato: "Aguantarme", unidad: "😏",
+             texto: "Y por eso eres mi persona favorita." },
+
+           { color: "dorado",
+             foto: "fotos/bebepololo.jpeg",
+             arriba: "Resumen de tu año",
+             dato: "Pololo del año", unidad: "🏆",
+             texto: "Ganador indiscutible, por unanimidad (de un voto: el mío)." }
+         ],
+         final: {
+           titulo: "¡Gracias por ser mi 2026! 💖",
+           msg: `Yo solo espero que nunca pienses que no te amo, porque yo realmente me muero por ser la mujer a la que ames toda tu vida ❤️`
+         } },
 
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
