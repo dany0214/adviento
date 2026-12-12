@@ -1,6 +1,6 @@
 /* ============================================================
-   AQUÍ SOLO EDITAS ESTE ARCHIVO. Cada día añades una puerta nueva.
-   Una puerta sin contenido sigue bloqueada, aunque ya sea su fecha.
+  AQUÍ SOLO EDITAS ESTE ARCHIVO. Cada día añades una puerta nueva.
+  Una puerta sin contenido sigue bloqueada, aunque ya sea su fecha.
    ============================================================ */
 const CONFIG = {
   para: "Oso",      // nombre de quien recibe el regalo
@@ -12,9 +12,9 @@ const CONFIG = {
 
     // ---- DÍA 1: carta con foto ----
     1: { tipo: "carta",
-         foto: "fotos/dia1.jpg",
-         firma: false,
-         msg: `¡Hola, pololo! Bienvenido a tu calendario de adviento 🎄✨
+        foto: "fotos/dia1.jpg",
+        firma: false,
+        msg: `¡Hola, pololo! Bienvenido a tu calendario de adviento 🎄✨
 
 Como sabes, no soy una novia muy romántica; yo me considero un poquito más del lado chistoso. Pero es nuestra primera Navidad juntos y estoy muy feliz por eso, así que quise hacer algo diferente.
 
@@ -26,86 +26,86 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
 
     // ---- DÍA 2: carta con video ----
     2: { tipo: "carta",
-         video: "videos/dia2.mp4",
-         firma: false,
-         msg: `¡Holaaa, pololo! De las cosas que más amo en esta vida es ser tu novia; me haces ser la niña más feliz de este mundo y siempre me ha encantado estar contigo. Hoy hice un mini video de los más pololos, un poquito de nuestra historia que, obviamente, no está a la altura de todo lo que hemos vivido. ✨❤️` },
+        video: "videos/dia2.mp4",
+        firma: false,
+        msg: `¡Holaaa, pololo! De las cosas que más amo en esta vida es ser tu novia; me haces ser la niña más feliz de este mundo y siempre me ha encantado estar contigo. Hoy hice un mini video de los más pololos, un poquito de nuestra historia que, obviamente, no está a la altura de todo lo que hemos vivido. ✨❤️` },
 
     // ---- DÍA 3: casete grande (canción principal) + 3 mini casetes ----
     3: { tipo: "casete",
-         foto: "fotos/foto3.jpeg",   // foto de ustedes para el casete grande
-         titulo: "Mixtape para mi Oso",
-         msg: `¡Holaaa, mi amor! 🎶 Como sabes, a mí me encanta la música y también me encantas tú 🫶🏼, entonces el día de hoy va a ser de las dos cosas que más amo. Por eso te dejo cuatro canciones 🎧: algunas me recuerdan un momento contigo y otras, siempre que las escucho, me recuerdan a ti ❤️ (si tocas el casete 📼 se va a reproducir un cachito de la canción, o también le puedes picar en donde dice "probar", y detenerla es lo mismo 🎵).`,
+        foto: "fotos/foto3.jpeg",   // foto de ustedes para el casete grande
+        titulo: "Mixtape para mi Oso",
+        msg: `¡Holaaa, mi amor! 🎶 Como sabes, a mí me encanta la música y también me encantas tú 🫶🏼, entonces el día de hoy va a ser de las dos cosas que más amo. Por eso te dejo cuatro canciones 🎧: algunas me recuerdan un momento contigo y otras, siempre que las escucho, me recuerdan a ti ❤️ (si tocas el casete 📼 se va a reproducir un cachito de la canción, o también le puedes picar en donde dice "probar", y detenerla es lo mismo 🎵).`,
 
-         principal: { titulo: "Hasta Ese Dia", artista: "Lasso",
+        principal: { titulo: "Hasta Ese Dia", artista: "Lasso",
                       audio: "musica/lasso.mp3",
                       link: "https://music.apple.com/mx/song/hasta-ese-d%C3%ADa/1531023295" },
 
-         subtitulo: "Y estas tres también son para ti 🎶",
+        subtitulo: "Y estas tres también son para ti 🎶",
 
-         canciones: [
-           { titulo: "Quedate", artista: "Isi Vives",
-             foto: "fotos/foto31.jpeg",
-             audio: "musica/isi.mp3",
-             link: "https://music.apple.com/mx/song/qu%C3%A9date/1875640453" },
-           { titulo: "Que Vida La Mia", artista: "Reik",
-             foto: "fotos/foto32.jpeg",
-             audio: "musica/reik.mp3",
-             link: "https://music.apple.com/mx/song/qu%C3%A9-vida-la-m%C3%ADa/381940275" },
-           { titulo: "Nadie Más", artista: "Nsqk",
-             foto: "fotos/foto33.jpeg",
-             audio: "musica/nsqk.mp3",
-             link: "https://music.apple.com/mx/song/nadie-m%C3%A1s/1891538041" }
-         ] },
+        canciones: [
+          { titulo: "Quedate", artista: "Isi Vives",
+            foto: "fotos/foto31.jpeg",
+            audio: "musica/isi.mp3",
+            link: "https://music.apple.com/mx/song/qu%C3%A9date/1875640453" },
+          { titulo: "Que Vida La Mia", artista: "Reik",
+            foto: "fotos/foto32.jpeg",
+            audio: "musica/reik.mp3",
+            link: "https://music.apple.com/mx/song/qu%C3%A9-vida-la-m%C3%ADa/381940275" },
+          { titulo: "Nadie Más", artista: "Nsqk",
+            foto: "fotos/foto33.jpeg",
+            audio: "musica/nsqk.mp3",
+            link: "https://music.apple.com/mx/song/nadie-m%C3%A1s/1891538041" }
+        ] },
 
     // ---- DÍA 4: trivia con premios (raspa y gana) ----
     // OJO: "correcta" cuenta desde 0 → 0 = 1ª opción, 1 = 2ª opción, 2 = 3ª opción
     4: { tipo: "trivia",
-         msg: `¡Holaaa, pololo! Hoy toca jugar. Veamos cuánto me conoces… según cómo te vaya, te ganas un premio 🎁`,
-         preguntas: [
-           { q: "¿Cuál es mi fruta favorita?",
-             opciones: ["La sandía", "Fresa", "Las uvas"],
+        msg: `¡Holaaa, pololo! Hoy toca jugar. Veamos cuánto me conoces… según cómo te vaya, te ganas un premio 🎁`,
+        preguntas: [
+          { q: "¿Cuál es mi fruta favorita?",
+            opciones: ["La sandía", "Fresa", "Las uvas"],
              correcta: 2,   // Las uvas
-             ok: "¡Correcto! Qué buena memoria 😌",
-             mal: "Uy… esto me dolió un poquito 🙈" },
-           { q: "¿Cuál es mi comida favorita?",
-             opciones: ["Pasta", "Sushi", "Tacos"],
+            ok: "¡Correcto! Qué buena memoria 😌",
+            mal: "Uy… esto me dolió un poquito 🙈" },
+          { q: "¿Cuál es mi comida favorita?",
+            opciones: ["Pasta", "Sushi", "Tacos"],
              correcta: 1,   // Sushi
-             ok: "¡Bien! Ya sabes por dónde ir ❤️",
-             mal: "Mmm, vas a tener que estudiar más 😅" },
-           { q: "¿Qué instrumento me interesa aprender?",
-             opciones: ["Guitarra", "Ukulele", "Piano"],
+            ok: "¡Bien! Ya sabes por dónde ir ❤️",
+            mal: "Mmm, vas a tener que estudiar más 😅" },
+          { q: "¿Qué instrumento me interesa aprender?",
+            opciones: ["Guitarra", "Ukulele", "Piano"],
              correcta: 2 }, // Piano
-           { q: "¿Cuál es mi canción favorita?",
-             opciones: ["De Vez en Cuando", "EME", "Oreja"],
+          { q: "¿Cuál es mi canción favorita?",
+            opciones: ["De Vez en Cuando", "EME", "Oreja"],
              correcta: 1 }, // EME
-           { q: "¿Qué es lo que más me gusta de ti?",
-             opciones: ["Tu risa", "Tus abrazos", "Tus ojos"],
+          { q: "¿Qué es lo que más me gusta de ti?",
+            opciones: ["Tu risa", "Tus abrazos", "Tus ojos"],
              correcta: 0,   // Tu risa
-             ok: "¡Exacto! Es que tienes risa de pillo, pero en sí es todo 😏",
-             mal: "Era la primera, tramposo 😂" },
-           { q: "¿Cuál es mi snack favorito del OXXO?",
-             opciones: ["Café", "Papas", "Té frío"],
+            ok: "¡Exacto! Es que tienes risa de pillo, pero en sí es todo 😏",
+            mal: "Era la primera, tramposo 😂" },
+          { q: "¿Cuál es mi snack favorito del OXXO?",
+            opciones: ["Café", "Papas", "Té frío"],
              correcta: 2 }  // Té frío
-         ],
-         premios: [
-           { min: 0, emoji: "🤝", titulo: "Una apuesta perdonada",
-             texto: "Perdiste en la trivia, pero soy buena novia: te perdono una apuesta que hayas perdido conmigo." },
-           { min: 2, emoji: "🍦", titulo: "Un esquimo",
-             texto: "Vale por un esquimo, ¡el que tú elijas!" },
-           { min: 3, emoji: "🍨", titulo: "Un helado",
-             texto: "Vale por un helado, con el sabor que quieras." },
-           { min: 5, emoji: "🥤", titulo: "Una malteada de Plaza San Pedro",
-             texto: "Vale por una malteada. ¡Casi perfecto!" },
-           { min: 6, emoji: "🏆", titulo: "Un día de todo sí con una malteada de Plaza San Pedro",
-             texto: "Un día completo en el que te digo que sí a todo (dentro de lo razonable 😏). ¡Eres un experto en mí!" }
-         ] },
+        ],
+        premios: [
+          { min: 0, emoji: "🤝", titulo: "Una apuesta perdonada",
+            texto: "Perdiste en la trivia, pero soy buena novia: te perdono una apuesta que hayas perdido conmigo." },
+          { min: 2, emoji: "🍦", titulo: "Un esquimo",
+            texto: "Vale por un esquimo, ¡el que tú elijas!" },
+          { min: 3, emoji: "🍨", titulo: "Un helado",
+            texto: "Vale por un helado, con el sabor que quieras." },
+          { min: 5, emoji: "🥤", titulo: "Una malteada de Plaza San Pedro",
+            texto: "Vale por una malteada. ¡Casi perfecto!" },
+          { min: 6, emoji: "🏆", titulo: "Un día de todo sí con una malteada de Plaza San Pedro",
+            texto: "Un día completo en el que te digo que sí a todo (dentro de lo razonable 😏). ¡Eres un experto en mí!" }
+        ] },
 
     // ---- DÍA 5: memorama de fotos ----
     5: { tipo: "memorama",
-         msg: `¡Holaaa, pololo! Hoy toca jugar al memorama de nosotros. Encuentra las parejas y ve descubriendo recuerdos 💖`,
-         parejas: [
-           { foto: "fotos/mem1.jpg", texto: "Nuestra primera foto juntos 🥹" },
-           { foto: "fotos/mem2.jpg", texto: "Aquí estabas con cara de sueño 😂" },
+        msg: `¡Holaaa, pololo! Hoy toca jugar al memorama de nosotros. Encuentra las parejas y ve descubriendo recuerdos 💖`,
+        parejas: [
+          { foto: "fotos/mem1.jpg", texto: "Nuestra primera foto juntos 🥹" },
+          { foto: "fotos/mem2.jpg", texto: "Aquí estabas con cara de sueño 😂" },
            { foto: "fotos/mem3.jpg", texto: "Uno de mis días favoritos contigo ❤️" },
            { foto: "fotos/mem4.jpg", texto: "Y aquí fuimos pololos de verdad 😏" },
            { foto: "fotos/mem5.jpg", texto: "Esta salida estuvo buenísima 🎉" },
@@ -284,6 +284,23 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
          final: {
            titulo: "¡Gracias por ser mi 2026! 💖",
            msg: `Yo solo espero que nunca pienses que no te amo, porque yo realmente me muero por ser la mujer a la que ames toda tu vida ❤️`
+         } },
+             // ---- DÍA 12: linterna en la oscuridad ----
+    12: { tipo: "linterna",
+         msg: `¡Holaaa, pololo! Hoy se fue la luz 🔦 Desliza el dedo por la pantalla para alumbrar y encuentra los 6 secretos que escondí en la oscuridad. Cuando los encuentres todos, se hace la luz ✨`,
+         radio: 90,   // tamaño de la luz (60 = más difícil, 90 = más fácil)
+         objetos: [
+           { x: 18, y: 22, emoji: "💌", texto: "Cada día contigo me gusta un poquito más." },
+           { x: 76, y: 18, emoji: "🧸", texto: "Eres mi oso favorito del mundo entero." },
+           { x: 47, y: 50, emoji: "🎶", texto: "Todas mis canciones favoritas me recuerdan a ti." },
+           { x: 18, y: 78, emoji: "🍇", texto: "Contigo hasta lo más simple se vuelve especial." },
+           { x: 80, y: 66, emoji: "📸", texto: "Tengo mil fotos tuyas y todas me gustan." },
+           { x: 55, y: 86, emoji: "❤️", texto: "Gracias por quedarte en mi luz y en mi oscuridad." }
+         ],
+         final: {
+           titulo: "¡Se hizo la luz! 💡",
+           msg: `TE AMOOOO ❤️`
+           // foto: "fotos/linterna12.jpg",   // opcional: quita las // para mostrar una foto al final
          } },
 
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
