@@ -254,7 +254,7 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .card .wnav button:disabled{opacity:.4;cursor:default}
 
 /* Linterna en la oscuridad */
-.ln{position:relative;height:340px;margin-top:12px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 20% 25%,#3a2556 0,transparent 42%),radial-gradient(circle at 80% 72%,#2c1a46 0,transparent 46%),#1a1028;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.lnt{position:relative;height:340px;margin-top:12px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 20% 25%,#3a2556 0,transparent 42%),radial-gradient(circle at 80% 72%,#2c1a46 0,transparent 46%),#1a1028;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .lov{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;pointer-events:none;background:radial-gradient(circle var(--r,70px) at var(--x,-300px) var(--y,-300px),rgba(7,3,10,0) 0%,rgba(7,3,10,0) 55%,rgba(7,3,10,.97) 100%);transition:opacity .9s}
 .lov.off{opacity:0}
 .lhint{position:absolute;top:0;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;pointer-events:none;color:#cdb8ff;font:700 15px/1.4 Figtree,sans-serif}
@@ -263,6 +263,21 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .lo.on{z-index:3;transform:translate(-50%,-50%) scale(1.25);filter:drop-shadow(0 0 10px #ffd86b)}
 .lo.tw{z-index:3;opacity:.6;animation:twk .5s ease-in-out 3}
 @keyframes twk{50%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}}
+
+/* Carrera de Rayo */
+.rc{margin-top:12px}
+.rl{margin-top:10px}
+.rn{font:800 12px Figtree,sans-serif;color:var(--wine)}
+.rt{position:relative;height:44px;margin-top:4px;border-radius:10px;overflow:hidden;background:#3b3b44;border:2px solid #1b1b22}
+.rt::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 28px)}
+.rfl{position:absolute;right:0;top:0;bottom:0;width:18px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/9px 9px}
+.rcar{position:absolute;top:5px;left:calc((100% - 82px) * var(--p,0));width:64px;height:32px;transition:left .1s linear}
+.rcar svg{display:block;overflow:visible}
+.rcd{height:70px;margin-top:8px;text-align:center;font:800 60px/70px Figtree,sans-serif;color:var(--red)}
+.card button.rgo{all:unset;display:block;box-sizing:border-box;width:100%;margin:10px 0 0;padding:24px 0;text-align:center;cursor:pointer;background:linear-gradient(180deg,#ff5a5a,#c8102e);color:#fff;font:800 22px Figtree,sans-serif;border-radius:16px;box-shadow:0 5px 0 #7a0b1d;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.card button.rgo:active{transform:translateY(3px);box-shadow:0 2px 0 #7a0b1d}
+.card button.rgo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card button.rgo.dis{background:#9a9aa3;box-shadow:0 5px 0 #6b6b73;cursor:default}
 
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
@@ -339,7 +354,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
 
@@ -1060,7 +1075,7 @@ function openDoor(n){
       box.innerHTML="";
       O.forEach(o=>{ o.f=false; });
       const info=document.createElement("p"); info.className="pie"; info.style.textAlign="center";
-      const stage=document.createElement("div"); stage.className="ln";
+      const stage=document.createElement("div"); stage.className="lnt";
       const hint0=document.createElement("div"); hint0.className="lhint"; hint0.textContent="Desliza el dedo para alumbrar 🔦";
       const ov=document.createElement("div"); ov.className="lov"; ov.style.setProperty("--r",R+"px");
       O.forEach(o=>{
@@ -1103,6 +1118,102 @@ function openDoor(n){
     };
     let saved=null; try{ saved=localStorage.getItem(key); }catch(e){}
     if(saved==="1") fin(); else if(O.length) start();
+  } else if(t==="carrera"){
+    const key="adviento-carrera-"+CONFIG.year+"-"+n;
+    const NEED=d.toques||40, RT=(d.tiempoRival||9)*1000;
+    const pj=d.piloto||"Rayo", rv=d.rival||"Chick Hicks", pn=d.numero||95, rn=d.numeroRival||86;
+    let losses=0;
+    const car=(c,num)=>'<svg viewBox="0 0 64 32" width="64" height="32" aria-hidden="true">'
+      +'<path d="M3 24 L5 16 Q7 12 13 12 L22 12 L29 5 Q31 3 35 3 L48 3 Q52 3 54 7 L57 13 L61 15 Q63 17 63 21 L63 24 Z" fill="'+c+'"/>'
+      +'<path d="M26 12 L31 7 L40 7 L40 12 Z" fill="#cfe8ff"/><path d="M43 12 L43 7 L48 7 L51 12 Z" fill="#cfe8ff"/>'
+      +'<text x="18" y="22" font-family="Figtree,sans-serif" font-size="9" font-weight="800" fill="#fff">'+num+'</text>'
+      +'<circle cx="16" cy="25" r="6" fill="#222"/><circle cx="16" cy="25" r="2.5" fill="#bbb"/>'
+      +'<circle cx="50" cy="25" r="6" fill="#222"/><circle cx="50" cy="25" r="2.5" fill="#bbb"/></svg>';
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    const result=(won,secs,best,revisit)=>{
+      box.innerHTML="";
+      const r=document.createElement("div"); r.className="prize"; r.style.marginTop="14px"; r.innerHTML="<small></small><h3></h3><p></p>";
+      const pz=d.premio||{}, rt=d.reto||{};
+      if(won){
+        let s="¡Ganaste la carrera! 🏁";
+        if(revisit && best) s="Tu mejor tiempo: "+best.toFixed(2)+" s 🏁";
+        else if(secs){ s="¡Ganaste! Tiempo: "+secs.toFixed(2)+" s"+((best&&best<secs)?" · Mejor: "+best.toFixed(2)+" s":"")+" 🏁"; }
+        r.querySelector("small").textContent=s;
+        r.querySelector("h3").textContent=(pz.emoji?pz.emoji+" ":"🏆 ")+(pz.titulo||"¡Campeón de la Copa Pistón!");
+        r.querySelector("p").textContent=pz.texto||"";
+      } else {
+        r.querySelector("small").textContent=rv+" ganó esta vez 😤";
+        r.querySelector("h3").textContent=(rt.emoji?rt.emoji+" ":"🎭 ")+(rt.titulo||"Reto de consolación");
+        r.querySelector("p").textContent=rt.texto||"Cumple el reto conmigo y pide revancha 😏";
+      }
+      box.append(r);
+      const again=document.createElement("button"); again.className="nxt"; again.textContent=won?"↻ Correr otra vez":"↻ ¡Revancha!";
+      again.onclick=()=>start();
+      box.append(again);
+    };
+    const start=()=>{
+      box.innerHTML="";
+      const info=document.createElement("p"); info.className="pie"; info.style.textAlign="center";
+      const cd=document.createElement("div"); cd.className="rcd";
+      const rc=document.createElement("div"); rc.className="rc";
+      const mk=(nm,col,num)=>{ const w=document.createElement("div"); w.className="rl"; w.innerHTML='<div class="rn"></div><div class="rt"><div class="rfl"></div><div class="rcar">'+car(col,num)+'</div></div>'; w.querySelector(".rn").textContent=nm; return w.appendChild(document.createElement("span")) && w; };
+      const lanePj=mk(pj+" (tú) #"+pn,"#d81e2b",pn), laneRv=mk(rv+" #"+rn,"#2ea84a",rn);
+      rc.append(lanePj,laneRv);
+      const trP=lanePj.querySelector(".rt"), trR=laneRv.querySelector(".rt");
+      const go=document.createElement("button"); go.className="rgo"; go.textContent="🏁 ¡A la línea de salida!";
+      const fb=document.createElement("p"); fb.className="fb"; fb.style.textAlign="center";
+      if(losses>0) fb.textContent=rv+" se está cansando… 😏";
+      box.append(info,cd,rc,go,fb);
+      let state="ready", taps=0, rr=0, t0=0, iv=null;
+      const setP=(tr,p)=>tr.style.setProperty("--p",(Math.min(100,p)/100).toFixed(3));
+      setP(trP,0); setP(trR,0);
+      const upd=()=>{ info.textContent=(state==="race"||state==="done")?("Toques: "+taps+" de "+NEED):"Toca sin parar para avanzar 👆"; };
+      upd();
+      const finish=won=>{
+        if(state==="done") return; state="done"; clearInterval(iv);
+        go.classList.add("dis"); go.textContent=won?"🏁 ¡Meta!":"😵 ¡Te ganaron!";
+        if(won){
+          const secs=(Date.now()-t0)/1000; let best=secs;
+          try{ localStorage.setItem(key,"1"); const b=+localStorage.getItem(key+"-t"); if(b&&b<secs) best=b; else localStorage.setItem(key+"-t",String(secs)); }catch(e){}
+          fb.textContent="¡Cruzaste la meta primero! 🏆";
+          setTimeout(()=>result(true,secs,best,false),1100);
+        } else {
+          losses++; fb.textContent=rv+" cruzó primero… 💨";
+          setTimeout(()=>result(false),1100);
+        }
+      };
+      const begin=()=>{
+        state="race"; go.textContent="¡ACELERA! ⚡"; t0=Date.now(); upd();
+        const slow=Math.max(0.6,1-losses*0.08);
+        iv=setInterval(()=>{
+          if(!box.isConnected){ clearInterval(iv); return; }
+          if(state!=="race") return;
+          rr+=(10000/RT)*slow*(0.55+Math.random()*0.9);
+          setP(trR,rr);
+          if(rr>=100) finish(false);
+        },100);
+      };
+      const act=()=>{
+        if(state==="ready"){
+          state="count"; go.classList.add("dis"); go.textContent="…";
+          let c=3; cd.textContent=c;
+          const tt=setInterval(()=>{
+            if(!box.isConnected){ clearInterval(tt); return; }
+            c--;
+            if(c>0) cd.textContent=c;
+            else { clearInterval(tt); cd.textContent="¡YA!"; go.classList.remove("dis"); begin(); setTimeout(()=>{ if(cd.textContent==="¡YA!") cd.textContent=""; },700); }
+          },800);
+        } else if(state==="race"){
+          taps++; setP(trP,taps*100/NEED); upd();
+          if(taps>=NEED) finish(true);
+        }
+      };
+      go.addEventListener("pointerdown",e=>{ e.preventDefault(); act(); });
+      go.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&!e.repeat){ e.preventDefault(); act(); } });
+    };
+    let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
+    if(saved==="1") result(true,null,bestT,true); else start();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";

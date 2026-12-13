@@ -302,6 +302,18 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
            msg: `TE AMOOOO ❤️`
            // foto: "fotos/linterna12.jpg",   // opcional: quita las // para mostrar una foto al final
          } },
+         
+             // ---- DÍA 13: carrera de Rayo ----
+    13: { tipo: "carrera",
+         msg: `¡Holaaa, pololo! Hoy toca carrera 🏎️ Tú eres Rayo y enfrente tienes a Chick Hicks, el tramposo. Cuando salga el "¡YA!", toca el botón rojo lo más rápido que puedas hasta cruzar la meta. ¡Ka-chow! ⚡`,
+         toques: 55,         // toques que necesita para llegar a la meta (menos = más fácil)
+         tiempoRival: 9,     // segundos que tarda Chick en llegar (más = más fácil)
+         premio: { emoji: "🏆", titulo: "¡Campeón de la Copa Pistón!",
+                   texto: "Por unas palomitas)" },
+         reto:   { emoji: "🎭", titulo: "Reto de consolación",
+                   texto: "Hazme tu mejor imitación de Rayo gritando “¡Ka-chow!” y luego pide la revancha 😏" }
+       },
+
 
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
