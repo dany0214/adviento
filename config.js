@@ -105,7 +105,7 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
         msg: `¡Holaaa, pololo! Hoy toca jugar al memorama de nosotros. Encuentra las parejas y ve descubriendo recuerdos 💖`,
         parejas: [
           { foto: "fotos/mem1.jpeg", texto: "Nuestra primera foto juntos 🥹" },
-          { foto: "fotos/mem2.jpeg", texto: "Aquí estabas con cara de sueño 😂" },
+          { foto: "fotos/mem2.jpeg", texto: "Y si si ? 😂" },
            { foto: "fotos/mem3.jpeg", texto: "Uno de mis días favoritos contigo ❤️" },
            { foto: "fotos/mem4.jpeg", texto: "Y aquí fuimos pololos de verdad 😏" },
            { foto: "fotos/mem5.jpeg", texto: "Esta salida estuvo buenísima 🎉" },
@@ -150,7 +150,7 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
          ],
          final: {
            titulo: "¡Escapaste! 💖",
-           msg: `Eres muy intekligente, pololo. Me encanta que te diviertas con mis juegos y que te esfuerces por completarlos. ¡Eres el mejor! ❤️`
+           msg: `Eres muy inteligente, pololo. Me encanta que te diviertas con mis juegos y que te esfuerces por completarlos. ¡Eres el mejor! ❤️`
          } },
 
     // ---- DÍA 8: aniversario de 7 meses (contador + pastel) ----
@@ -198,7 +198,7 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
          ],
          final: {
            titulo: "¡Completaste las 3 palabras! ⛄💖",
-           msg: `Pololo que listo eres, me encanta que te diviertas con mis juegos y que te esfuerces por completarlos. ¡Eres el mejor! ❤️`
+           msg: `Pololo si sabes todo ❤️`
          } },
 
     // ---- DÍA 10: crucigrama de Cars (nivel difícil) ----
