@@ -320,9 +320,9 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
           cartas: { carpeta: "cartas/", ext: "webp", dorso: "cartas/dorso.webp" },
           msg: `¡Holaaa, pololo! Hoy toca 21 con la baraja que diseñé 🃏 Acércate lo más posible a 21 sin pasarte. Pide carta o plántate, ¡a ver si le ganas a la casa! 😏`,
           premio: { emoji: "🏆", titulo: "¡Ganaste en el 21!",
-                    texto: "Vale por un abrazo extra largo + elegir lo que veamos hoy." },
+                    texto: "Por un dia completo de mimos" },
           reto:   { emoji: "🎭", titulo: "Reto de la casa",
-                    texto: "Dime 3 cosas que te encantan de mí con cara súper seria 😏" }
+                    texto: "Un beso de un minuto completo" }
         },
 
 
