@@ -104,26 +104,26 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
     5: { tipo: "memorama",
         msg: `¡Holaaa, pololo! Hoy toca jugar al memorama de nosotros. Encuentra las parejas y ve descubriendo recuerdos 💖`,
         parejas: [
-          { foto: "fotos/mem1.jpg", texto: "Nuestra primera foto juntos 🥹" },
-          { foto: "fotos/mem2.jpg", texto: "Aquí estabas con cara de sueño 😂" },
-           { foto: "fotos/mem3.jpg", texto: "Uno de mis días favoritos contigo ❤️" },
-           { foto: "fotos/mem4.jpg", texto: "Y aquí fuimos pololos de verdad 😏" },
-           { foto: "fotos/mem5.jpg", texto: "Esta salida estuvo buenísima 🎉" },
-           { foto: "fotos/mem6.jpg", texto: "Y la última, pero no menos importante 💕" }
+          { foto: "fotos/mem1.jpeg", texto: "Nuestra primera foto juntos 🥹" },
+          { foto: "fotos/mem2.jpeg", texto: "Aquí estabas con cara de sueño 😂" },
+           { foto: "fotos/mem3.jpeg", texto: "Uno de mis días favoritos contigo ❤️" },
+           { foto: "fotos/mem4.jpeg", texto: "Y aquí fuimos pololos de verdad 😏" },
+           { foto: "fotos/mem5.jpeg", texto: "Esta salida estuvo buenísima 🎉" },
+           { foto: "fotos/mem6.jpeg", texto: "Y la última, pero no menos importante 💕" }
          ],
          final: {
            titulo: "¡Las encontraste todas! 💖",
-           msg: `Escribe aquí tu mensaje final. Cada foto es un recuerdo que me hace muy feliz, y faltan muchos más por hacer juntos ❤️`
+           msg: `Cada foto es un recuerdo que me hace muy feliz, y faltan muchos más por hacer juntos ❤️`
          } },
 
     // ---- DÍA 6: rompecabezas de una foto ----
     6: { tipo: "rompecabezas",
-         foto: "fotos/puzzle6.jpg",
+         foto: "fotos/puzzle6.jpeg",
          tam: 3,   // 3 = rompecabezas de 3x3 (8 piezas). Usa 4 para uno más difícil
          msg: `¡Holaaa, pololo! Hoy toca armar un rompecabezas. Toca las piezas junto al hueco para deslizarlas y descubre qué foto es 🧩`,
          final: {
            titulo: "¡Lo armaste! 💖",
-           msg: `Escribe aquí tu mensaje: por qué elegiste esta foto, qué recuerdas de ese día o lo que quieras decirle ❤️`
+           msg: `te amooo❤️`
          } },
 
     // ---- DÍA 7: mini escape room ----
@@ -150,7 +150,7 @@ Espero que te guste mucho, pololo. ¡Te amooo! ❤️` },
          ],
          final: {
            titulo: "¡Escapaste! 💖",
-           msg: `Escribe aquí tu sorpresa: una carta, un plan, un vale por algo, lo que quieras ❤️`
+           msg: `Eres muy intekligente, pololo. Me encanta que te diviertas con mis juegos y que te esfuerces por completarlos. ¡Eres el mejor! ❤️`
          } },
 
     // ---- DÍA 8: aniversario de 7 meses (contador + pastel) ----
