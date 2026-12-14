@@ -279,6 +279,50 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 .card button.rgo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .card button.rgo.dis{background:#9a9aa3;box-shadow:0 5px 0 #6b6b73;cursor:default}
 
+/* Blackjack del día 14 */
+.bj-table{--bj-felt:#123c2b;position:relative;isolation:isolate;overflow:hidden;margin:12px -12px 0;padding:14px 11px 12px;border:5px solid #8e6424;border-radius:46% 46% 24px 24px / 13% 13% 22px 22px;background:radial-gradient(ellipse at 50% 42%,#256344 0,#174c34 48%,#0a2c20 100%);box-shadow:inset 0 0 0 2px #e7c36b,inset 0 0 0 6px #62431e,inset 0 0 28px 7px rgba(0,0,0,.55),0 5px 12px rgba(39,15,12,.22);color:#fff7df}
+.bj-table::before{content:"";position:absolute;inset:8px;border:1px solid rgba(233,196,111,.32);border-radius:inherit;pointer-events:none;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px)}
+.bj-feltprint{position:absolute;inset:8px 12px auto;width:calc(100% - 24px);height:70px;opacity:.72;pointer-events:none}
+.bj-feltprint text{fill:#e7c36b;font:700 9px Figtree,sans-serif;letter-spacing:2px}
+.bj-shoe{position:absolute;right:11px;top:20px;width:39px;height:55px;transform:rotate(8deg);z-index:1}
+.bj-shoe img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;object-fit:cover!important;border-radius:5px!important;border:1px solid #d6ae55;box-shadow:-3px 3px 0 #744c1c,-6px 6px 0 #402918}
+.bj-shoe b{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:21px;text-shadow:0 2px 5px #000}
+.bj-victories{position:absolute;left:9px;top:22px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:2px solid #f2d27b;background:radial-gradient(circle at 35% 25%,#fff0a7,#b7842d 68%,#684315);box-shadow:0 2px 5px #071c12;color:#3a2410;font:800 12px Figtree}
+.bj-zone{position:relative;z-index:1;margin-top:15px}
+.bj-zone:first-of-type{margin-top:4px}
+.bj-label{display:flex;align-items:center;justify-content:center;gap:7px;color:#f8e8bd;font:800 11px Figtree;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 3px #071d12}
+.bj-avatar{width:30px;height:30px;flex:none;display:grid;place-items:center;overflow:hidden;border:2px solid #e7c36b;border-radius:50%;background:#401820;color:#ffe49b;box-shadow:0 1px 5px #061a10;font:800 15px Figtree}
+.bj-avatar img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;object-fit:cover!important;object-position:50% 43%!important;border:0;border-radius:50%!important}
+.bj-score{display:grid;place-items:center;width:34px;height:34px;margin-left:3px;border:2px solid #ffe5a0;border-radius:50%;background:radial-gradient(circle at 33% 25%,#fff4ba,#c6953a 70%,#80551d);box-shadow:0 2px 5px #061b10;color:#392713;font:800 15px Figtree;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.bj-cards{display:flex;justify-content:center;align-items:center;min-height:clamp(91px,31vw,112px);width:100%;margin-top:5px;padding:3px 3px 7px;overflow:visible}
+.bj-card{position:relative;flex:0 1 clamp(52px,17vw,72px);width:clamp(52px,17vw,72px);min-width:0;aspect-ratio:281/417;overflow:hidden;border:1.5px solid #f1d47d;border-radius:7px;background:#f6eaca;box-shadow:0 4px 7px rgba(0,0,0,.5);animation:bj-deal .28s cubic-bezier(.2,.8,.2,1) both}
+.bj-card+.bj-card{margin-left:clamp(-15px,-3.8vw,-8px)}
+.bj-card img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:5px!important;object-fit:cover!important}
+.bj-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4px;background:#fffaf0;color:#30231a;font:800 12px Figtree}
+.bj-fallback[hidden]{display:none}
+.bj-fallback span:last-child{align-self:flex-end;transform:rotate(180deg)}
+.bj-fallback i{align-self:center;font-style:normal;font-size:23px}
+.bj-card.bj-back{background:linear-gradient(145deg,#201711,#5b1720);border-color:#e7c36b}
+.bj-card.bj-back .bj-fallback{background:radial-gradient(circle at center,#642c1e,#160f0d 70%);color:#edc55e;justify-content:center;align-items:center}
+.bj-card.bj-back .bj-fallback i{font-size:26px}
+.bj-chips{display:flex;justify-content:center;align-items:center;gap:5px;height:22px;margin-top:-4px;color:#f3d17a;font-size:10px}
+.bj-chip{width:18px;height:18px;border:2px dashed #ffe49b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d52c48,#741128 75%);box-shadow:0 2px 3px #071b12}
+.bj-chip:nth-child(2){margin-left:-9px;transform:translateY(-5px);background:radial-gradient(circle at 35% 30%,#fff3c3,#be8a32 75%)}
+.bj-message{min-height:21px;margin:4px 0 0!important;color:#fff0bb!important;text-align:center;font:700 14px/1.25 Fraunces,serif!important;text-shadow:0 1px 4px #071b12}
+.bj-blackjack{margin:5px 0 0;padding:5px 8px;border:1px solid #ffe59a;border-radius:9px;background:linear-gradient(110deg,#8d5b18,#f1d477,#a87322);box-shadow:0 2px 7px rgba(0,0,0,.38);color:#3c2811;text-align:center;font:800 14px Figtree;letter-spacing:.1em;text-shadow:0 1px rgba(255,255,255,.45);animation:bj-glow 1.3s ease-in-out infinite alternate}
+.bj-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.card button.bj-hit,.card button.bj-stand{all:unset;display:grid;place-items:center;box-sizing:border-box;min-height:44px;margin:0;padding:8px 4px;border:1px solid #ffe49a;border-radius:11px;cursor:pointer;text-align:center;color:#fff5d8;font:800 12px/1.15 Figtree;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.7);background:linear-gradient(180deg,#c92943 0%,#85172c 58%,#541022 100%);box-shadow:inset 0 2px rgba(255,255,255,.24),inset 0 -3px rgba(35,5,12,.35),0 4px 0 #3c1d15,0 5px 7px rgba(0,0,0,.36);transition:transform .12s,filter .12s}
+.card button.bj-stand{background:linear-gradient(180deg,#ffe69a 0%,#c99a41 58%,#8b5a21 100%);color:#392612;text-shadow:0 1px rgba(255,255,255,.5)}
+.card button.bj-hit:active:not(:disabled),.card button.bj-stand:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 2px rgba(255,255,255,.2),0 1px 0 #3c1d15}
+.card button.bj-hit:disabled,.card button.bj-stand:disabled{opacity:.5;cursor:default;filter:grayscale(.35)}
+.card button.bj-hit:focus-visible,.card button.bj-stand:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.bj-table .prize{margin-top:8px!important;padding:10px 12px;background:linear-gradient(145deg,#fff8e7,#f5e5c7);border-color:#e1b654}
+.bj-table .prize h3{font-size:19px}
+.bj-table .prize p{font-size:14px}
+@keyframes bj-deal{from{opacity:0;transform:translateY(-14px) rotate(-5deg) scale(.92)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes bj-glow{from{filter:brightness(.92)}to{filter:brightness(1.16)}}
+@media(min-width:500px){.bj-table{margin-left:-4px;margin-right:-4px;padding:16px}.bj-card{flex-basis:clamp(52px,17vw,72px);width:clamp(52px,17vw,72px)}}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -354,7 +398,7 @@ function openDoor(n){
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti", veintiuno:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
 
@@ -1214,6 +1258,95 @@ function openDoor(n){
     };
     let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
     if(saved==="1") result(true,null,bestT,true); else start();
+  } else if(t==="veintiuno"){
+    const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+    const suits=[{id:"corazones",emoji:"♥️"},{id:"diamantes",emoji:"♦️"},{id:"treboles",emoji:"♣️"},{id:"picas",emoji:"♠️"}];
+    const names={A:11,J:10,Q:10,K:10};
+    const raw=suits.flatMap(s=>values.map(v=>({valor:names[v]||Number(v),esAs:v==="A",nombre:v+" "+s.emoji,emoji:s.emoji,ruta:(d.cartas&&d.cartas.carpeta||"cartas/")+v+"-"+s.id+"."+(d.cartas&&d.cartas.ext||"webp")})));
+    const key="adviento-21-"+CONFIG.year+"-"+n;
+    const objetivo=d.objetivo||21;
+    if(d.msg) card.append(txt("pie", d.msg));
+    const box=document.createElement("div"); card.append(box);
+    let wins=0;
+    try{ wins=+(localStorage.getItem(key)||0)||0; }catch(e){}
+
+    const start=()=>{
+      box.innerHTML="";
+      const deck=raw.map(c=>({...c}));
+      for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+      const draw=()=>deck.pop();
+      let player=[draw(),draw()],dealer=[draw(),draw()],over=false;
+      const table=document.createElement("section");table.className="bj-table";table.setAttribute("aria-label","Mesa de blackjack");
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","bj-feltprint");svg.setAttribute("viewBox","0 0 300 70");svg.setAttribute("aria-hidden","true");
+      svg.innerHTML='<defs><path id="bj-arc" d="M 25 58 Q 150 -12 275 58"/><path id="bj-arc2" d="M 28 66 Q 150 22 272 66"/></defs><text><textPath href="#bj-arc" startOffset="50%" text-anchor="middle">BLACKJACK</textPath></text><text style="font-size:5px;letter-spacing:1px"><textPath href="#bj-arc2" startOffset="50%" text-anchor="middle">LA CASA SE PLANTA EN 17</textPath></text>';
+      const victories=document.createElement("div");victories.className="bj-victories";victories.title="Victorias guardadas";victories.textContent=wins;
+      const shoe=document.createElement("div");shoe.className="bj-shoe";
+      const shoeImg=document.createElement("img");shoeImg.src=(d.cartas&&d.cartas.dorso)||"cartas/dorso.webp";shoeImg.alt="Mazo";
+      const shoeFallback=document.createElement("b");shoeFallback.textContent="♠";shoeFallback.hidden=true;
+      shoeImg.onerror=()=>{shoeImg.hidden=true;shoeFallback.hidden=false;};shoe.append(shoeImg,shoeFallback);
+      const bjNatural=document.createElement("div");bjNatural.className="bj-blackjack";bjNatural.textContent="¡BLACKJACK!";bjNatural.hidden=true;
+      const makeZone=(isDealer)=>{
+        const zone=document.createElement("div");zone.className="bj-zone";
+        const label=document.createElement("div");label.className="bj-label";
+        const avatar=document.createElement("span");avatar.className="bj-avatar";
+        if(isDealer){const im=document.createElement("img");im.src="cartas/A-picas.webp";im.alt="La casa";im.onerror=()=>{im.remove();avatar.textContent="♠";};avatar.append(im);}
+        else avatar.textContent=(d.jugador||CONFIG.para||"?").trim().charAt(0)||"🐻";
+        const title=document.createElement("span");title.textContent=isDealer?"La casa":(d.jugador||CONFIG.para||"Tú");
+        const score=document.createElement("span");score.className="bj-score";score.setAttribute("aria-label",isDealer?"Puntaje oculto":"Puntaje");
+        label.append(avatar,title,score);
+        const row=document.createElement("div");row.className="bj-cards";row.setAttribute("aria-label",isDealer?"Cartas de la casa":"Tus cartas");
+        zone.append(label,row);table.append(zone);return {score,row};
+      };
+      table.append(svg,victories,shoe,bjNatural);
+      const dealerUI=makeZone(true),playerUI=makeZone(false);
+      const chips=document.createElement("div");chips.className="bj-chips";chips.setAttribute("aria-hidden","true");chips.innerHTML='<i class="bj-chip"></i><i class="bj-chip"></i><i class="bj-chip"></i><span>FICHAS DE LA CASA</span>';
+      const message=document.createElement("p");message.className="bj-message";message.setAttribute("aria-live","polite");
+      const actions=document.createElement("div");actions.className="bj-actions";
+      const hit=document.createElement("button");hit.type="button";hit.className="bj-hit";hit.textContent="🃏 PEDIR";
+      const stand=document.createElement("button");stand.type="button";stand.className="bj-stand";stand.textContent="✋ PLANTARSE";
+      actions.append(hit,stand);table.append(chips,message,actions);box.append(table);
+      const total=hand=>{let sum=0,aces=0;hand.forEach(c=>{sum+=c.valor;if(c.esAs)aces++;});while(sum>objetivo&&aces){sum-=10;aces--;}return sum;};
+      const natural=hand=>hand.length===2&&hand.some(c=>c.esAs)&&hand.some(c=>c.valor===10);
+      const cardNode=(c,hidden)=>{
+        const el=document.createElement("div");el.className="bj-card";
+        const fallback=document.createElement("div");fallback.className="bj-fallback";fallback.hidden=true;
+        const rank=document.createElement("span"),suit=document.createElement("i"),rank2=document.createElement("span");
+        if(hidden){el.classList.add("bj-back");rank.textContent="♠";suit.textContent="🏛️";rank2.textContent="♠";fallback.append(rank,suit,rank2);const im=document.createElement("img");im.src=(d.cartas&&d.cartas.dorso)||"cartas/dorso.webp";im.alt="Carta boca abajo";im.onerror=()=>{im.remove();fallback.hidden=false;};el.append(im,fallback);}
+        else{rank.textContent=c.nombre.split(" ")[0];rank2.textContent=c.nombre.split(" ")[0];suit.textContent=c.emoji;fallback.append(rank,suit,rank2);const im=document.createElement("img");im.src=c.ruta;im.alt=c.nombre;im.onerror=()=>{im.remove();fallback.hidden=false;};el.append(im,fallback);}
+        return el;
+      };
+      const paint=reveal=>{
+        dealerUI.row.replaceChildren(...dealer.map((c,i)=>cardNode(c,!reveal&&i===1)));
+        playerUI.row.replaceChildren(...player.map(c=>cardNode(c,false)));
+        dealerUI.score.textContent=reveal?total(dealer):"?";playerUI.score.textContent=total(player);
+        victories.textContent=wins;
+      };
+      const finish=(msg,won)=>{
+        if(over)return;over=true;hit.disabled=stand.disabled=true;paint(true);message.textContent=msg;
+        if(won){wins++;try{localStorage.setItem(key,String(wins));}catch(e){}victories.textContent=wins;}
+        const prize=document.createElement("div");prize.className="prize";prize.innerHTML="<small></small><h3></h3><p></p>";
+        const pz=won?(d.premio||{}):(d.reto||{});
+        prize.querySelector("small").textContent=won?"¡GANASTE EN EL 21! 🎉":"¡GANÓ LA CASA! 😏";
+        prize.querySelector("h3").textContent=(pz.emoji?pz.emoji+" ":"")+(pz.titulo||(won?"¡Vale especial!":"Reto de pololos"));
+        prize.querySelector("p").textContent=pz.texto||"";
+        const again=document.createElement("button");again.className="nxt";again.textContent="↻ Jugar otra ronda";again.onclick=start;
+        table.append(prize,again);
+      };
+      const settle=()=>{
+        while(total(dealer)<17)dealer.push(draw());
+        paint(true);const pt=total(player),dt=total(dealer);
+        if(dt>objetivo||pt>dt)finish("¡"+pt+" contra "+dt+"! Te llevaste la mano 🏆",true);
+        else if(pt===dt)finish("Empate a "+pt+" · La casa se queda la mano 🤝",false);
+        else finish("La casa sumó "+dt+" contra tus "+pt+" 🃏",false);
+      };
+      const standNow=()=>{if(!over)settle();};
+      hit.onclick=()=>{if(over)return;player.push(draw());paint(false);const pt=total(player);if(pt>objetivo)finish("Te pasaste de "+objetivo+" ("+pt+" pts) 💥",false);else if(pt===objetivo){message.textContent="21 — ¡te plantas automáticamente!";hit.disabled=stand.disabled=true;setTimeout(settle,420);}};
+      stand.onclick=standNow;
+      paint(false);
+      if(natural(player)){bjNatural.hidden=false;message.textContent="¡21 natural!";hit.disabled=stand.disabled=true;setTimeout(()=>{if(natural(dealer))finish("Ambos tienen blackjack · la casa se queda el empate 🤝",false);else finish("¡Blackjack natural! 🏆",true);},450);}
+      else if(natural(dealer)){hit.disabled=stand.disabled=true;setTimeout(()=>finish("La casa tiene blackjack natural 😏",false),450);}
+    };
+    start();
   } else if(t==="cancion"){
     const s=document.createElement("div"); s.className="song"; s.innerHTML="<b></b><span></span>";
     s.firstChild.textContent=d.titulo||"Título de la canción"; s.lastChild.textContent=d.artista||"";

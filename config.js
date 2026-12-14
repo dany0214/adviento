@@ -313,6 +313,17 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
          reto:   { emoji: "🎭", titulo: "Reto de consolación",
                    texto: "Hazme tu mejor imitación de Rayo gritando “¡Ka-chow!” y luego pide la revancha 😏" }
        },
+       // ---- DÍA 14: juego de 21 con tu baraja ----
+    14: { tipo: "veintiuno",
+          jugador: "Oso",
+          objetivo: 21,
+          cartas: { carpeta: "cartas/", ext: "webp", dorso: "cartas/dorso.webp" },
+          msg: `¡Holaaa, pololo! Hoy toca 21 con la baraja que diseñé 🃏 Acércate lo más posible a 21 sin pasarte. Pide carta o plántate, ¡a ver si le ganas a la casa! 😏`,
+          premio: { emoji: "🏆", titulo: "¡Ganaste en el 21!",
+                    texto: "Vale por un abrazo extra largo + elegir lo que veamos hoy." },
+          reto:   { emoji: "🎭", titulo: "Reto de la casa",
+                    texto: "Dime 3 cosas que te encantan de mí con cara súper seria 😏" }
+        },
 
 
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
