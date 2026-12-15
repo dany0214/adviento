@@ -325,6 +325,26 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
                     texto: "Un beso de un minuto completo" }
         },
 
+    // ---- DÍA 15: colorear por números ----
+    15: { tipo: "colorear",
+          foto: "fotos/lego15.png",   // PNG con fondo transparente
+          cols: 56,                   // cuadrícula de mayor detalle; las filas siguen la proporción
+          paleta: [
+            "#1B1B1B", // 1 cabello negro
+            "#E3B58C", // 2 piel
+            "#F4F1EC", // 3 blanco
+            "#E6DCCB", // 4 crema
+            "#2B3A67", // 5 azul marino
+            "#5B78B5", // 6 azul claro
+            "#C2A878", // 7 caqui
+            "#A8895A", // 8 caqui oscuro
+            "#2A2F45", // 9 negro azulado
+            "#9A9A9A"  // 10 gris
+          ],
+          mensajesColor: [],          // opcional: un mensaje corto por color completado
+          msg: `¡Holaaa, pololo! Hoy toca colorear 🎨 Elige un color, toca las piezas con ese número y ve armando a los muñequitos 🧱💖`,
+          final: { titulo: "¡Somos nosotros! 💖", msg: `Te amooo ❤️` } },
+
 
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 

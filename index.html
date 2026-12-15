@@ -323,6 +323,41 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 @keyframes bj-glow{from{filter:brightness(.92)}to{filter:brightness(1.16)}}
 @media(min-width:500px){.bj-table{margin-left:-4px;margin-right:-4px;padding:16px}.bj-card{flex-basis:clamp(52px,17vw,72px);width:clamp(52px,17vw,72px)}}
 
+/* Colorear por números: día 15 */
+.cl-wrap{margin-top:12px}
+.cl-toolbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.card button.cl-tool{all:unset;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:40px;height:38px;margin:0;padding:0 10px;border:1.5px solid rgba(122,18,48,.22);border-radius:11px;background:#fff;color:var(--wine);font:800 15px Figtree;cursor:pointer;box-shadow:0 2px 0 rgba(122,18,48,.12);touch-action:manipulation}
+.card button.cl-tool:active{transform:translateY(1px)}
+.card button.cl-tool:focus-visible,.card button.cl-color:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card button.cl-tool.cl-active{background:var(--wine);color:var(--cream);border-color:var(--gold)}
+.cl-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;color:var(--wine);font:700 13px Figtree}
+.cl-meter{height:9px;overflow:hidden;margin-top:5px;border:1px solid rgba(122,18,48,.2);border-radius:99px;background:#f2dfe1}
+.cl-meter i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .18s ease}
+.cl-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:420px;overflow:hidden;margin:10px auto 0;border:2px solid var(--wine);border-radius:14px;background:#fffaf0;touch-action:none;user-select:none;-webkit-user-select:none}
+.cl-board{position:absolute;left:0;top:0;display:block;max-width:none;max-height:none;margin:0!important;touch-action:none;cursor:crosshair;will-change:transform}
+.cl-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:11px}
+.card button.cl-color{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;min-width:0;min-height:57px;margin:0;padding:4px 2px;border:2px solid transparent;border-radius:12px;background:#fff7ef;color:var(--ink);font:800 12px Figtree;cursor:pointer;transition:transform .14s,background .14s,border-color .14s;touch-action:manipulation}
+.card button.cl-color:active{transform:scale(.95)}
+.card button.cl-color.sel{border-color:var(--gold2);background:#fff0c8;box-shadow:0 0 0 2px rgba(227,185,91,.23)}
+.cl-swatch{position:relative;display:grid;place-items:center;width:29px;height:29px;border:2px solid rgba(40,20,20,.2);border-radius:50%;color:#fff;font:800 12px Figtree;text-shadow:0 1px 2px rgba(0,0,0,.65);box-shadow:inset 0 1px 3px rgba(255,255,255,.35),0 2px 3px rgba(40,10,15,.15)}
+.cl-check{height:11px;color:#246b3b;font:800 10px/1 Figtree}.cl-color.done .cl-check{font-size:12px}
+.cl-color.done{opacity:.72}
+.cl-count{font:600 9px/1 Figtree;color:#745c60;white-space:nowrap}
+.cl-color.done .cl-count{color:#246b3b}
+.cl-toast{position:sticky;bottom:6px;z-index:3;width:fit-content;max-width:95%;margin:0 auto;padding:8px 14px;border-radius:99px;background:var(--wine);color:var(--cream);font:700 13px Figtree;text-align:center;opacity:0;transform:translateY(5px);pointer-events:none;transition:opacity .18s,transform .18s}
+.cl-toast.on{margin-top:7px;opacity:1;transform:translateY(0)}
+.cl-final{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:12px;pointer-events:none}
+.cl-final img{position:absolute;inset:0;width:100%;height:100%;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:contain;opacity:0;transition:opacity .9s ease;background:#fffaf0}
+.cl-stage.cl-complete .cl-board{opacity:0;transition:opacity .85s ease}
+.cl-stage.cl-complete .cl-final img{opacity:1}
+.cl-heart{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);opacity:0;animation:cl-float 1.5s ease-out var(--delay) forwards}
+.cl-error{animation:cl-error .18s linear 2}
+.cl-hint{animation:cl-pulse .42s ease-in-out 5}
+@keyframes cl-error{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes cl-pulse{50%{filter:drop-shadow(0 0 7px #ffb900);opacity:.45}}
+@keyframes cl-float{0%{opacity:0;transform:translateY(12px) scale(.55)}20%{opacity:1}100%{opacity:0;transform:translateY(-105px) scale(1.35)}}
+@media(max-width:360px){.cl-palette{gap:4px}.card button.cl-color{min-height:51px}.cl-swatch{width:26px;height:26px}}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -397,9 +432,13 @@ function openDoor(n){
   const card = $("#card"); card.innerHTML = "";
   const num = document.createElement("div"); num.className="n"; num.innerHTML = n+"<small>de diciembre</small>";
   const t = d.tipo || "carta";
+  const dialog=$("#dlg");
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti", veintiuno:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti", veintiuno:"Un juego para ti", colorear:"Un juego para ti"}[t] || "";
   card.append(num, kick);
+  // El tablero puede tardar en preparar su imagen; abre ya el diálogo para que
+  // la puerta responda al toque aunque el navegador tarde en procesar el canvas.
+  if(t==="colorear"&&!dialog.open) dialog.showModal();
   const txt = (cls,s)=>{ const p=document.createElement("p"); p.className=cls; p.textContent=s; return p; };
 
   if(t==="ahorcado"){
@@ -1258,6 +1297,178 @@ function openDoor(n){
     };
     let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
     if(saved==="1") result(true,null,bestT,true); else start();
+  } else if(t==="colorear"){
+    const cols=Math.max(8,Math.min(60,Math.round(d.cols||28)));
+    let colors=(Array.isArray(d.paleta)?d.paleta:[]).slice(0,12);
+    const key="colorear_15";
+    if(d.msg)card.append(txt("pie",d.msg));
+    const box=document.createElement("div");card.append(box);
+    const wrap=document.createElement("div");wrap.className="cl-wrap";
+    const status=document.createElement("div");status.className="cl-status";
+    const statusText=document.createElement("span");statusText.textContent="Preparando el mosaico…";
+    const percent=document.createElement("b");percent.textContent="0%";status.append(statusText,percent);
+    const meter=document.createElement("div");meter.className="cl-meter";meter.setAttribute("role","progressbar");meter.setAttribute("aria-valuemin","0");meter.setAttribute("aria-valuemax","100");meter.setAttribute("aria-valuenow","0");
+    const meterFill=document.createElement("i");meter.append(meterFill);
+    const stage=document.createElement("div");stage.className="cl-stage";stage.setAttribute("aria-label","Mosaico de piezas LEGO para colorear");
+    const board=document.createElement("canvas");board.className="cl-board";board.setAttribute("role","img");board.setAttribute("aria-label","Mosaico LEGO por números");stage.append(board);
+    const tools=document.createElement("div");tools.className="cl-toolbar";
+    const zoomOut=document.createElement("button");zoomOut.type="button";zoomOut.className="cl-tool";zoomOut.textContent="−";zoomOut.setAttribute("aria-label","Alejar mosaico");
+    const zoomLabel=document.createElement("span");zoomLabel.className="cl-tool";zoomLabel.textContent="100%";zoomLabel.setAttribute("aria-live","polite");
+    const zoomIn=document.createElement("button");zoomIn.type="button";zoomIn.className="cl-tool";zoomIn.textContent="+";zoomIn.setAttribute("aria-label","Acercar mosaico");
+    const panButton=document.createElement("button");panButton.type="button";panButton.className="cl-tool";panButton.textContent="↔ Mover";panButton.setAttribute("aria-pressed","false");panButton.title="Activa para arrastrar el mosaico";
+    const hintButton=document.createElement("button");hintButton.type="button";hintButton.className="cl-tool";hintButton.textContent="Pista 💡";
+    tools.append(zoomOut,zoomLabel,zoomIn,panButton,hintButton);
+    const palette=document.createElement("div");palette.className="cl-palette";palette.setAttribute("aria-label","Paleta de colores");
+    const colorToast=document.createElement("div");colorToast.className="cl-toast";colorToast.setAttribute("role","status");
+    wrap.append(status,meter,stage,tools,palette,colorToast);box.append(wrap);
+    const showColorMessage=message=>{colorToast.textContent=message;colorToast.classList.add("on");clearTimeout(showColorMessage.timer);showColorMessage.timer=setTimeout(()=>colorToast.classList.remove("on"),2300);};
+    const source=document.createElement("canvas");source.hidden=true;box.append(source);
+    const sourceCtx=source.getContext("2d",{willReadFrequently:true}),ctx=board.getContext("2d");
+    const img=new Image();img.decoding="async";img.src=d.foto||"";
+    const backingScale=16;
+    let rows=0,total=0,visible=0,cells=new Uint8Array(0),painted=new Uint8Array(0),counts=[],paintedCounts=[];
+    let selected=0,done=false,ready=false,moveMode=false,zoom=1,cellSize=1,panX=0,panY=0,lastCell=-1,hintCell=-1,hintOn=false,hintTimer=0,animating=new Map(),pendingDraw=new Set(),drawQueued=false;
+    let paletteColors=[],paletteKey="",cellButtons=[],pointers=new Map(),pinch=null,lastTap=0,touchCandidate=null,hasPosition=false,animationQueued=false,suppressTouch=false;
+    const saved=()=>{try{localStorage.setItem(key,JSON.stringify({v:6,cols,rows,paletteKey,painted:Array.from(painted),selected}));}catch(e){}};
+    const hexRgb=hex=>{const h=String(hex).replace("#","");return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)};};
+    const rgbLab=c=>{
+      const lin=v=>{v/=255;return v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92;};
+      const r=lin(c.r),g=lin(c.g),b=lin(c.b),x=(r*.4124+g*.3576+b*.1805)/.95047,y=(r*.2126+g*.7152+b*.0722),z=(r*.0193+g*.1192+b*.9505)/1.08883;
+      const f=v=>v>.008856?Math.cbrt(v):7.787*v+16/116,X=f(x),Y=f(y),Z=f(z);return [116*Y-16,500*(X-Y),200*(Y-Z)];
+    };
+    const labDistance=(a,b)=>{const l=a[0]-b[0],x=a[1]-b[1],y=a[2]-b[2];return l*l+x*x+y*y;};
+    const nearestColor=(rgb,palette)=>{const lab=rgbLab(rgb);let best=0,dist=Infinity;palette.forEach((color,i)=>{const d2=labDistance(lab,color.lab);if(d2<dist){dist=d2;best=i+1;}});return best;};
+    const mix=(a,b,t)=>({r:Math.round(a.r+(b.r-a.r)*t),g:Math.round(a.g+(b.g-a.g)*t),b:Math.round(a.b+(b.b-a.b)*t)});
+    const rgbCss=color=>"rgb("+color.r+","+color.g+","+color.b+")";
+    const cellColor=num=>paletteColors[num-1];
+    const clampPan=()=>{
+      const sw=stage.clientWidth,sh=stage.clientHeight,w=cols*cellSize*zoom,h=rows*cellSize*zoom;
+      panX=w>sw?Math.max(sw-w,Math.min(0,panX)):(sw-w)/2;panY=h>sh?Math.max(sh-h,Math.min(0,panY)):(sh-h)/2;
+    };
+    const drawCell=i=>{
+      if(!ready||i<0||i>=total)return;const num=cells[i],x=i%cols,y=Math.floor(i/cols);
+      if(!num){ctx.fillStyle="#fffaf0";ctx.fillRect(x,y,1,1);return;}
+      const isPainted=!!painted[i],isSelected=num===selected,color=cellColor(num),cream={r:255,g:250,b:240};
+      // Sin pintar, todas las piezas son neutras; el tono real aparece al pintarlas.
+      const base=isPainted?mix(color,cream,.10):isSelected?{r:255,g:244,b:202}:{r:224,g:220,b:214};
+      ctx.fillStyle=rgbCss(base);ctx.fillRect(x,y,1,1);
+      ctx.lineWidth=isSelected&&!isPainted ? .085 : .045;ctx.strokeStyle=isSelected&&!isPainted?"#d0a63d":"rgba(76,38,42,.18)";ctx.strokeRect(x+.025,y+.025,.95,.95);
+      const cx=x+.5,cy=y+.51,r=.35;
+      const stud=isPainted?color:isSelected?{r:193,g:184,b:164}:{r:196,g:193,b:187};
+      ctx.beginPath();ctx.arc(cx,cy+.045,.345,0,Math.PI*2);ctx.fillStyle="rgba(54,32,35,.24)";ctx.fill();
+      const grad=ctx.createRadialGradient(cx-r*.38,cy-r*.48,.025,cx,cy,r);
+      grad.addColorStop(0,rgbCss(mix(stud,{r:255,g:255,b:255},.48)));grad.addColorStop(.24,rgbCss(stud));grad.addColorStop(1,rgbCss(mix(stud,{r:0,g:0,b:0},.22)));
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
+      ctx.beginPath();ctx.ellipse(cx-r*.27,cy-r*.34,r*.29,r*.14,-.45,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.34)";ctx.fill();
+      if(!isPainted&&isSelected){
+        const luminance=(stud.r*.299+stud.g*.587+stud.b*.114)/255;
+        ctx.font="900 .66px Figtree,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=.045;
+        ctx.strokeStyle=luminance>.55?"rgba(255,255,255,.88)":"rgba(30,24,23,.85)";ctx.strokeText(String(num),cx,cy+.015);
+        ctx.fillStyle="#292522";ctx.fillText(String(num),cx,cy+.015);
+      }
+      if(hintCell===i&&hintOn){ctx.beginPath();ctx.arc(cx,cy,r+.09,0,Math.PI*2);ctx.strokeStyle="#fff0a6";ctx.lineWidth=.09;ctx.stroke();}
+      const anim=animating.get(i);if(anim){const p=Math.min(1,(performance.now()-anim)/200),scale=.78+.22*(p*2-p*p);ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.translate(-cx,-cy);ctx.globalAlpha=1-p*.35;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=rgbCss(stud);ctx.fill();ctx.restore();}
+    };
+    const drawBoard=()=>{if(!ready)return;ctx.clearRect(0,0,cols,rows);ctx.fillStyle="#fffaf0";ctx.fillRect(0,0,cols,rows);for(let i=0;i<total;i++)drawCell(i);};
+    // Ajusta el canvas a su tamaño visible y a la densidad real de la pantalla.
+    const sizeBoard=()=>{
+      if(!ready)return;
+      const stageWidth=stage.clientWidth,stageHeight=stage.clientHeight;
+      if(!stageWidth||!stageHeight)return;
+      cellSize=Math.min(stageWidth/cols,stageHeight/rows);
+      if(!Number.isFinite(cellSize)||cellSize<=0)return;
+      if(!hasPosition){panX=(stageWidth-cols*cellSize*zoom)/2;panY=(stageHeight-rows*cellSize*zoom)/2;hasPosition=true;}
+      clampPan();
+      const dpr=Math.max(1,window.devicePixelRatio||1);
+      board.width=Math.ceil(cols*backingScale*dpr);board.height=Math.ceil(rows*backingScale*dpr);
+      board.style.width=(cols*cellSize*zoom)+"px";board.style.height=(rows*cellSize*zoom)+"px";
+      board.style.transform="translate("+panX+"px,"+panY+"px)";
+      zoomLabel.textContent=Math.round(zoom*100)+"%";
+      ctx.setTransform(backingScale*dpr,0,0,backingScale*dpr,0,0);drawBoard();
+    };
+    const scheduleAnimations=()=>{if(animationQueued||!animating.size)return;animationQueued=true;requestAnimationFrame(tickAnimations);};
+    const tickAnimations=()=>{animationQueued=false;const now=performance.now();for(const [i,start] of animating){if(now-start>=200){animating.delete(i);drawCell(i);}else drawCell(i);}scheduleAnimations();};
+    const queueDraw=i=>{pendingDraw.add(i);if(drawQueued)return;drawQueued=true;requestAnimationFrame(()=>{drawQueued=false;for(const cell of pendingDraw)drawCell(cell);pendingDraw.clear();scheduleAnimations();});};
+    const completedColor=num=>counts[num]>0&&paintedCounts[num]>=counts[num];
+    const pendingForColor=num=>Math.max(0,(counts[num]||0)-(paintedCounts[num]||0));
+    const chooseLargestPending=except=>{let best=0,pending=0;for(let c=1;c<=paletteColors.length;c++)if(c!==except&&pendingForColor(c)>pending){best=c;pending=pendingForColor(c);}if(best)selectColor(best);};
+    const updateProgress=()=>{
+      const totalPainted=paintedCounts.reduce((a,b)=>a+b,0),pct=visible?Math.round(totalPainted*100/visible):0;
+      percent.textContent=pct+"%";meterFill.style.width=pct+"%";meter.setAttribute("aria-valuenow",String(pct));statusText.textContent=visible?"Piezas pintadas: "+totalPainted+" de "+visible:"Preparando el mosaico…";
+      cellButtons.forEach((button,i)=>{const color=i+1,complete=counts[color]>0&&paintedCounts[color]>=counts[color];button.classList.toggle("done",complete);button.disabled=complete||counts[color]===0;button.querySelector(".cl-check").textContent=complete?"✓":"";button.querySelector(".cl-count").textContent=(paintedCounts[color]||0)+" de "+(counts[color]||0);});
+    };
+    const selectColor=num=>{if(done||num<1||num>paletteColors.length||completedColor(num))return;selected=num;cellButtons.forEach((button,i)=>button.classList.toggle("sel",i+1===num));drawBoard();saved();};
+    const makePaletteButtons=()=>{
+      palette.replaceChildren();cellButtons.length=0;paletteColors.forEach((color,i)=>{const button=document.createElement("button");button.type="button";button.className="cl-color";button.setAttribute("aria-label","Elegir color "+(i+1));const swatch=document.createElement("span");swatch.className="cl-swatch";swatch.textContent=String(i+1);swatch.style.background=color.hex;const lum=(color.r*.299+color.g*.587+color.b*.114)/255;if(lum>.61)swatch.style.color="#312a29";const check=document.createElement("small");check.className="cl-check";const counter=document.createElement("span");counter.className="cl-count";button.append(swatch,check,counter);button.onclick=()=>selectColor(i+1);palette.append(button);cellButtons.push(button);});
+    };
+    const showConfetti=()=>{for(let i=0;i<22;i++){const heart=document.createElement("span");heart.className="cl-heart";heart.textContent=i%4===0?"✨":"💖";heart.style.setProperty("--x",(3+Math.random()*92)+"%");heart.style.setProperty("--y",(28+Math.random()*68)+"%");heart.style.setProperty("--s",(14+Math.random()*18)+"px");heart.style.setProperty("--delay",(Math.random()*.65)+"s");stage.append(heart);}};
+    const finish=()=>{
+      if(done)return;done=true;stage.classList.add("cl-complete");tools.hidden=true;palette.hidden=true;const finalImage=document.createElement("img");finalImage.src=d.foto;finalImage.alt="Dibujo coloreado";const finalLayer=document.createElement("div");finalLayer.className="cl-final";finalLayer.append(finalImage);stage.append(finalLayer);showConfetti();
+      const prize=document.createElement("div");prize.className="prize";prize.style.marginTop="12px";prize.innerHTML="<small></small><h3></h3><p></p>";prize.querySelector("small").textContent="¡Completaste el mosaico! 🧱";prize.querySelector("h3").textContent=(d.final&&d.final.titulo)||"¡Lo lograste! 💖";prize.querySelector("p").textContent=(d.final&&d.final.msg)||"";wrap.append(prize);
+      const download=document.createElement("button");download.type="button";download.className="nxt";download.textContent="Guardar nuestro dibujo 📸";download.onclick=()=>{try{const canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext("2d").drawImage(img,0,0);const a=document.createElement("a");a.download="nuestro-dibujo.png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){toast("No se pudo guardar el dibujo 🙈");}};wrap.append(download);saved();
+    };
+    const setZoom=(target,clientX,clientY)=>{
+      const next=Math.max(1,Math.min(4,target));if(next===zoom)return;const rect=stage.getBoundingClientRect(),sx=clientX==null?stage.clientWidth/2:clientX-rect.left,sy=clientY==null?stage.clientHeight/2:clientY-rect.top,old=zoom,ix=(sx-panX)/(cellSize*old),iy=(sy-panY)/(cellSize*old);zoom=next;panX=sx-ix*cellSize*zoom;panY=sy-iy*cellSize*zoom;sizeBoard();
+    };
+    const changeZoom=delta=>setZoom(zoom+delta);
+    const zoomToCell=i=>{const x=i%cols,y=Math.floor(i/cols),cx=stage.getBoundingClientRect().left+stage.clientWidth/2,cy=stage.getBoundingClientRect().top+stage.clientHeight/2;zoom=Math.max(zoom,3.2);panX=stage.clientWidth/2-(x+.5)*cellSize*zoom;panY=stage.clientHeight/2-(y+.5)*cellSize*zoom;clampPan();board.style.transform="translate("+panX+"px,"+panY+"px)";zoomLabel.textContent=Math.round(zoom*100)+"%";};
+    const paintAt=(clientX,clientY)=>{
+      const rect=stage.getBoundingClientRect(),gx=(clientX-rect.left-panX)/(cellSize*zoom),gy=(clientY-rect.top-panY)/(cellSize*zoom),x=Math.floor(gx),y=Math.floor(gy);if(x<0||x>=cols||y<0||y>=rows)return;const i=y*cols+x;if(i===lastCell)return;lastCell=i;const color=cells[i];if(!color||painted[i])return;
+      if(color!==selected){stage.classList.remove("cl-error");void stage.offsetWidth;stage.classList.add("cl-error");if(navigator.vibrate)navigator.vibrate(25);setTimeout(()=>stage.classList.remove("cl-error"),380);return;}
+      painted[i]=1;paintedCounts[color]++;animating.set(i,performance.now());queueDraw(i);updateProgress();saved();
+      if(completedColor(color)){const message=d.mensajesColor&&d.mensajesColor[color-1];if(message)showColorMessage(message);chooseLargestPending(color);}
+      if(paintedCounts.reduce((sum,value)=>sum+value,0)>=visible)finish();
+    };
+    const pointFor=e=>({x:e.clientX,y:e.clientY});
+    const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    stage.addEventListener("pointerdown",event=>{
+      event.preventDefault();try{stage.setPointerCapture(event.pointerId);}catch(error){}pointers.set(event.pointerId,pointFor(event));lastCell=-1;
+      if(event.pointerType==="touch"&&pointers.size===1)touchCandidate={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+      if(pointers.size===2){touchCandidate=null;suppressTouch=true;const [a,b]=Array.from(pointers.values()),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},rect=stage.getBoundingClientRect();pinch={distance:Math.max(1,distance(a,b)),start:zoom,centerX:mid.x-rect.left,centerY:mid.y-rect.top,contentX:(mid.x-rect.left-panX)/(cellSize*zoom),contentY:(mid.y-rect.top-panY)/(cellSize*zoom)};panStart=null;return;}
+      if(moveMode){panStart={x:event.clientX,y:event.clientY,px:panX,py:panY};return;}
+      if(event.pointerType!=="touch")paintAt(event.clientX,event.clientY);
+    });
+    let panStart=null;
+    stage.addEventListener("pointermove",event=>{
+      if(!pointers.has(event.pointerId))return;pointers.set(event.pointerId,pointFor(event));if(suppressTouch&&!pinch)return;
+      if(touchCandidate&&touchCandidate.id===event.pointerId&&Math.hypot(event.clientX-touchCandidate.x,event.clientY-touchCandidate.y)>7)touchCandidate.moved=true;
+      if(pointers.size>=2){const [a,b]=Array.from(pointers.values()),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(pinch){const factor=distance(a,b)/pinch.distance,rect=stage.getBoundingClientRect();zoom=Math.max(1,Math.min(4,pinch.start*factor));panX=mid.x-rect.left-pinch.contentX*cellSize*zoom;panY=mid.y-rect.top-pinch.contentY*cellSize*zoom;sizeBoard();}return;}
+      if(panStart){panX=panStart.px+event.clientX-panStart.x;panY=panStart.py+event.clientY-panStart.y;clampPan();board.style.transform="translate("+panX+"px,"+panY+"px)";return;}
+      if(event.buttons||event.pointerType==="touch")paintAt(event.clientX,event.clientY);
+    });
+    const stopPointer=event=>{const pinched=!!pinch,candidate=touchCandidate&&touchCandidate.id===event.pointerId?touchCandidate:null;pointers.delete(event.pointerId);pinch=null;panStart=null;lastCell=-1;if(!pointers.size)suppressTouch=false;if(event.pointerType==="touch"&&!pinched&&!suppressTouch){const now=performance.now();if(now-lastTap<320)setZoom(zoom>=2.5?1:Math.min(4,zoom+1),event.clientX,event.clientY);else if(candidate&&!candidate.moved)paintAt(event.clientX,event.clientY);lastTap=now;}if(candidate)touchCandidate=null;if(pinched)lastTap=0;};
+    stage.addEventListener("pointerup",stopPointer);stage.addEventListener("pointercancel",stopPointer);
+    zoomIn.onclick=()=>changeZoom(.25);zoomOut.onclick=()=>changeZoom(-.25);
+    panButton.onclick=()=>{moveMode=!moveMode;panButton.classList.toggle("cl-active",moveMode);panButton.setAttribute("aria-pressed",String(moveMode));panButton.textContent=moveMode?"↔ Moviendo":"↔ Mover";stage.style.cursor=moveMode?"grab":"crosshair";};
+    hintButton.onclick=()=>{let found=-1;for(let i=0;i<total;i++)if(cells[i]===selected&&!painted[i]){found=i;break;}if(found<0)return;zoomToCell(found);hintCell=found;hintOn=true;let ticks=0;drawCell(found);clearInterval(hintTimer);hintTimer=setInterval(()=>{hintOn=!hintOn;drawCell(found);if(++ticks>=8){clearInterval(hintTimer);hintCell=-1;hintOn=false;drawCell(found);}},260);};
+    const processImage=()=>{
+      if(!img.naturalWidth||!img.naturalHeight){statusText.textContent="No se pudo cargar la imagen.";return;}
+      rows=Math.max(1,Math.round(cols*img.naturalHeight/img.naturalWidth));total=cols*rows;source.width=cols;source.height=rows;sourceCtx.clearRect(0,0,cols,rows);sourceCtx.imageSmoothingEnabled=true;sourceCtx.drawImage(img,0,0,cols,rows);const pixels=sourceCtx.getImageData(0,0,cols,rows).data;
+      paletteColors=colors.map(hex=>{const rgb=hexRgb(hex);return {...rgb,hex,lab:rgbLab(rgb)};});if(!paletteColors.length){statusText.textContent="Agrega colores a la paleta del día 15.";return;}
+      cells=new Uint8Array(total);let luminance=new Uint8Array(total);
+      for(let i=0;i<total;i++){const p=i*4;if(pixels[p+3]>=32){const rgb={r:pixels[p],g:pixels[p+1],b:pixels[p+2]};cells[i]=nearestColor(rgb,paletteColors);luminance[i]=Math.round(rgb.r*.299+rgb.g*.587+rgb.b*.114);}}
+      const original=cells.slice();for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x;if(!original[i])continue;const votes=new Uint8Array(paletteColors.length+1);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&xx<cols&&yy>=0&&yy<rows){const n=original[yy*cols+xx];if(n)votes[n]++;}}let best=original[i];for(let c=1;c<votes.length;c++)if(votes[c]>votes[best])best=c;if(votes[best]>=4)cells[i]=best;}
+      // Conserva los rasgos con la detección facial anterior, sin oscurecer zonas grandes de la cara.
+      const faceZones=[[.20,.12,.47,.34],[.55,.07,.82,.30]];
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+        const i=y*cols+x;if(!cells[i]||luminance[i]>92)continue;
+        const nx=(x+.5)/cols,ny=(y+.5)/rows;
+        if(faceZones.some(([x1,y1,x2,y2])=>nx>=x1&&nx<=x2&&ny>=y1&&ny<=y2))cells[i]=1;
+      }
+      let rawCounts=new Array(paletteColors.length+1).fill(0);for(const n of cells)if(n)rawCounts[n]++;
+      // Los colores con menos de ocho piezas se fusionan con el vecino CIELAB más cercano.
+      let kept=[];for(let c=1;c<=paletteColors.length;c++)if(rawCounts[c]>=8)kept.push(c);if(!kept.length){let largest=1;for(let c=2;c<rawCounts.length;c++)if(rawCounts[c]>rawCounts[largest])largest=c;kept=[largest];}
+      const remap=new Map();for(let c=1;c<=paletteColors.length;c++){if(kept.includes(c)){remap.set(c,kept.indexOf(c)+1);continue;}let nearest=kept[0],dist=Infinity;for(const k of kept){const d2=labDistance(paletteColors[c-1].lab,paletteColors[k-1].lab);if(d2<dist){dist=d2;nearest=k;}}remap.set(c,kept.indexOf(nearest)+1);}
+      for(let i=0;i<total;i++)if(cells[i])cells[i]=remap.get(cells[i]);paletteColors=kept.map(c=>paletteColors[c-1]);colors=paletteColors.map(c=>c.hex);paletteKey=colors.map(c=>c.toUpperCase()).join(",");
+      counts=new Array(paletteColors.length+1).fill(0);paintedCounts=new Array(paletteColors.length+1).fill(0);visible=0;for(const n of cells)if(n){counts[n]++;visible++;}
+      painted=new Uint8Array(total);try{const state=JSON.parse(localStorage.getItem(key)||"null");if(state&&state.v===6&&state.paletteKey===paletteKey&&Number.isInteger(state.cols)&&Number.isInteger(state.rows)&&Array.isArray(state.painted)){const prior=new Uint8Array(state.cols*state.rows);state.painted.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<prior.length)prior[i]=1;});for(let i=0;i<total;i++){const x=i%cols,y=Math.floor(i/cols),oldX=Math.min(state.cols-1,Math.floor(x*state.cols/cols)),oldY=Math.min(state.rows-1,Math.floor(y*state.rows/rows));if(cells[i]&&prior[oldY*state.cols+oldX]){painted[i]=1;paintedCounts[cells[i]]++;}}if(Number.isInteger(state.selected)&&state.selected>0&&state.selected<=paletteColors.length)selected=state.selected;}}catch(error){}
+      makePaletteButtons();ready=true;if(!selected||completedColor(selected)){selected=0;for(let c=1;c<=paletteColors.length;c++)if(pendingForColor(c)>pendingForColor(selected))selected=c;}selected=Math.max(1,selected);updateProgress();cellButtons.forEach((button,i)=>button.classList.toggle("sel",i+1===selected));sizeBoard();saved();
+      if(paintedCounts.reduce((sum,value)=>sum+value,0)>=visible)finish();
+    };
+    let imagenProcesada=false;
+    const safeProcessImage=()=>{if(imagenProcesada)return;try{if(!ctx||!sourceCtx)throw new Error("El navegador no pudo crear el canvas 2D");processImage();imagenProcesada=ready;}catch(error){console.error("Error al preparar el mosaico LEGO:",error);statusText.textContent="No se pudo dibujar el mosaico: "+(error&&error.message?error.message:"error inesperado");}};
+    img.onload=safeProcessImage;img.onerror=()=>{statusText.textContent="No se pudo cargar "+(d.foto||"la imagen")+".";};if(img.complete&&img.naturalWidth)safeProcessImage();
+    if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>sizeBoard()).observe(stage);
   } else if(t==="veintiuno"){
     const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
     const suits=[{id:"corazones",emoji:"♥️"},{id:"diamantes",emoji:"♦️"},{id:"treboles",emoji:"♣️"},{id:"picas",emoji:"♠️"}];
@@ -1361,7 +1572,7 @@ function openDoor(n){
     if(d.firma!==false) card.append(txt("sig", "Con cariño, "+CONFIG.de));
   }
   const x = document.createElement("button"); x.textContent="Cerrar"; x.onclick=()=>$("#dlg").close(); card.append(x);
-  $("#dlg").showModal();
+  if(!dialog.open) dialog.showModal();
   opened.add(n); save(); render();
 }
 $("#dlg").addEventListener("click",e=>{ if(e.target.id==="dlg") e.target.close(); });
