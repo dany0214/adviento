@@ -365,7 +365,7 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
             { x: 64.0, y: 74.0, r: 4, nota: "Falta un copo de nieve" },
             { x: 77.0, y: 62.0, r: 4, nota: "Punto de rueda azul → rojo" }
           ],
-          premio: { emoji: "🏆", titulo: "¡Ojo de águila!", texto: "Por una tarde de abrazos y mimos ❤️" },
+          premio: { emoji: "🏆", titulo: "¡Ojo de águila!", texto: "Pololo te amoooo, eres muy listo ❤️" },
           reto: { emoji: "🎭", titulo: "Reto de consolación", texto: "Imita a Rayo gritando ¡Ka-chow! y pide la revancha 😏" }
         },
 
