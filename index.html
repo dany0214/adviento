@@ -358,6 +358,34 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 @keyframes cl-float{0%{opacity:0;transform:translateY(12px) scale(.55)}20%{opacity:1}100%{opacity:0;transform:translateY(-105px) scale(1.35)}}
 @media(max-width:360px){.cl-palette{gap:4px}.card button.cl-color{min-height:51px}.cl-swatch{width:26px;height:26px}}
 
+
+/* Encuentra las diferencias: día 16 */
+.dif-wrap{width:100%;max-width:440px;margin:10px auto 0}
+.dif-status{display:flex;justify-content:space-between;gap:8px;color:var(--wine);font:700 13px Figtree;margin:8px 0}
+.dif-hearts{font-size:18px;letter-spacing:1px}
+.dif-progress{height:9px;margin:5px 0 12px;border:1px solid rgba(122,18,48,.2);border-radius:99px;background:#f2dfe1;overflow:hidden}
+.dif-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .2s}
+.dif-pair{display:grid;gap:12px}
+.dif-card{overflow:hidden;padding:7px;border:1.5px solid rgba(122,18,48,.28);border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(52,10,22,.08)}
+.dif-label{margin:0 0 6px;color:var(--wine);font:800 12px Figtree}
+.dif-window{position:relative;width:100%;overflow:hidden;border:1.5px solid var(--wine);border-radius:9px;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.dif-content{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;will-change:transform}
+.dif-card .dif-image{display:block;width:100%;height:auto;max-height:none!important;object-fit:fill;margin:0!important;border-radius:0!important;pointer-events:none}
+.dif-markers{position:absolute;inset:0;pointer-events:none}
+.dif-marker{position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--gold);border-radius:50%;background:rgba(227,185,91,.12);box-shadow:0 0 0 3px rgba(255,255,255,.65),0 0 18px rgba(227,185,91,.85);animation:dif-pop .35s ease both}
+.dif-marker::after{content:"✓";position:absolute;right:-7px;top:-12px;color:#fff;background:var(--red);border-radius:50%;width:18px;height:18px;text-align:center;font:800 12px/18px Figtree}
+.dif-miss{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);color:#c8102e;font:900 36px/1 Figtree;text-shadow:0 1px 3px white;animation:dif-miss .55s ease both}
+.dif-window.dif-shake{animation:dif-shake .24s linear 1}
+.dif-toolbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px}
+.card button.dif-btn{all:unset;box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-height:38px;padding:7px 12px;border:1.5px solid rgba(122,18,48,.22);border-radius:11px;background:#fff;color:var(--wine);font:800 13px Figtree;cursor:pointer;box-shadow:0 2px 0 rgba(122,18,48,.12);touch-action:manipulation}
+.dif-loading,.dif-error{padding:16px;border-radius:12px;background:#fff7ef;color:var(--wine);font:700 14px Figtree;text-align:center}
+.dif-editor-list{max-height:150px;overflow:auto;margin:10px 0;padding:10px;border:1px solid rgba(122,18,48,.2);border-radius:10px;background:#fff;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.dif-stars{margin:8px 0;color:#b58100;font-size:25px;letter-spacing:3px}
+@keyframes dif-pop{0%{opacity:0;scale:.4}70%{scale:1.18}100%{opacity:1;scale:1}}
+@keyframes dif-miss{0%{opacity:0;scale:.4}20%{opacity:1;scale:1.15}100%{opacity:0;scale:1}}
+@keyframes dif-shake{25%{translate:-4px 0}75%{translate:4px 0}}
+@media(prefers-reduced-motion:reduce){.dif-marker,.dif-miss,.dif-shake{animation:none}}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -434,7 +462,7 @@ function openDoor(n){
   const t = d.tipo || "carta";
   const dialog=$("#dlg");
   const kick = document.createElement("div"); kick.className = "kick";
-  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti", veintiuno:"Un juego para ti", colorear:"Un juego para ti"}[t] || "";
+  kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti", veintiuno:"Un juego para ti", colorear:"Un juego para ti", diferencias:"Un juego para ti"}[t] || "";
   card.append(num, kick);
   // El tablero puede tardar en preparar su imagen; abre ya el diálogo para que
   // la puerta responda al toque aunque el navegador tarde en procesar el canvas.
@@ -1297,6 +1325,87 @@ function openDoor(n){
     };
     let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
     if(saved==="1") result(true,null,bestT,true); else start();
+  } else if(t==="diferencias"){
+    if(d.msg)card.append(txt("pie",d.msg));
+    const box=document.createElement("div");box.className="dif-wrap";card.append(box);
+    const loading=document.createElement("div");loading.className="dif-loading";loading.textContent="Cargando las imágenes…";box.append(loading);
+    const key="diferencias_16";const differences=Array.isArray(d.diferencias)?d.diferencias:[];
+    const pair=document.createElement("div");pair.className="dif-pair";pair.hidden=true;
+    const toolbar=document.createElement("div");toolbar.className="dif-toolbar";
+    const status=document.createElement("div");status.className="dif-status";
+    const statusCount=document.createElement("span");const hearts=document.createElement("span");hearts.className="dif-hearts";status.append(statusCount,hearts);
+    const progress=document.createElement("div");progress.className="dif-progress";const progressFill=document.createElement("i");progress.append(progressFill);
+    const viewports=[],contents=[],images=[],markerLayers=[];
+    [[d.fotoA,"Original"],[d.fotoB,"Encuentra las diferencias aquí"]].forEach(([src,label])=>{
+      const cardImage=document.createElement("section");cardImage.className="dif-card";
+      const heading=document.createElement("h3");heading.className="dif-label";heading.textContent=label;
+      const viewport=document.createElement("div");viewport.className="dif-window";viewport.setAttribute("aria-label",label);
+      const content=document.createElement("div");content.className="dif-content";
+      const image=document.createElement("img");image.className="dif-image";image.alt=label;image.decoding="async";image.draggable=false;
+      const markers=document.createElement("div");markers.className="dif-markers";content.append(image,markers);viewport.append(content);cardImage.append(heading,viewport);pair.append(cardImage);
+      viewports.push(viewport);contents.push(content);images.push(image);markerLayers.push(markers);image.src=src||"";
+    });
+    box.append(pair,status,progress,toolbar);
+    let editorList=null,editorLines=[],editorUndo=null;
+    let zoom=1,panX=0,panY=0,ratio=1,loaded=false,found=new Set(),lives=Math.max(0,Math.floor(d.vidas||0)),errors=0,ended=false,won=false,cooldown=0,lastTap=0,moveMode=false;
+    let pointers=new Map(),pinch=null,touchCandidate=null,suppressTap=false,tapTimer=0;
+    const button=(label,action)=>{const b=document.createElement("button");b.type="button";b.className="dif-btn";b.textContent=label;b.onclick=action;toolbar.append(b);return b;};
+    const persist=()=>{try{localStorage.setItem(key,JSON.stringify({found:[...found],lives,errors,ended,won}));}catch(e){}};
+    const applyView=()=>{contents.forEach(content=>content.style.transform="translate3d("+panX+"px,"+panY+"px,0) scale("+zoom+")");};
+    const clampPan=()=>{const w=viewports[0].clientWidth,h=viewports[0].clientHeight;panX=Math.max(w-w*zoom,Math.min(0,panX));panY=Math.max(h-h*zoom,Math.min(0,panY));};
+    const setZoom=(next,clientX,clientY,sourceView=viewports[0])=>{
+      const value=Math.max(1,Math.min(4,next));if(value===zoom)return;
+      const index=viewports.indexOf(sourceView),image=images[index],imageRect=image.getBoundingClientRect();
+      const viewRect=sourceView.getBoundingClientRect(),originX=viewRect.left+sourceView.clientLeft,originY=viewRect.top+sourceView.clientTop;
+      const baseX=clientX==null?image.clientWidth/2:(clientX-imageRect.left)*(image.clientWidth/imageRect.width);
+      const baseY=clientY==null?image.clientHeight/2:(clientY-imageRect.top)*(image.clientHeight/imageRect.height);
+      const screenX=clientX==null?sourceView.clientWidth/2:clientX-originX,screenY=clientY==null?sourceView.clientHeight/2:clientY-originY;
+      zoom=value;panX=screenX-baseX*zoom;panY=screenY-baseY*zoom;clampPan();applyView();zoomReadout.textContent=Math.round(zoom*100)+"%";
+    };
+    const finalScreen=()=>{
+      ended=true;persist();toolbar.hidden=true;pair.hidden=true;status.hidden=true;progress.hidden=true;
+      const prize=d[won?"premio":"reto"]||{},panel=document.createElement("div");panel.className="prize";panel.style.marginTop="14px";
+      const small=document.createElement("small");small.textContent=won?"¡Diferencias encontradas! 🎉":"Se acabaron los intentos";
+      const title=document.createElement("h3");title.textContent=(prize.emoji?prize.emoji+" ":"")+(prize.titulo|| (won?"¡Ojo de águila!":"¡Inténtalo otra vez!"));
+      const text=document.createElement("p");text.textContent=prize.texto||"";panel.append(small,title,text);
+      if(won){const stars=document.createElement("div");stars.className="dif-stars";stars.textContent=errors<=1?"⭐⭐⭐":errors<=3?"⭐⭐":"⭐";panel.append(stars);for(let i=0;i<18;i++){const heart=document.createElement("span");heart.className="cl-heart";heart.textContent="💖";heart.style.setProperty("--x",(5+Math.random()*90)+"%");heart.style.setProperty("--y",(12+Math.random()*75)+"%");heart.style.setProperty("--s","20px");heart.style.setProperty("--delay",(Math.random()*.7)+"s");panel.append(heart);}}
+      box.append(panel);if(!won){const again=document.createElement("button");again.className="nxt";again.textContent="Intentar de nuevo";again.onclick=()=>{found.clear();lives=Math.max(0,Math.floor(d.vidas||0));errors=0;ended=false;won=false;try{localStorage.removeItem(key);}catch(e){}box.replaceChildren();toolbar.hidden=false;box.append(pair,status,progress,toolbar);pair.hidden=false;status.hidden=false;progress.hidden=false;drawState();};box.append(again);}
+    };
+    const marker=(layer,x,y,r,miss=false)=>{const item=document.createElement(miss?"span":"i");item.className=miss?"dif-miss":"dif-marker";item.style.setProperty("--x",x+"%");item.style.setProperty("--y",y+"%");item.style.setProperty("--size",Math.max(5,2*r)+"%");if(miss)item.textContent="×";layer.append(item);if(miss)setTimeout(()=>item.remove(),650);};
+    const drawFound=()=>{markerLayers.forEach(layer=>layer.replaceChildren());if(d.editor){editorLines.forEach(point=>markerLayers.forEach(layer=>marker(layer,point.x,point.y,point.r)));return;}for(const index of found){const diff=differences[index];if(diff)markerLayers.forEach(layer=>marker(layer,diff.x,diff.y,diff.r||4));}};
+    const drawState=()=>{statusCount.textContent="Encontradas: "+found.size+" de "+differences.length;hearts.textContent=lives?Array.from({length:Math.max(0,Math.floor(d.vidas||0))},(_,i)=>i<lives?"💖":"💔").join(""):"";progressFill.style.width=(differences.length?found.size*100/differences.length:0)+"%";drawFound();persist();};
+    // Coordenadas normalizadas contra la imagen visible, no contra el marco exterior.
+    // Su rectángulo ya incorpora zoom, desplazamiento y cualquier recorte del recurso.
+    const pointPercent=(viewport,event)=>{
+      const index=viewports.indexOf(viewport),rect=images[index].getBoundingClientRect();
+      if(!rect.width||!rect.height)return null;
+      const x=(event.clientX-rect.left)/rect.width*100,y=(event.clientY-rect.top)/rect.height*100;
+      if(x<0||x>100||y<0||y>100)return null;
+      return {x,y};
+    };
+    const pick=(viewport,event)=>{
+      if(!loaded||ended||performance.now()<cooldown)return;const p=pointPercent(viewport,event);if(!p)return;cooldown=performance.now()+400;
+      if(d.editor){const x=Number(p.x.toFixed(1)),y=Number(p.y.toFixed(1)),r=5;editorLines.push({x,y,r});markerLayers.forEach(layer=>marker(layer,x,y,r));if(editorList)editorList.textContent=editorLines.map(v=>`{ x: ${v.x.toFixed(1)}, y: ${v.y.toFixed(1)}, r: ${v.r}, nota: "" },`).join("\n");return;}
+      let hit=-1;for(let i=0;i<differences.length;i++){if(found.has(i))continue;const diff=differences[i],dx=(p.x-diff.x)/100,dy=(p.y-diff.y)*ratio/100;if(Math.hypot(dx,dy)<=(diff.r||4)/100){hit=i;break;}}
+      if(hit>=0){found.add(hit);if(navigator.vibrate)navigator.vibrate(45);drawState();if(found.size>=differences.length){won=true;finalScreen();}}
+      else{errors++;viewport.classList.remove("dif-shake");void viewport.offsetWidth;viewport.classList.add("dif-shake");if(navigator.vibrate)navigator.vibrate(35);if(lives>0){lives--;drawState();if(lives===0){won=false;finalScreen();return;}}else drawState();marker(viewport===viewports[0]?markerLayers[0]:markerLayers[1],p.x,p.y,3,true);}
+    };
+    const zoomReadout=document.createElement("span");zoomReadout.className="dif-btn";zoomReadout.textContent="100%";
+    button("−",()=>setZoom(zoom-.25));toolbar.append(zoomReadout);button("+",()=>setZoom(zoom+.25));button("↔ Mover",()=>{moveMode=!moveMode;});
+    viewports.forEach(viewport=>{
+      viewport.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;try{viewport.setPointerCapture(event.pointerId);}catch(e){}pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,view:viewport});if(pointers.size===2){suppressTap=true;const [a,b]=Array.from(pointers.values()),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},image=images[viewports.indexOf(viewport)],imageRect=image.getBoundingClientRect();pinch={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom,contentX:(mid.x-imageRect.left)*(image.clientWidth/imageRect.width),contentY:(mid.y-imageRect.top)*(image.clientHeight/imageRect.height),viewport};return;}touchCandidate={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false,view:viewport};});
+      viewport.addEventListener("pointermove",event=>{if(!pointers.has(event.pointerId))return;pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,view:viewport});if(pointers.size>=2&&pinch){const [a,b]=Array.from(pointers.values()),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},rect=pinch.viewport.getBoundingClientRect(),dist=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));zoom=Math.max(1,Math.min(4,pinch.zoom*dist/pinch.distance));panX=mid.x-(rect.left+pinch.viewport.clientLeft)-pinch.contentX*zoom;panY=mid.y-(rect.top+pinch.viewport.clientTop)-pinch.contentY*zoom;clampPan();applyView();zoomReadout.textContent=Math.round(zoom*100)+"%";return;}if(touchCandidate&&touchCandidate.id===event.pointerId&&Math.hypot(event.clientX-touchCandidate.x,event.clientY-touchCandidate.y)>8)touchCandidate.moved=true;if(moveMode&&zoom>1&&touchCandidate){const rect=viewports[0].getBoundingClientRect();panX+=event.movementX||event.clientX-touchCandidate.x;panY+=event.movementY||event.clientY-touchCandidate.y;touchCandidate.x=event.clientX;touchCandidate.y=event.clientY;clampPan();applyView();}}
+      );
+      const end=event=>{const candidate=touchCandidate&&touchCandidate.id===event.pointerId?touchCandidate:null;pointers.delete(event.pointerId);if(pointers.size<2)pinch=null;if(event.type==="pointerup"&&candidate&&!candidate.moved&&!suppressTap){if(event.pointerType==="mouse"||d.editor)pick(viewport,event);else{const now=performance.now();if(now-lastTap<330){clearTimeout(tapTimer);tapTimer=0;setZoom(zoom>=2.5?1:Math.min(4,zoom+1),event.clientX,event.clientY,viewport);}else{lastTap=now;const point={clientX:event.clientX,clientY:event.clientY};tapTimer=setTimeout(()=>{tapTimer=0;pick(viewport,point);},330);}}}if(!pointers.size){touchCandidate=null;suppressTap=false;}};
+      viewport.addEventListener("pointerup",end);viewport.addEventListener("pointercancel",event=>{pointers.delete(event.pointerId);pinch=null;touchCandidate=null;suppressTap=false;});
+    });
+    const loadedImages=new Set();let failed=false;
+    const onLoad=image=>{if(failed||loadedImages.has(image))return;loadedImages.add(image);if(loadedImages.size<2)return;const [a,b]=images;if(a.naturalWidth!==b.naturalWidth||a.naturalHeight!==b.naturalHeight){failed=true;loading.className="dif-error";loading.textContent="Las dos imágenes deben tener el mismo tamaño para jugar.";return;}ratio=a.naturalHeight/a.naturalWidth;viewports.forEach(viewport=>viewport.style.aspectRatio="1 / "+ratio);contents.forEach(content=>content.style.height="100%");loading.remove();pair.hidden=false;loaded=true;
+      if(d.editor){status.hidden=true;progress.hidden=true;toolbar.replaceChildren();editorList=document.createElement("pre");editorList.className="dif-editor-list";box.append(editorList);button("Copiar todo",async()=>{try{await navigator.clipboard.writeText(editorList.textContent);}catch(e){toast("No se pudo copiar automáticamente 🙈");}});button("Borrar última",()=>{editorLines.pop();drawFound();editorList.textContent=editorLines.map(v=>`{ x: ${v.x.toFixed(1)}, y: ${v.y.toFixed(1)}, r: ${v.r}, nota: "" },`).join("\n");});button("Limpiar",()=>{editorLines=[];drawFound();if(editorList)editorList.textContent="";});return;}
+      try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&Array.isArray(saved.found)){saved.found.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<differences.length)found.add(i);});lives=Math.max(0,Math.min(lives,Number.isInteger(saved.lives)?saved.lives:lives));errors=Math.max(0,Number(saved.errors)||0);ended=!!saved.ended;won=!!saved.won;}}catch(e){}
+      drawState();if(ended)finalScreen();
+    };
+    images.forEach(image=>{image.onload=()=>onLoad(image);image.onerror=()=>{failed=true;loading.className="dif-error";loading.textContent="No pudimos cargar una de las imágenes del juego. Revisa que los dos archivos estén en la carpeta fotos.";};if(image.complete&&image.naturalWidth)onLoad(image);});
   } else if(t==="colorear"){
     const cols=Math.max(8,Math.min(60,Math.round(d.cols||28)));
     let colors=(Array.isArray(d.paleta)?d.paleta:[]).slice(0,12);

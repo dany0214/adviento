@@ -346,6 +346,30 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
           final: { titulo: "¡Somos nosotros! 💖", msg: `Te amooo ❤️` } },
 
 
+    // ---- DÍA 16: encuentra las diferencias ----
+    16: { tipo: "diferencias",
+          fotoA: "fotos/dia1.jpg",
+          fotoB: "fotos/dif16b.jpg",
+          msg: `¡Holaaa, pololo! Hoy toca encontrar las 10 diferencias entre estas dos imágenes 🔍 Tócalas en la imagen de abajo. ¡Ojo con los intentos! 👀`,
+          vidas: 5,
+          editor: false,
+          diferencias: [
+            { x: 23.0, y: 32.0, r: 8, nota: "Gorro rojo → verde" },
+            { x: 42.8, y: 71.0, r: 6, nota: "Moño verde → amarillo" },
+            { x: 23.0, y: 53.0, r: 7, nota: "Bufanda cambia de colores" },
+            { x: 84.5, y: 59.0, r: 6, nota: "95 → 99" },
+            { x: 42.0, y: 48.0, r: 5, nota: "Sin REC" },
+            { x: 62.0, y: 41.0, r: 4.5, nota: "Sin cascabel" },
+            { x: 77.0, y: 11.0, r: 4.5, nota: "Foco azul → rosa" },
+            { x: 88.5, y: 40.0, r: 4, nota: "Falta una estrella" },
+            { x: 64.0, y: 74.0, r: 4, nota: "Falta un copo de nieve" },
+            { x: 77.0, y: 62.0, r: 4, nota: "Punto de rueda azul → rojo" }
+          ],
+          premio: { emoji: "🏆", titulo: "¡Ojo de águila!", texto: "Por una tarde de abrazos y mimos ❤️" },
+          reto: { emoji: "🎭", titulo: "Reto de consolación", texto: "Imita a Rayo gritando ¡Ka-chow! y pide la revancha 😏" }
+        },
+
+
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
