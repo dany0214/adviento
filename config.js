@@ -6,7 +6,7 @@ const CONFIG = {
   para: "Oso",      // nombre de quien recibe el regalo
   de: "Tati",       // tu nombre
   year: 2026,
-  demo: true,      // true = abre todas las puertas (solo para probar)
+  demo: false,      // true = abre todas las puertas (solo para probar)
 
   puertas: {
 
@@ -377,7 +377,7 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
           polaroids: [
             { foto: "fotos/pol17_1.jpeg", frase: "Me eres mi persona Favorita", fecha: "4 de Marzo 2023" },
             { foto: "fotos/pol17_2.jpeg", frase: "Dia de museo", fecha: "27 de Julio de 2024" },
-            { foto: "fotos/pol17_3.jpeg", frase: "Los más pololos", fecha: "10 de Julio de 2026 " },
+            { foto: "fotos/pol17_3.jpeg", frase: "Los más pololos💖", fecha: "10 de Julio de 2026 " },
             { foto: "fotos/pol17_4.jpeg", frase: "La mejor pedida del mundo", fecha: "23 de Julio de 2026" },
             { foto: "fotos/pol17_5.jpeg", frase: "TE AMOOOO💖", fecha: "1 de Octubre" }
           ],
