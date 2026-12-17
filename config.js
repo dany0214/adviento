@@ -6,7 +6,7 @@ const CONFIG = {
   para: "Oso",      // nombre de quien recibe el regalo
   de: "Tati",       // tu nombre
   year: 2026,
-  demo: false,      // true = abre todas las puertas (solo para probar)
+  demo: true,      // true = abre todas las puertas (solo para probar)
 
   puertas: {
 
@@ -368,6 +368,21 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
           premio: { emoji: "🏆", titulo: "¡Ojo de águila!", texto: "Pololo te amoooo, eres muy listo ❤️" },
           reto: { emoji: "🎭", titulo: "Reto de consolación", texto: "Imita a Rayo gritando ¡Ka-chow! y pide la revancha 😏" }
         },
+
+    // ---- DÍA 17: polaroids para revelar y pegar en el corcho ----
+    17: { tipo: "polaroids",
+          msg: `¡Holaaa, pololo! Hoy te dejé una cámara instantánea 📸 Cada foto sale en blanco: agita el celular (o frota la pantalla) para revelarla y descubrir lo que escribí. Al final, pégalas en tu corcho 📌`,
+          agitaciones: 6,
+          tituloCorcho: "Nuestros recuerdos",
+          polaroids: [
+            { foto: "fotos/pol17_1.jpeg", frase: "Me eres mi persona Favorita", fecha: "4 de Marzo 2023" },
+            { foto: "fotos/pol17_2.jpeg", frase: "Dia de museo", fecha: "27 de Julio de 2024" },
+            { foto: "fotos/pol17_3.jpeg", frase: "Los más pololos", fecha: "10 de Julio de 2026 " },
+            { foto: "fotos/pol17_4.jpeg", frase: "La mejor pedida del mundo", fecha: "23 de Julio de 2026" },
+            { foto: "fotos/pol17_5.jpeg", frase: "TE AMOOOO💖", fecha: "1 de Octubre" }
+          ],
+          final: { titulo: "¡Nuestro corcho de recuerdos! 💖",
+                   msg: `Mira todo lo que hemos guardado y lo que nos falta por vivir ❤️` } },
 
 
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
