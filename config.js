@@ -425,6 +425,75 @@ Hay personas con las que el tiempo no se gasta: se comparte. ❤️‍🩹 ❤�
                    msg: `Sacaste los 6 bloques sin que se cayera. Esos mensajes, retos y vales son tuyos ❤️` } },
 
 
+    // ---- DÍA 19: consola secreta ----
+    19: { tipo: "consola",
+          usuario: "oso", host: "navidad",
+          msg: "¡Holaaa, pololo! Hoy encontraste una computadora secreta 💻 Explora sus carpetas y encuentra la contraseña para abrir mi carta 💖",
+          contrasena: "oso8mayo", pistas: 2,
+          modoHacker: true, traducciones: true, guiaPasoAPaso: true,
+          secretosTotal: 7,
+          chuleta: [
+            { cmd: "help", txt: "Ver la ayuda" },
+            { cmd: "ls", txt: "Ver archivos y carpetas" },
+            { cmd: "ls -a", txt: "Ver también lo escondido" },
+            { cmd: "cd secretos", txt: "Entrar a secretos" },
+            { cmd: "cd ..", txt: "Volver a la carpeta anterior" },
+            { cmd: "pwd", txt: "Ver dónde estás" },
+            { cmd: "cat README.txt", txt: "Leer la bienvenida" },
+            { cmd: "scan", txt: "Buscar cosas escondidas" },
+            { cmd: "status", txt: "Ver tu progreso" },
+            { cmd: "unlock", txt: "Abrir la carta con contraseña" }
+          ],
+          archivos: {
+            "README.txt": "Bienvenido, Oso.\nEsta computadora no guarda archivos: guarda pedacitos de lo mucho que te quiero.\nEscribe 'help' para empezar.\nMi carta final tiene candado 🔒. La contraseña está escondida en las carpetas.",
+            recuerdos: {
+              "primera_cita.txt": "El café, los nervios y yo sin saber qué decir. Y aun así, supe que quería quedarme a conocerte.",
+              "risa.log": "Archivo dañado por exceso de ternura: tu risa de pillo. No se puede reproducir sin que me enamore otra vez 🥹",
+              "fotos.zip": "ERROR: archivo demasiado bonito para descomprimirse 💘"
+            },
+            secretos: {
+              "pista1.txt": "La contraseña empieza con el apodo que solo yo uso para ti ",
+              "pista2.txt": "Sigue con la fecha en la que me dijiste que sí: todo pegado, sin espacios.",
+              "diario.txt": "Querido Oso: no sé cómo explicar lo feliz que me haces. Contigo todo se siente como en casa.",
+              ".oculto.txt": { oculto: true, texto: "Si encontraste este archivo es porque me buscas hasta en lo escondido. Pues aquí estoy, Oso: soy tuya y lo seguiré siendo." }
+            }
+          },
+          comandosSecretos: [
+            { cmd: "sudo te-amo", facil: "te amo", respuesta: ["[sudo] contraseña para oso: ********", "Acceso concedido ❤️", "Te amo, Oso. Hoy, mañana y todos los días."], secreto: true },
+            { cmd: "sudo rm -rf tristeza", facil: "tristeza", respuesta: ["Eliminando tristeza... 100%", "Listo. En esta computadora solo caben abrazos y cosas bonitas 🌈"], secreto: true },
+            { cmd: "ping tati", facil: "tati", respuesta: ["PING tati: 56 bytes", "respuesta de tati: tiempo=0ms (siempre estoy cerca de ti)", "0% paquetes perdidos, 100% amor"], secreto: true },
+            { cmd: "hack", facil: "corazon", respuesta: ["Hackeando el corazón de Oso...", "[████████████] 100%", "Error: ya estaba conquistado desde hace mucho tiempo 💖"], secreto: true },
+            { cmd: "uvas", facil: "uvas", respuesta: ["🍇 Pequeñas, dulces y mis favoritas...", "Aunque tú eres lo más dulce que tengo."], secreto: true },
+            { cmd: "sushi", facil: "sushi", respuesta: ["🍣 Contigo hasta lo más sencillo se vuelve especial.", "Gracias por hacer que todo sepa mejor."], secreto: true }
+          ],
+          pistasSecretos: [
+            { archivo: "README.txt", palabra: "te amo", pista: "💖 ¿Quieres decirme algo bonito? Escribe «te amo»." },
+            { archivo: "recuerdos/primera_cita.txt", palabra: "tristeza", pista: "🌈 Aquí no queremos días tristes. Escribe «tristeza»." },
+            { archivo: "recuerdos/risa.log", palabra: "tati", pista: "💌 ¿Quieres saber si estoy cerca? Escribe «tati»." },
+            { archivo: "recuerdos/fotos.zip", palabra: "corazon", pista: "💘 Hay otro archivo especial. Escribe «corazon»." },
+            { archivo: "secretos/diario.txt", palabra: "uvas", pista: "🍇 Hay una sorpresa dulce. Escribe «uvas»." },
+            { archivo: "secretos/pista2.txt", palabra: "sushi", pista: "🍣 Otra sorpresa te espera. Escribe «sushi»." }
+          ],
+          mensajesContrasenaIncorrecta: [
+            "ACCESO DENEGADO 🚫 ...pero tú siempre tienes acceso a mi corazón.",
+            "Contraseña incorrecta 🙈 Tranquilo, tengo todo el tiempo del mundo para ti.",
+            "No es esa, pero me encanta verte intentarlo 💕",
+            "Casi, pololo. Mira otra vez las dos pistas: están en la carpeta secretos.",
+            "Error 404: contraseña no encontrada. Amor: encontrado al 100%.",
+            "Sigue intentando, Oso. Yo aquí te espero con todo el cariño."
+          ],
+          carta: { titulo: "Carta desbloqueada 💌",
+                   msg: `Oso:
+
+Si llegaste hasta aquí es porque te tomaste el tiempo de buscar cada pista, y eso dice mucho de ti: eres paciente, curioso y tienes un corazón enorme.
+
+No sé en qué momento pasó, pero un día te volviste mi persona favorita. Me encanta tu risa, tus abrazos, tus ocurrencias y esa manera tuya de hacer que todo se sienta tranquilo. Contigo aprendí que el amor puede ser divertido, tierno y seguro al mismo tiempo.
+
+Esta es nuestra primera Navidad juntos y me hace muy feliz compartirla contigo. Ojalá vengan muchas más, y que en todas sigamos eligiéndonos.
+
+Te amo mucho, pololo ❤️
+Tati` },
+          final: { titulo: "¡Hackeaste mi corazón! 💖", msg: "Y no pienso arreglarlo nunca ❤️" } },
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
