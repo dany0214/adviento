@@ -494,6 +494,33 @@ Esta es nuestra primera Navidad juntos y me hace muy feliz compartirla contigo. 
 Te amo mucho, pololo ❤️
 Tati` },
           final: { titulo: "¡Hackeaste mi corazón! 💖", msg: "Y no pienso arreglarlo nunca ❤️" } },
+    // ---- DÍA 20: billar de corazones ----
+    20: { tipo: "billar",
+          msg: "¡Holaaa, pololo! Hoy toca billar de corazones 🎱 Arrastra hacia atrás para apuntar, suelta para tirar y mete los 6 corazones en las troneras. Ojo: el corazón dorado va al final 💛",
+          corazones: [
+            { color: "#e63946", frase: "Me encanta cómo me abrazas." },
+            { color: "#ff6fa5", frase: "Contigo aprendí que el amor también puede ser divertido." },
+            { color: "#c77dff", frase: "Tu risa es mi sonido favorito." },
+            { color: "#ff9f68", frase: "Gracias por hacerme sentir en casa." },
+            { color: "#7a1230", frase: "Me haces querer ser mejor cada día." },
+            { color: "#f4c542", dorado: true, frase: "Eres mi persona favorita, hoy y siempre." }
+          ],
+          mensajeDorado: "Ese corazón es el más importante: guárdalo para el final 💛",
+          mensajeBlanca: ["¡Se fue la bola blanca! 🙈 Te la regreso", "Uy, esa tronera tenía hambre de bolas blancas 😂"],
+          guia: "corta", radioTroneras: 1.45, friccion: 1.0, ayudaTrasTiros: 16, modoPrueba: false,
+          carta: { titulo: "Carta desbloqueada 💌",
+                   msg: `Oso:
+
+Cada corazón que metiste es una razón por la que te quiero, pero tengo muchísimas más y no cabrían en una mesa de billar.
+
+Gracias por tu paciencia, por tu risa, por tus abrazos y por hacer que me sienta tan querida. Contigo todo es más bonito y más sencillo.
+
+Esta Navidad solo quiero que sepas que eres lo mejor que me ha pasado este año.
+
+Te amo mucho, pololo ❤️
+Tati` },
+          final: { titulo: "¡Todos los corazones son tuyos! 💖", msg: "Y el mío también, desde hace mucho ❤️" } },
+
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
