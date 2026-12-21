@@ -521,6 +521,50 @@ Te amo mucho, pololo ❤️
 Tati` },
           final: { titulo: "¡Todos los corazones son tuyos! 💖", msg: "Y el mío también, desde hace mucho ❤️" } },
 
+    // ---- DÍA 21: osito de cariño ----
+    21: { tipo: "osito", nombre: "Osito",
+          msg: "Hoy te presento a un osito muy elegante que necesita muchísimo cariño 🧸 Dale abrazos, aliméntalo con corazones, arrópalo y hazle cosquillas hasta llenar todas sus barras de cariño. Cuando estén llenas, tiene algo para ti 💌",
+          imagenes: {
+            base: "fotos/oso21/base.png", feliz: "fotos/oso21/feliz.png", enojado: "fotos/oso21/enojado.png",
+            impaciente: "fotos/oso21/impaciente.png", dormido: "fotos/oso21/dormido.png", comiendo: "fotos/oso21/comiendo.png",
+            riendo: "fotos/oso21/riendo.png", abrazo: "fotos/oso21/abrazo.png", carta: "fotos/oso21/carta.png",
+            enamorado: "fotos/oso21/enamorado.png", sorprendido: "fotos/oso21/sorprendido.png", triste: "fotos/oso21/triste.png"
+          },
+          metas: { abrazos: 8, comida: 6, sueno: 6, risas: 12 },
+          frases: {
+            abrazos: "No puedo creer que pase 5 años sin tus abrazos porque no me imagino sin ellos 🤗",
+            comida: "Me encanta probar nuevas cosas contigo 💗",
+            sueno: "Ya no quiero verte en mis sueños, quiero que estes junto a mi 🌙",
+            risas: "Me encanta tu risa de pillo 😄"
+          },
+          dialogos: {
+            base: ["¿Me das un poquito de cariño? 🥺", "Estoy listo para que me consientas 💕"],
+            sorprendido: ["¡Oh! ¿Eres tú? Te estaba esperando 😲💕"],
+            feliz: ["¡Qué feliz me haces! 💕", "Contigo todo es bonito 🌸"],
+            enamorado: ["Creo que me estoy enamorando más 😍", "Mi corazón hizo ¡pum! 💗"],
+            abrazo: ["Un abrazo más, por favor 🤗"],
+            comiendo: ["Ñam ñam… los corazones saben a cariño 💗"],
+            riendo: ["¡Jajaja! ¡Cosquillas no! 😂", "Me duele la pancita de tanta risa 😆"],
+            dormido: ["Zzz… contigo hasta los sueños son bonitos 🌙"],
+            impaciente: ["¿Ya vas a venir? ⌚ Te estoy esperando…", "Mi reloj dice que ya es hora de mimos 🕰️"],
+            triste: ["¿Te olvidaste de mí? 🥺", "Me siento solito sin ti…"],
+            enojado: ["¡Hmph! Estoy enojado porque me tienes olvidado 😤💗", "No estoy enojado de verdad… solo te extraño 🥺"]
+          },
+          tiempos: { impaciente: 15, triste: 30, enojado: 45 },
+          carta: { titulo: "Una carta para ti 💌",
+                   msg: `Oso:
+
+Cuidar a este osito me recordó lo bonito que es cuidarte a ti. Quise que fuera elegante, pero con un corazón enorme, como tú.
+
+Gracias por dejarte querer, por tus abrazos, por tu risa y por hacerme sentir tan especial. Eres todo que me hace feliz .
+
+Eres mi oso favorito del mundo entero, y ojalá siempre podamos cuidarnos así.
+
+Te amo mucho, pololo ❤️
+Tati` },
+          final: { titulo: "¡Barras de cariño al 100%! 💖", msg: "Ahora sabes lo que se siente: así de lleno está mi corazón contigo ❤️" },
+          modoPrueba: false },
+
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },

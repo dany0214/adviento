@@ -576,6 +576,63 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 @media(prefers-reduced-motion:reduce){.b20-power i{transition:none}}
 @media(prefers-reduced-motion:reduce){.card .b20-wrap button.b20-envelope,.b20-envelope::before,.b20-envelope::after,.b20-rise{animation:none}}
 @media(prefers-reduced-motion:reduce){.b20-point{animation:none}}
+/* Día 21 · osito de cariño */
+.o21-wrap{width:100%;max-width:440px;margin:12px auto;color:var(--wine);font:600 14px/1.4 Figtree,system-ui}
+.o21-wrap *{box-sizing:border-box}
+.o21-wrap [hidden]{display:none!important}
+.o21-meters,.o21-tools,.o21-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.o21-meter{padding:7px 9px;border:1px solid #b9896355;border-radius:11px;background:#fff5e7}
+.o21-meter b{display:flex;justify-content:space-between;gap:4px;font-size:12px}
+.o21-track{height:8px;background:#e7d4ce;border-radius:9px;overflow:hidden;margin-top:5px}
+.o21-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:9px;transition:width .3s}
+.o21-meter.o21-full{box-shadow:0 0 8px #e1b34c88;border-color:var(--gold2)}
+.o21-scene{position:relative;isolation:isolate;overflow:hidden;margin:10px 0 8px;height:clamp(270px,75vw,355px);border:2px solid var(--gold2);border-radius:16px;background:linear-gradient(#e9b994,#f8dec1 70%);transition:background .7s;touch-action:none;user-select:none}
+.o21-wall,.o21-floor,.o21-window,.o21-tree,.o21-rug,.o21-night-sky{position:absolute;pointer-events:none}
+.o21-wall{inset:0 0 27%;background:repeating-linear-gradient(90deg,transparent 0 30px,#b77e5a16 31px 32px)}
+.o21-floor{inset:73% 0 0;background:repeating-linear-gradient(0deg,#a56c44 0 1px,transparent 2px 16px),repeating-linear-gradient(100deg,#bd865c 0 28px,#d39c6e 29px 58px);border-top:3px solid #a3714d}
+.o21-window{top:12%;left:5%;width:28%;height:34%;border:5px solid #925b38;border-radius:9px 9px 3px 3px;background:linear-gradient(#8bb8d6,#d6e9f4);overflow:hidden;box-shadow:0 3px 6px #76432666}
+.o21-window::before{content:"";position:absolute;inset:-100% 0 0;background-image:radial-gradient(white 1.6px,transparent 2px),radial-gradient(white 1px,transparent 1.6px);background-size:17px 23px,23px 19px;animation:o21-snow 9s linear infinite}
+.o21-window::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#925b38 48% 53%,transparent 54%),linear-gradient(0deg,transparent 48%,#925b38 49% 54%,transparent 55%)}
+@keyframes o21-snow{to{transform:translateY(50%)}}
+.o21-tree{right:3%;bottom:25%;width:23%;height:42%;background:radial-gradient(circle at 50% 18%,#ffe184 0 3%,transparent 4%),radial-gradient(circle at 30% 52%,#ff6a76 0 3%,transparent 4%),radial-gradient(circle at 70% 67%,#ffe184 0 4%,transparent 5%),radial-gradient(circle at 45% 80%,#81d8ff 0 3%,transparent 4%),linear-gradient(110deg,#3a945a,#165739);clip-path:polygon(50% 0,73% 30%,64% 30%,87% 56%,75% 56%,100% 90%,58% 90%,58% 100%,42% 100%,42% 90%,0 90%,25% 56%,13% 56%,36% 30%,27% 30%)}
+.o21-tree::after{content:"";position:absolute;inset:0;background:#ffe687;opacity:0;clip-path:polygon(50% 15%,55% 18%,50% 22%,45% 18%,50% 15%,30% 49%,36% 53%,30% 57%,24% 53%,30% 49%,70% 68%,76% 72%,70% 76%,64% 72%);animation:o21-lights 1.6s ease-in-out infinite alternate}
+@keyframes o21-lights{to{opacity:.85}}
+.o21-rug{bottom:3%;left:13%;width:74%;height:15%;border-radius:50%;background:repeating-radial-gradient(ellipse,#a53b4b 0 7px,#d17867 8px 12px,#e5b67a 13px 15px);box-shadow:0 3px 3px #69412577}
+.o21-bear{position:absolute;z-index:2;left:19%;width:62%;height:65%;bottom:9%;touch-action:none;cursor:pointer;outline-offset:-3px}
+.o21-bear::before{content:"";position:absolute;bottom:1%;left:24%;width:52%;height:5%;border-radius:50%;background:#462a1f66;filter:blur(3px)}
+.o21-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(65px,25vw,125px)}
+.o21-wrap .o21-bear img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center bottom;margin:0;border-radius:0;opacity:0;transition:opacity .15s;transform-origin:center bottom}
+.o21-wrap .o21-bear img.o21-active{opacity:1;animation:o21-breathe 3s ease-in-out infinite alternate}
+@keyframes o21-breathe{to{transform:scaleY(1.02)}}
+.o21-bubble{position:absolute;z-index:4;top:5%;left:35%;right:3%;padding:7px 9px;border:1px solid var(--gold2);border-radius:12px;background:#fff8ebed;color:var(--wine);font-size:12px;text-align:center;pointer-events:none}
+.o21-night-sky{inset:0;z-index:1;background:linear-gradient(#192445a8,#30264180);opacity:0;transition:opacity .7s}
+.o21-night .o21-night-sky{opacity:1}
+.o21-moon{position:absolute;left:9%;top:15%;color:#ffdf8f;font-size:22px;text-shadow:0 0 10px #ffe898}
+.o21-blanket{position:absolute;z-index:3;left:24%;width:52%;bottom:8%;height:35%;border:3px solid var(--gold2);border-radius:15px 15px 8px 8px;background:repeating-linear-gradient(45deg,#fff0d3 0 10px,#b8414e 11px 14px,#fff0d3 15px 24px);box-shadow:0 3px 6px #563b3566;touch-action:none;cursor:ns-resize}
+.o21-blanket span{position:absolute;top:0;left:30%;width:40%;height:14px;background:#dcb45b;border-radius:8px;color:#51301e;text-align:center;font-size:10px}
+.o21-zzz{position:absolute;z-index:4;left:68%;top:28%;color:#fff5ce;font-size:20px;pointer-events:none;animation:o21-float 2s ease-in-out infinite}
+@keyframes o21-float{50%{transform:translateY(-7px);opacity:.65}}
+.o21-tools{margin-top:8px}.card .o21-wrap button.o21-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;padding:7px 9px;border:1px solid #9a61744d;border-radius:11px;background:#fff6e8;color:var(--wine);font:800 14px/1.25 Figtree,system-ui;cursor:pointer;text-align:center}
+.card .o21-wrap button.o21-btn:focus-visible,.o21-bear:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.card .o21-wrap button.o21-btn.o21-selected{border:2px solid var(--gold2);background:#ffe7ac}
+.o21-instruction,.o21-label{margin:7px 0!important;text-align:center;font:700 13px/1.4 Figtree,system-ui!important;color:var(--wine)}
+.o21-tray,.o21-footer{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:6px 0}
+.card .o21-wrap button.o21-heart{font-size:22px;min-width:48px;touch-action:none}
+.o21-drag{position:fixed;z-index:10000;pointer-events:none;font-size:29px;transform:translate(-50%,-50%)}
+.o21-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card .o21-wrap button.o21-slot{min-height:40px;font-size:19px}
+.o21-note,.o21-letter,.o21-result,.o21-test{padding:11px;border:1px solid var(--gold2);border-radius:12px;background:#fff3da;color:var(--wine);margin:8px 0}
+.o21-note,.o21-test{text-align:center;font-weight:700}.o21-test{background:var(--wine);color:var(--cream)}
+.o21-letter h3,.o21-result h3{margin:0;font:700 22px/1.2 Fraunces,serif}
+.o21-letter p{white-space:pre-wrap;font-size:16px;overflow-wrap:anywhere}
+.o21-result{text-align:center}.o21-result ul{text-align:left;padding-left:20px}
+.o21-particle{position:absolute;z-index:6;pointer-events:none;animation:o21-rise 1s ease-out forwards;font-size:18px}
+@keyframes o21-rise{to{transform:translateY(-65px) scale(.7);opacity:0}}
+.o21-squish{animation:o21-squish .35s ease!important}
+@keyframes o21-squish{50%{transform:scale(.94,1.02)}}
+.o21-loading{text-align:center;padding:10px;font-weight:700}
+.o21-paused *,.o21-paused *::before,.o21-paused *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.o21-wrap *,.o21-wrap *::before,.o21-wrap *::after{animation:none!important;transition:none!important}.o21-particle{display:none}.o21-window::before{animation:none}}
 /* Día 19 · terminal hacker */
 .c19-wrap{width:100%;max-width:440px;min-width:0;margin:10px auto;color:var(--ink);font:600 14px/1.4 Figtree,system-ui;overflow-wrap:anywhere}
 .c19-wrap *{box-sizing:border-box}
@@ -716,6 +773,7 @@ function openDoor(n){
   kick.textContent = {carta:"Una carta para ti", imagen:"Una imagen para ti", cancion:"Una canción para ti", casete:"Un casete para ti", trivia:"Un juego para ti", memorama:"Un juego para ti", rompecabezas:"Un juego para ti", escape:"Un juego para ti", aniversario:"Un regalo de aniversario", loteria:"Un juego para ti", ahorcado:"Un juego para ti", crucigrama:"Un juego para ti", wrapped:"Un regalo para ti", linterna:"Un juego para ti", carrera:"Un juego para ti", veintiuno:"Un juego para ti", colorear:"Un juego para ti", diferencias:"Un juego para ti", polaroids:"Una cámara instantánea", jenga:"Jenga de mensajes", jenga3d:"Jenga 3D de mensajes"}[t] || "";
   if(t==="consola") kick.textContent="La computadora secreta";
   if(t==="billar") kick.textContent="Billar de corazones";
+  if(t==="osito") kick.textContent="Un osito para ti";
   card.append(num, kick);
   // El tablero puede tardar en preparar su imagen; abre ya el diálogo para que
   // la puerta responda al toque aunque el navegador tarde en procesar el canvas.
@@ -1578,6 +1636,11 @@ function openDoor(n){
     };
     let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
     if(saved==="1") result(true,null,bestT,true); else start();
+  } else if(t==="osito"){
+    if(d.msg) card.append(txt("pie",d.msg));
+    const wrap=document.createElement("div");wrap.className="o21-wrap";card.append(wrap);
+    import("./osito21.js").then(m=>{if(dialog.open&&wrap.isConnected)m.montarOsito21(wrap,d,dialog);})
+      .catch(()=>{if(wrap.isConnected)wrap.textContent="No se pudo abrir el osito. Cierra y vuelve a intentar.";});
   } else if(t==="billar"){
     if(d.msg) card.append(txt("pie",d.msg));
     const wrap=document.createElement("div");wrap.className="b20-wrap";card.append(wrap);
