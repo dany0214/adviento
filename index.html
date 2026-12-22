@@ -576,6 +576,55 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 @media(prefers-reduced-motion:reduce){.b20-power i{transition:none}}
 @media(prefers-reduced-motion:reduce){.card .b20-wrap button.b20-envelope,.b20-envelope::before,.b20-envelope::after,.b20-rise{animation:none}}
 @media(prefers-reduced-motion:reduce){.b20-point{animation:none}}
+/* Día 22 · tragamonedas del amor */
+.s22-wrap{width:100%;max-width:440px;margin:12px auto;color:var(--wine);font:600 14px/1.4 Figtree,system-ui}
+.s22-wrap *{box-sizing:border-box}.s22-wrap [hidden]{display:none!important}
+.s22-machine{position:relative;padding:12px 43px 12px 10px;border:2px solid var(--gold2);border-radius:20px;background:linear-gradient(145deg,#a32b4d,var(--wine) 55%,#500d29);box-shadow:inset 0 0 0 3px #c49a55,0 5px 14px #420d2544}
+.s22-sign{position:relative;text-align:center;padding:9px 5px;margin-bottom:9px;border:2px solid var(--gold);border-radius:12px;background:#4e1027;color:#ffe29a;font:800 clamp(16px,5vw,24px)/1.2 Fraunces,serif;text-shadow:0 0 9px #ffbf5b99}
+.s22-lights{display:flex;justify-content:space-around;gap:3px;padding:2px 3px}
+.s22-lights i{width:7px;height:7px;border-radius:50%;background:#ffe38a;box-shadow:0 0 6px #ffc650;animation:s22-light 1s ease-in-out infinite alternate}
+.s22-lights i:nth-child(2n){animation-delay:.5s}
+@keyframes s22-light{to{opacity:.4;box-shadow:none}}
+.s22-window{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border:2px solid var(--gold);border-radius:13px;background:#491127;overflow:hidden}
+.s22-reel{height:138px;overflow:hidden;border-radius:7px;background:linear-gradient(#e1bd8c,#fff8e9 33%,#fff8e9 67%,#e1bd8c);position:relative}
+.s22-track{width:100%;will-change:transform}
+.s22-cell{height:46px;display:grid;place-items:center;font-size:clamp(23px,8vw,37px);line-height:1}
+.s22-window::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#fff5,transparent 35%,transparent 70%,#fff3)}
+.s22-payline{position:absolute;z-index:2;top:calc(50% - 23px);height:46px;left:2px;right:2px;border:2px solid #d39c35;border-radius:7px;pointer-events:none;box-shadow:0 0 5px #ffce6680}
+.s22-spin .s22-reel{filter:blur(.7px)}
+.s22-hit .s22-cell.s22-match{animation:s22-bounce .55s ease-in-out 2;filter:drop-shadow(0 0 5px #e9a62b)}
+.s22-stop .s22-track{animation:s22-stop .28s ease-out}
+@keyframes s22-stop{0%{transform:translateY(calc(var(--s22-y) + 4px))}55%{transform:translateY(calc(var(--s22-y) - 3px))}100%{transform:translateY(var(--s22-y))}}
+@keyframes s22-bounce{50%{transform:scale(1.13)}}
+.s22-lever{position:absolute;right:7px;top:34%;width:30px;height:95px;touch-action:none;cursor:grab;user-select:none}
+.s22-lever::before{content:"";position:absolute;top:20px;bottom:8px;left:12px;width:7px;border-radius:7px;background:linear-gradient(90deg,#956326,#ffe39a,#a67431)}
+.s22-ball{position:absolute;left:2px;top:0;width:27px;height:27px;border:2px solid #f5ce6c;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ff9992,var(--red) 55%,#74132d);box-shadow:0 3px 5px #35101c88;transform:translateY(var(--s22-pull,0px))}
+.s22-lever:focus-visible,.s22-wrap button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.s22-lever.s22-return .s22-ball{transition:transform .35s cubic-bezier(.2,1.6,.5,1)}
+.s22-jackpot .s22-machine{box-shadow:0 0 24px #ffd45c,inset 0 0 0 3px #e5bc68}
+.s22-count{text-align:center;margin:10px 0 4px;font-weight:800;color:#ffe7af}
+.s22-hearts,.s22-actions,.s22-history{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.s22-hearts span{font-size:17px}.s22-hearts .s22-used{opacity:.25;filter:grayscale(1)}
+.s22-actions{margin:9px 0}
+.card .s22-wrap button.s22-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid var(--gold2);border-radius:11px;background:var(--cream);color:var(--wine);font:800 14px/1.25 Figtree,system-ui;text-align:center;cursor:pointer}
+.card .s22-wrap button.s22-primary{background:var(--red);color:white;border-color:var(--red);font-size:18px;min-height:48px;flex:1}
+.card .s22-wrap button.s22-btn:disabled{opacity:.55;cursor:default}
+.card .s22-wrap button.s22-slot{width:37px;height:37px;min-height:37px;padding:0;border-radius:50%}
+.s22-panel,.s22-message,.s22-letter,.s22-result,.s22-test{padding:11px;border:1px solid var(--gold2);border-radius:12px;background:#fff3da;color:var(--wine);margin:8px 0}
+.s22-message,.s22-result,.s22-test{text-align:center;font-weight:700}
+.s22-test{background:var(--wine);color:var(--cream)}
+.s22-panel table{width:100%;border-collapse:collapse;font-size:12px;overflow-wrap:anywhere}
+.s22-panel td,.s22-panel th{padding:6px 3px;border-bottom:1px solid #b9956055;text-align:left;vertical-align:top}
+.s22-label{text-align:center;font-weight:800;margin:9px 0 4px}
+.s22-letter h3,.s22-result h3{font:700 22px/1.25 Fraunces,serif;margin:0}
+.s22-letter p{font:600 16px/1.5 Fraunces,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.s22-envelope{display:inline-block;font-size:35px;animation:s22-envelope .7s ease-out}
+@keyframes s22-envelope{from{transform:translateY(12px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.s22-rain{position:relative;overflow:visible;pointer-events:none}
+.s22-float{position:absolute;z-index:5;pointer-events:none;font-size:20px;animation:s22-float 1.2s ease-out forwards}
+@keyframes s22-float{to{transform:translateY(95px) rotate(25deg);opacity:0}}
+.s22-paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.s22-wrap *,.s22-wrap *::before,.s22-wrap *::after{animation:none!important;transition:none!important}.s22-spin .s22-reel{filter:none}}
 /* Día 21 · osito de cariño */
 .o21-wrap{width:100%;max-width:440px;margin:12px auto;color:var(--wine);font:600 14px/1.4 Figtree,system-ui}
 .o21-wrap *{box-sizing:border-box}
@@ -774,6 +823,7 @@ function openDoor(n){
   if(t==="consola") kick.textContent="La computadora secreta";
   if(t==="billar") kick.textContent="Billar de corazones";
   if(t==="osito") kick.textContent="Un osito para ti";
+  if(t==="tragamonedas") kick.textContent=d.titulo||"Tragamonedas del amor";
   card.append(num, kick);
   // El tablero puede tardar en preparar su imagen; abre ya el diálogo para que
   // la puerta responda al toque aunque el navegador tarde en procesar el canvas.
@@ -1636,6 +1686,11 @@ function openDoor(n){
     };
     let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
     if(saved==="1") result(true,null,bestT,true); else start();
+  } else if(t==="tragamonedas"){
+    if(d.msg) card.append(txt("pie",d.msg));
+    const wrap=document.createElement("div");wrap.className="s22-wrap";card.append(wrap);
+    import("./tragamonedas22.js").then(m=>{if(dialog.open&&wrap.isConnected)m.montarTragamonedas22(wrap,d,dialog);})
+      .catch(()=>{if(wrap.isConnected)wrap.textContent="No se pudo abrir la máquina. Cierra y vuelve a intentar.";});
   } else if(t==="osito"){
     if(d.msg) card.append(txt("pie",d.msg));
     const wrap=document.createElement("div");wrap.className="o21-wrap";card.append(wrap);

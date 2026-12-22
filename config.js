@@ -565,6 +565,42 @@ Tati` },
           final: { titulo: "¡Barras de cariño al 100%! 💖", msg: "Ahora sabes lo que se siente: así de lleno está mi corazón contigo ❤️" },
           modoPrueba: false },
 
+    // ---- DÍA 22: tragamonedas del amor ----
+    22: { tipo: "tragamonedas", titulo: "Tragamonedas del amor",
+          msg: `OSOOO hermoso, Hoy encontraste una máquina muy especial 🎰 Tienes 7 jaladas de amor: jala la palanca y descubre qué te dice cada combinación. Aquí siempre se gana mi amor hermnoso💕`,
+          tiros: 7, modoSuerte: "garantizada",
+          plan: { 3: "triple", 5: "triple", 7: "jackpot" },
+          simbolos: [
+            { emoji: "😘", nombre: "Beso", peso: 3, triple: "¡Triple beso! 😘😘😘 Tienes besos para toda la vida.", doble: "Dos besos 😘😘 y el tercero va en camino." },
+            { emoji: "🤗", nombre: "Abrazo", peso: 3, triple: "¡Triple abrazo! 🤗🤗🤗 Tus abrazos son mi lugar favorito.", doble: "Dos abrazos 🤗🤗 y uno más cuando nos veamos." },
+            { emoji: "💗", nombre: "Corazón", peso: 3, triple: "¡Tres corazones! 💗💗💗 El mío ya es tuyo.", doble: "Dos corazones 💗💗 y el tercero es el tuyo." },
+            { emoji: "🧸", nombre: "Oso", peso: 2, triple: "¡Tres ositos! 🧸🧸🧸 Eres mi oso favorito del mundo entero.", doble: "Dos ositos 🧸🧸 buscando al tercero: ¡tú!" },
+            { emoji: "🎄", nombre: "Navidad", peso: 2, triple: "¡Navidad triple! 🎄🎄🎄 Esta Navidad contigo es la mejor.", doble: "Dos arbolitos 🎄🎄 llenos de luces y de ganas de estar contigo." },
+            { emoji: "⭐", nombre: "Estrella", peso: 2, triple: "¡Tres estrellas! ⭐⭐⭐ Eres la más brillante de mi cielo.", doble: "Dos estrellas ⭐⭐ pidiendo un deseo contigo." }
+          ],
+          jackpot: { emoji: "💌", nombre: "Carta", mensaje: "¡¡JACKPOT DE AMOR!! 💌💌💌 Te llegó una carta para ti." },
+          sinCombo: [
+            "No salió combo, pero tú siempre ganas mi corazón 💕",
+            "Casi… pero igual te quiero muchísimo 🥰",
+            "Esta vez no hubo combo pero te adoro",
+            "Cada jalada contigo es un buen momento ✨",
+            "No coincidió nada, pero yo sí coincido contigo en todo 💞",
+            "Sigue intentando, que el amor llega 💗"
+          ],
+          carta: { titulo: "Carta desbloqueada 💌",
+                   msg: `Oso:
+
+La verdad es que la mejor suerte que he tenido fue encontrarte. Y no necesité jalar ninguna palanca para eso.
+
+Gracias por cada abrazo, cada beso, cada risa y cada momento que hacen que mis días sean más bonitos. Contigo todo se siente más ligero y más mío.
+
+Esta Navidad solo quiero que sepas que te quiero muchísimo, y que te voy a seguir eligiendo siempre.
+
+Te amo, pololo ❤️
+Tati` },
+          final: { titulo: "¡Jackpot de amor! 💖", msg: "El premio eres tú, y no lo cambio por nada ❤️" },
+          modoPrueba: false },
+
     // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
 
     // 24: { tipo: "carta", msg: `El gran día…` },
