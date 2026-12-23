@@ -601,7 +601,66 @@ Tati` },
           final: { titulo: "¡Jackpot de amor! 💖", msg: "El premio eres tú, y no lo cambio por nada ❤️" },
           modoPrueba: false },
 
-    // 12: { tipo: "imagen", foto: "fotos/dia12.jpg", msg: "Pie de foto (opcional)" },
+    // ---- DÍA 23: teatro de marionetas ----
+    23: { tipo: "teatro", titulo: "Oso y Tati: una historia de amor",
+          msg: `🎭 Hoy te preparé una función de teatro con un osito elegante, una ratoncita muy dulce… y nosotros. Abre el telón y ayúdame a contar nuestra historia 💖`,
+          escala: { oso: 1, raton: .8, lego: 1.15 },
+          actos: [
+            { titulo: "Acto 1 · Una tarde en el café", escenario: "cafe", lineas: [
+              { personaje: "narrador", texto: "Había una vez una ratoncita muy dulce que atendía un cafecito en el pueblo ☕" },
+              { entra: "raton", pose: "delantal", nombre: "Tati", texto: "Hoy el café huele más rico que nunca… algo bonito va a pasar." },
+              { entra: "oso", pose: "sorprendido", personaje: "narrador", texto: "Y esa tarde entró un oso muy elegante, con sombrero de copa y el corazón hecho nudo." },
+              { personaje: "raton", nombre: "Tati", pose: "saludando", texto: "¡Bienvenido! ¿Qué te puedo servir?" },
+              { eleccion: { personaje: "oso", nombre: "Oso", pregunta: "¿Qué le responde Oso?", opciones: [
+                { texto: "Vine por algo calientito… y creo que también por ti.", pose: "enamorado", respuesta: { personaje: "raton", nombre: "Tati", pose: "feliz", texto: "¡Jiji! Qué directo… me gusta 💕" } },
+                { texto: "Hola… es que me dio nervio y no sabía cómo empezar.", pose: "triste", respuesta: { personaje: "raton", nombre: "Tati", pose: "saludando", texto: "Tranquilo, a mí también me dan nervios. Me alegra que vinieras." } },
+                { texto: "Vine a conocerte: dicen que aquí está la mejor sonrisa del pueblo.", pose: "feliz", respuesta: { personaje: "raton", nombre: "Tati", pose: "feliz", texto: "¡Ay, me vas a hacer sonrojar! 😊" } }
+              ] } },
+              { personaje: "narrador", texto: "Entre nervios y risas, la tarde se fue volando." },
+              { eleccion: { personaje: "oso", nombre: "Oso", pregunta: "¿Qué le dice Oso antes de irse?", opciones: [
+                { texto: "¿Puedo quedarme un ratito más? Contigo se me pasa el tiempo volando.", pose: "enamorado", respuesta: { personaje: "raton", nombre: "Tati", pose: "estandar", texto: "Siempre hay un lugar para ti en esta mesa." } },
+                { texto: "Prometo no hacer ruido… bueno, quizá me ría muchísimo.", pose: "riendo", respuesta: { personaje: "raton", nombre: "Tati", pose: "feliz", texto: "¡Pues ríete! Tu risa me encanta 😄" } },
+                { texto: "Me quedaría toda la tarde, si tú me dejas.", pose: "base", respuesta: { personaje: "raton", nombre: "Tati", pose: "flores", texto: "Entonces quédate… yo no tengo prisa." } }
+              ] } },
+              { personaje: "narrador", texto: "Y sin darse cuenta, aquel café se volvió su lugar favorito 💞" }
+            ] },
+            { titulo: "Acto 2 · El 8 de mayo", escenario: "jardin", lineas: [
+              { personaje: "narrador", texto: "Pasaron los días y llegó un 8 de mayo. El oso juntó todo su valor y un ramo de flores 🌸" },
+              { entra: "oso", pose: "feliz", nombre: "Oso", texto: "Tati… tengo algo que decirte." },
+              { entra: "raton", pose: "estandar", nombre: "Tati", texto: "Dime, que me estás poniendo nerviosa." },
+              { eleccion: { personaje: "oso", nombre: "Oso", pregunta: "¿Qué le dice Oso?", opciones: [
+                { texto: "Contigo todo es más bonito. ¿Quieres ser mi novia?", pose: "enamorado", respuesta: { personaje: "raton", nombre: "Tati", pose: "flores", texto: "¡Sí! Me haces muy feliz 💖" } },
+                { texto: "No sé hacer discursos, pero sé que quiero estar contigo. ¿Quieres ser mi novia?", pose: "feliz", respuesta: { personaje: "raton", nombre: "Tati", pose: "feliz", texto: "¡Sí, sí, mil veces sí! 💕" } },
+                { texto: "Estas flores son pequeñas comparadas con lo que siento por ti. ¿Quieres ser mi novia?", pose: "abrazo", respuesta: { personaje: "raton", nombre: "Tati", pose: "flores", texto: "Son perfectas… y mi respuesta es sí 🌷" } }
+              ] } },
+              { personaje: "narrador", texto: "Y ese día, dos corazones decidieron caminar juntos." },
+              { personaje: "raton", nombre: "Tati", pose: "feliz", texto: "¡Soy la ratoncita más feliz del mundo!" },
+              { personaje: "oso", nombre: "Oso", pose: "enamorado", texto: "Y yo el oso más feliz del universo." }
+            ] },
+            { titulo: "Acto 3 · Nuestra primera Navidad", escenario: "sala", lineas: [
+              { personaje: "narrador", texto: "Y así, entre cafés, abrazos y risas, llegó la primera Navidad… 🎄" },
+              { personaje: "narrador", texto: "Entonces la ratoncita y el oso dieron un paso atrás, porque esta parte de la historia la cuentan ellos…", entra: "lego", salenALosCostados: ["oso","raton"] },
+              { personaje: "lego", nombre: "Oso", texto: "Tati, gracias por hacer de este año el más bonito." },
+              { personaje: "lego", nombre: "Tati", texto: "Gracias a ti, Oso. Contigo todo se siente como en casa." },
+              { eleccion: { personaje: "lego", nombre: "Oso", pregunta: "¿Qué le promete Oso?", opciones: [
+                { texto: "Te prometo abrazarte todos los días.", respuesta: { personaje: "lego", nombre: "Tati", texto: "Y yo prometo quererte hoy, mañana y siempre ❤️" } },
+                { texto: "Te prometo reírme contigo de todo.", respuesta: { personaje: "lego", nombre: "Tati", texto: "Y yo te prometo muchas risas… y todos mis abrazos 🤗" } },
+                { texto: "Te prometo elegirte siempre.", respuesta: { personaje: "lego", nombre: "Tati", texto: "Y yo a ti, Oso. Siempre. 💞" } }
+              ] } },
+              { personaje: "narrador", texto: "Y colorín colorado, esta historia… apenas ha comenzado 💖" }
+            ] }
+          ],
+          carta: { titulo: "La última cartita 💌", msg: `Oso:
+
+Quise contarte nuestra historia como una obra de teatro porque para mí es de las más bonitas que he vivido, y lo mejor es que todavía le faltan muchísimos actos.
+
+Gracias por tu paciencia, por jugar cada uno de mis juegos, por tu risa, tus abrazos y por ser tú.
+
+Te amo muchísimo, pololo. Feliz Navidad ❤️
+Tati` },
+          final: { titulo: "¡Fin de la función! 👏💖", msg: " Te amo ❤️" },
+          modoPrueba: false },
+
 
     // 24: { tipo: "carta", msg: `El gran día…` },
   }

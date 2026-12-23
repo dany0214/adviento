@@ -576,6 +576,69 @@ dialog::backdrop{background:rgba(25,3,10,.78)}
 @media(prefers-reduced-motion:reduce){.b20-power i{transition:none}}
 @media(prefers-reduced-motion:reduce){.card .b20-wrap button.b20-envelope,.b20-envelope::before,.b20-envelope::after,.b20-rise{animation:none}}
 @media(prefers-reduced-motion:reduce){.b20-point{animation:none}}
+/* Día 23 · teatro de marionetas */
+.t23-wrap{width:100%;max-width:440px;margin:12px auto;color:var(--wine);font:600 14px/1.4 Figtree,system-ui}
+.t23-wrap *{box-sizing:border-box}.t23-wrap [hidden]{display:none!important}
+.t23-stage{position:relative;isolation:isolate;height:clamp(250px,74vw,350px);overflow:hidden;border:3px solid var(--gold2);border-radius:19px;background:var(--wine);box-shadow:0 5px 14px #420d2544}
+.t23-set{position:absolute;inset:5% 3% 8%;overflow:hidden;border:2px solid #b98b44;border-radius:42% 42% 5px 5px / 16% 16% 5px 5px;background:linear-gradient(#f3cc9b,#d99d68 73%)}
+.t23-set.t23-jardin{background:linear-gradient(#e6a0ad,#ffd4a5 55%,#829852 56%,#517746)}
+.t23-set.t23-sala{background:linear-gradient(#9e5963,#d9a176 73%)}
+.t23-decor,.t23-floor,.t23-spot,.t23-footlights,.t23-frame,.t23-curtain,.t23-plaque{position:absolute;pointer-events:none}
+.t23-window{position:absolute;top:16%;left:8%;width:27%;height:43%;border:4px solid #96623e;border-radius:12px 12px 2px 2px;background:radial-gradient(white 1px,transparent 2px) 0 0/13px 17px,linear-gradient(#779bb4,#c5dce5);box-shadow:0 2px 4px #68442e66}
+.t23-window::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#96623e 47% 54%,transparent 55%),linear-gradient(0deg,transparent 47%,#96623e 48% 54%,transparent 55%)}
+.t23-cafe .t23-counter{position:absolute;bottom:0;left:6%;right:6%;height:24%;border-top:5px solid #a66a3f;background:repeating-linear-gradient(90deg,#98633f 0 20px,#b77b4e 21px 24px)}
+.t23-cafe .t23-cups{position:absolute;right:9%;bottom:22%;font-size:20px}
+.t23-cafe .t23-sign{position:absolute;top:18%;right:7%;padding:4px 9px;border:2px solid #b58644;border-radius:6px;background:#713821;color:#ffe4a7;font:italic 700 16px Fraunces,serif}
+.t23-jardin .t23-bench{position:absolute;bottom:6%;left:26%;width:48%;height:21%;border-top:7px solid #9b5a35;border-bottom:5px solid #9b5a35;background:repeating-linear-gradient(0deg,transparent 0 5px,#b67c4d 6px 10px)}
+.t23-jardin .t23-flowers{position:absolute;bottom:0;left:2%;right:2%;font-size:18px;letter-spacing:4px;opacity:.8}
+.t23-jardin .t23-leaves{position:absolute;top:8%;left:12%;right:12%;font-size:15px;letter-spacing:16px;opacity:.65;animation:t23-leaves 6s ease-in-out infinite alternate}
+@keyframes t23-leaves{to{transform:translate(12px,35px) rotate(5deg);opacity:.3}}
+.t23-sala .t23-tree{position:absolute;right:3%;bottom:0;font-size:clamp(45px,17vw,77px);filter:drop-shadow(0 0 5px #ffdc7a)}
+.t23-sala .t23-fire{position:absolute;left:4%;bottom:0;font-size:clamp(27px,10vw,45px);border:4px solid #915534;border-top-width:7px;border-radius:6px;background:#754535}
+.t23-floor{inset:76% 0 0;border-top:3px solid #996340;background:repeating-linear-gradient(0deg,#9a6343 0 1px,transparent 2px 12px),repeating-linear-gradient(105deg,#bd8655 0 30px,#d49c68 31px 60px)}
+.t23-spot{z-index:1;left:var(--luz-x,50%);bottom:2%;width:44%;height:90%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 70%,#ffdf8e88,transparent 68%);transition:left .35s}
+.t23-puppet{position:absolute;z-index:2;bottom:7%;left:var(--pos);height:var(--alto);aspect-ratio:var(--ratio);transform:translateX(-50%);transform-origin:center bottom;transition:left .55s,height .55s,opacity .35s,filter .25s;opacity:.65;filter:brightness(.85)}
+.t23-puppet.t23-speaking{opacity:1;filter:brightness(1.13) drop-shadow(0 0 5px #ffdf88)}
+.t23-puppet.t23-back{opacity:.45;filter:brightness(.75)}
+.t23-hang{position:relative;width:100%;height:100%;transform-origin:center top;animation:t23-sway 3.4s ease-in-out infinite alternate}
+.t23-hang::before{content:"";position:absolute;z-index:0;left:0;right:0;bottom:72%;height:100vh;pointer-events:none;background:linear-gradient(90deg,transparent 21%,#563b2999 22% 23%,transparent 24% 76%,#563b2999 77% 78%,transparent 79%)}
+.t23-puppet img,.t23-fallback{z-index:1}
+.t23-puppet.t23-speaking .t23-hang{animation:t23-talk .55s ease-in-out infinite alternate}
+.t23-puppet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0;border-radius:0;opacity:0;transition:opacity .15s;max-height:none;display:block}
+.t23-puppet img.t23-on{opacity:1}
+.t23-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:45px}
+@keyframes t23-sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@keyframes t23-talk{from{transform:rotate(-1deg) translateY(0)}to{transform:rotate(1deg) translateY(-3px)}}
+@keyframes t23-enter{0%{transform:translateY(-110%)}75%{transform:translateY(5%)}100%{transform:none}}
+.t23-puppet .t23-hang.t23-enter{animation:t23-enter .65s ease-out}
+.t23-stage.t23-bow .t23-hang{animation:t23-bow .85s ease-in-out calc(var(--turn,0s)) 2}
+@keyframes t23-bow{40%{transform:rotate(8deg) translateY(4px)}70%{transform:rotate(-4deg)}}
+.t23-curtain{z-index:4;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#6e0d29 0%,#b60f35 14%,#d02c49 24%,#790c2c 39%,#9d1233 51%);box-shadow:0 2px 8px #3d092c88;transition:transform .55s ease;will-change:transform}
+.t23-curtain::after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:var(--gold)}
+.t23-left{left:0}.t23-right{right:0}
+.t23-stage.t23-drag .t23-curtain{transition:none}
+.t23-stage.t23-interactive{touch-action:none;cursor:grab}
+.t23-plaque{z-index:6;top:50%;left:50%;transform:translate(-50%,-50%);width:77%;padding:12px 7px;border:3px solid var(--gold);border-radius:12px;background:#6c1930;color:#ffe3a1;text-align:center;font:700 19px/1.25 Fraunces,serif;box-shadow:0 3px 12px #360b20aa}
+.t23-footlights{z-index:5;bottom:2%;left:8%;right:8%;height:5px;background:radial-gradient(circle,#ffe48a 0 2px,transparent 3px) 0 0/16px 5px}
+.t23-dialog{margin:9px 0;padding:11px;border:1px solid var(--gold2);border-radius:12px;background:#fff3da;min-height:90px;cursor:pointer}
+.t23-speaker{font-weight:800;color:var(--wine)}.t23-dialog.t23-narrador .t23-speaker{font-style:italic}
+.t23-dialog p{margin:5px 0 0!important;font:600 16px/1.4 Fraunces,serif!important;white-space:pre-wrap}
+.t23-meta,.t23-actions,.t23-options{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.t23-meta{justify-content:space-between;margin:7px 0;font-weight:800}
+.t23-options{flex-direction:column;align-items:stretch}
+.card .t23-wrap button.t23-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border:1px solid var(--gold2);border-radius:11px;background:var(--cream);color:var(--wine);font:800 14px/1.3 Figtree,system-ui;cursor:pointer;text-align:center}
+.card .t23-wrap button.t23-btn.t23-primary{background:var(--red);color:white;border-color:var(--red)}
+.card .t23-wrap button.t23-btn:disabled{opacity:.5;cursor:default}
+.t23-wrap button:focus-visible,.t23-dialog:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.t23-test{padding:7px;background:var(--wine);color:var(--cream);text-align:center;border-radius:9px;font-weight:800}
+.t23-letter{padding:12px;margin:9px 0;border:2px solid var(--gold2);border-radius:13px;background:#fff3da}
+.t23-letter p{white-space:pre-wrap;font:600 16px/1.5 Fraunces,serif;overflow-wrap:anywhere}
+.t23-letter h3{margin:0;font:700 22px Fraunces,serif}
+.t23-envelope{z-index:7;position:absolute;top:17%;left:50%;transform:translateX(-50%);min-height:50px!important;background:var(--gold)!important;animation:t23-envelope 1.2s ease-in-out infinite alternate}
+@keyframes t23-envelope{to{box-shadow:0 0 15px #ffd569}}
+.t23-stage .cl-heart,.t23-wrap .cl-heart{pointer-events:none;z-index:8}
+.t23-paused *,.t23-paused *::before,.t23-paused *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.t23-wrap *,.t23-wrap *::before,.t23-wrap *::after{animation:none!important;transition:none!important}.t23-wrap .cl-heart{display:none}}
 /* Día 22 · tragamonedas del amor */
 .s22-wrap{width:100%;max-width:440px;margin:12px auto;color:var(--wine);font:600 14px/1.4 Figtree,system-ui}
 .s22-wrap *{box-sizing:border-box}.s22-wrap [hidden]{display:none!important}
@@ -824,6 +887,7 @@ function openDoor(n){
   if(t==="billar") kick.textContent="Billar de corazones";
   if(t==="osito") kick.textContent="Un osito para ti";
   if(t==="tragamonedas") kick.textContent=d.titulo||"Tragamonedas del amor";
+  if(t==="teatro") kick.textContent=d.titulo||"Teatro de marionetas";
   card.append(num, kick);
   // El tablero puede tardar en preparar su imagen; abre ya el diálogo para que
   // la puerta responda al toque aunque el navegador tarde en procesar el canvas.
@@ -1686,6 +1750,20 @@ function openDoor(n){
     };
     let saved=null, bestT=0; try{ saved=localStorage.getItem(key); bestT=+localStorage.getItem(key+"-t")||0; }catch(e){}
     if(saved==="1") result(true,null,bestT,true); else start();
+  } else if(t==="teatro"){
+    if(d.msg) card.append(txt("pie",d.msg));
+    const wrap=document.createElement("div");wrap.className="t23-wrap";card.append(wrap);
+    import("./teatro23.js?v="+Date.now()).then(m=>{
+      if(!dialog.open||!wrap.isConnected)return;
+      try{m.montarTeatro23(wrap,d,dialog);}
+      catch(error){
+        console.error("Error al iniciar el teatro del día 23:",error);
+        wrap.textContent="No se pudo iniciar el teatro: "+(error?.message||"error inesperado")+". Cierra y vuelve a intentar.";
+      }
+    }).catch(error=>{
+      console.error("No se pudo cargar teatro23.js:",error);
+      if(wrap.isConnected)wrap.textContent="No se pudo cargar el teatro: "+(error?.message||"revisa que teatro23.js esté junto a index.html")+".";
+    });
   } else if(t==="tragamonedas"){
     if(d.msg) card.append(txt("pie",d.msg));
     const wrap=document.createElement("div");wrap.className="s22-wrap";card.append(wrap);
