@@ -603,7 +603,7 @@ Tati` },
 
     // ---- DÍA 23: teatro de marionetas ----
     23: { tipo: "teatro", titulo: "Oso y Tati: una historia de amor",
-          msg: `🎭 Hoy te preparé una función de teatro con un osito elegante, una ratoncita muy dulce… y nosotros. Abre el telón y ayúdame a contar nuestra historia 💖`,
+          msg: `🎭 Llegamos a la puerta 23. Hoy te preparé una función de teatro con un osito elegante, una ratoncita muy dulce… y nosotros. Abre el telón y ayúdame a contar nuestra historia 💖`,
           escala: { oso: 1, raton: .8, lego: 1.15 },
           actos: [
             { titulo: "Acto 1 · Una tarde en el café", escenario: "cafe", lineas: [
@@ -652,16 +652,48 @@ Tati` },
           ],
           carta: { titulo: "La última cartita 💌", msg: `Oso:
 
+Llegamos a la cartita número 23… y creo que todavía me queda una sorpresa para mañana, que es Nochebuena 😏. Fueron 23 puertas, 23 mensajes y un solo motivo: decirte cuánto te quiero.
+
 Quise contarte nuestra historia como una obra de teatro porque para mí es de las más bonitas que he vivido, y lo mejor es que todavía le faltan muchísimos actos.
 
 Gracias por tu paciencia, por jugar cada uno de mis juegos, por tu risa, tus abrazos y por ser tú.
 
 Te amo muchísimo, pololo. Feliz Navidad ❤️
 Tati` },
-          final: { titulo: "¡Fin de la función! 👏💖", msg: " Te amo ❤️" },
+          final: { titulo: "¡Fin de la función! 👏💖", msg: "Gracias por abrir las 23 puertas. Mañana te espera una más 🎄 Te amo ❤️" },
           modoPrueba: false },
 
+    // ---- DÍA 24: catana de Nochebuena ----
+    24: { tipo: "katana", titulo: "La catana de Nochebuena",
+          msg: `¡Feliz Nochebuena, pololo! 🎄 Dije que serían 23 cartitas… pero no me pude resistir a una más. Toma tu catana y corta todas las micheladas, azulitos y cervezas que puedas ⚔️🍹 Cuidado con el carbón: no lo cortes 😏`,
+          meta: 40, vidas: 3,
+          hitos: [
+            { en: 10, frase: "Cada vez que sonríes, mi día se vuelve más bonito 💖" },
+            { en: 20, frase: "Contigo aprendí que el amor también puede ser divertido 😄" },
+            { en: 30, frase: "Eres mi persona favorita en esta y en todas las Navidades 🎄" }
+          ],
+          combos: ["¡Combo! Un brindis por ti 🥂", "¡Combo doble! Un beso de Tati 😘", "¡Qué reflejos, mi Oso! 💕", "¡Eres mi ninja favorito! ⚔️💖", "¡Mi samurái del amor! ❤️", "¡Salud por nosotros! 🍻"],
+          corazonesDorados: ["Eres lo mejor que me pasó este año 💛", "Mi corazón siempre te encuentra 💛", "Gracias por quedarte en mi vida 💛"],
+          bebidas: [
+            { id: "michelada", imagen: "fotos/katana24/listo/michelada.png", alto: 0.30, color: "#b3321f", efecto: "limon", peso: 3 },
+            { id: "azulito", imagen: "fotos/katana24/listo/azulito.png", alto: 0.34, color: "#2aa8e0", efecto: "hielo", peso: 3 },
+            { id: "cerveza", imagen: "fotos/katana24/listo/cerveza.png", alto: 0.38, color: "#e0a21b", efecto: "espuma", peso: 3 }
+          ],
+          dificultad: { carbonInicial: 0.08, carbonFinal: 0.16, bebidasPorOleadaInicial: 1, bebidasPorOleadaFinal: 4 },
+          catana: { imagen: "fotos/katana24/listo/katana.png", largo: 140 },
+          slowmo: true,
+          carta: { titulo: "La cartita extra 💌", msg: `Oso:
 
-    // 24: { tipo: "carta", msg: `El gran día…` },
+Prometí 23 cartitas, pero la Nochebuena merecía una más.
+
+Hoy es 24 de diciembre y quería terminar este calendario con una sonrisa tuya (y con muchas bebidas rebanadas 😏).
+
+Gracias por cada abrazo, cada risa y cada vez que me haces sentir en casa. Este año tuve la suerte de pasar mi primera Navidad contigo y no podría haber pedido nada mejor.
+
+Feliz Nochebuena, pololo. Te amo con todo mi corazón.
+Tati` },
+          regalo: null,
+          final: { titulo: "¡Feliz Nochebuena! 🎄💖", msg: "Eres lo mejor de esta Navidad ❤️" },
+          modoPrueba: false, debug: false, calidad: "auto", holguraCorte: 1.2 },
   }
 };
